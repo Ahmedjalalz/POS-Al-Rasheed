@@ -10,14 +10,23 @@ const links = [
   { to: "/orders", label: "Orders", icon: Receipt },
 ];
 
-const Sidebar = () => {
+interface SidebarProps {
+  /** When true (mobile), sidebar is rendered inside a drawer and collapse toggle is hidden */
+  inDrawer?: boolean;
+  /** Called when a nav link is clicked — used to close the mobile drawer */
+  onNavigate?: () => void;
+}
+
+const Sidebar = ({ inDrawer = false, onNavigate }: SidebarProps) => {
   const [collapsed, setCollapsed] = useState(false);
+  const isCollapsed = !inDrawer && collapsed;
 
   return (
     <aside
       className={cn(
-        "shrink-0 border-r border-border bg-sidebar text-sidebar-foreground transition-all duration-300 flex flex-col sticky top-0 h-screen",
-        collapsed ? "w-[76px]" : "w-[240px]",
+        "shrink-0 border-r border-border bg-sidebar text-sidebar-foreground transition-all duration-300 flex flex-col h-full",
+        !inDrawer && "sticky top-0 h-screen",
+        inDrawer ? "w-full" : isCollapsed ? "w-[76px]" : "w-[240px]",
       )}
     >
       {/* Brand */}
@@ -26,7 +35,7 @@ const Sidebar = () => {
           <div className="h-10 w-10 rounded-lg bg-primary/15 text-primary grid place-items-center shrink-0 ring-1 ring-primary/30">
             <Store className="h-5 w-5" />
           </div>
-          {!collapsed && (
+          {!isCollapsed && (
             <div className="min-w-0">
               <div className="font-semibold text-sidebar-accent-foreground truncate">StoreFlow</div>
               <div className="text-xs text-muted-foreground truncate">Inventory System</div>
@@ -36,35 +45,38 @@ const Sidebar = () => {
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 p-3 space-y-1">
+      <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
         {links.map((l) => (
           <NavLink
             key={l.to}
             to={l.to}
+            onClick={onNavigate}
             className="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors"
             activeClassName="bg-primary/15 text-primary hover:bg-primary/15 hover:text-primary ring-1 ring-primary/25"
           >
             <l.icon className="h-[18px] w-[18px] shrink-0" />
-            {!collapsed && <span>{l.label}</span>}
+            {!isCollapsed && <span>{l.label}</span>}
           </NavLink>
         ))}
       </nav>
 
       {/* Footer */}
       <div className="p-3 border-t border-sidebar-border space-y-2">
-        <button
-          onClick={() => setCollapsed((c) => !c)}
-          className="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors"
-        >
-          <ChevronsLeft className={cn("h-4 w-4 transition-transform", collapsed && "rotate-180")} />
-          {!collapsed && <span>Collapse</span>}
-        </button>
+        {!inDrawer && (
+          <button
+            onClick={() => setCollapsed((c) => !c)}
+            className="hidden lg:flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors"
+          >
+            <ChevronsLeft className={cn("h-4 w-4 transition-transform", isCollapsed && "rotate-180")} />
+            {!isCollapsed && <span>Collapse</span>}
+          </button>
+        )}
 
-        <div className={cn("flex items-center gap-3 rounded-lg p-2", !collapsed && "bg-sidebar-accent/40")}>
+        <div className={cn("flex items-center gap-3 rounded-lg p-2", !isCollapsed && "bg-sidebar-accent/40")}>
           <div className="h-9 w-9 rounded-full bg-primary text-primary-foreground grid place-items-center font-semibold shrink-0">
             E
           </div>
-          {!collapsed && (
+          {!isCollapsed && (
             <div className="min-w-0 flex-1">
               <div className="text-sm font-medium text-sidebar-accent-foreground truncate">Employee</div>
               <div className="text-xs text-muted-foreground truncate">Employee</div>
@@ -74,7 +86,7 @@ const Sidebar = () => {
 
         <button className="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors">
           <LogOut className="h-4 w-4" />
-          {!collapsed && <span>Sign Out</span>}
+          {!isCollapsed && <span>Sign Out</span>}
         </button>
       </div>
     </aside>
