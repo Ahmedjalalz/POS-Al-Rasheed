@@ -1,0 +1,113 @@
+import { useMemo, useState } from "react";
+import { Search, Plus, MoreVertical, Package2 } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
+import { CategoryPill } from "@/components/CategoryPill";
+import { CATEGORIES, PRODUCTS, type Category } from "@/data/mock";
+import { cn } from "@/lib/utils";
+
+type Filter = "All" | Category;
+
+const Inventory = () => {
+  const [filter, setFilter] = useState<Filter>("All");
+  const [query, setQuery] = useState("");
+
+  const rows = useMemo(() => {
+    return PRODUCTS.filter((p) => (filter === "All" ? true : p.category === filter)).filter((p) =>
+      p.name.toLowerCase().includes(query.toLowerCase()),
+    );
+  }, [filter, query]);
+
+  const stockPill = (n: number) => {
+    if (n <= 10) return "bg-warning/15 text-warning ring-warning/30";
+    if (n <= 20) return "bg-yellow-500/15 text-yellow-300 ring-yellow-500/30";
+    return "bg-success/15 text-success ring-success/30";
+  };
+
+  return (
+    <div className="p-8 max-w-[1400px] mx-auto">
+      <PageHeader title="Inventory" subtitle="Manage your products and stock levels.">
+        <button className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors shadow-[0_0_0_1px_hsl(var(--primary)/0.4)]">
+          <Plus className="h-4 w-4" /> Add Product
+        </button>
+      </PageHeader>
+
+      {/* Search + Filters */}
+      <div className="space-y-4 mb-6">
+        <div className="relative max-w-md">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search products..."
+            className="w-full rounded-lg bg-input border border-border pl-10 pr-3 py-2.5 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
+          />
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {(["All", ...CATEGORIES] as Filter[]).map((c) => (
+            <button
+              key={c}
+              onClick={() => setFilter(c)}
+              className={cn("chip", filter === c && "chip-active")}
+            >
+              {c === "All" ? "All Products" : c}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Table */}
+      <div className="rounded-xl border border-border bg-card overflow-hidden">
+        <table className="w-full text-sm">
+          <thead className="bg-background/40 border-b border-border">
+            <tr className="text-left text-xs uppercase tracking-wider text-muted-foreground">
+              <th className="px-5 py-3 font-medium">Product</th>
+              <th className="px-5 py-3 font-medium">Category</th>
+              <th className="px-5 py-3 font-medium">Cost Price</th>
+              <th className="px-5 py-3 font-medium">Selling Price</th>
+              <th className="px-5 py-3 font-medium">Stock</th>
+              <th className="px-5 py-3 font-medium text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((p) => (
+              <tr key={p.id} className="border-b border-border/60 last:border-0 hover:bg-surface/40 transition-colors">
+                <td className="px-5 py-4">
+                  <div className="flex items-center gap-3">
+                    <div className="h-9 w-9 rounded-md bg-primary/10 text-primary grid place-items-center ring-1 ring-primary/20">
+                      <Package2 className="h-4 w-4" />
+                    </div>
+                    <span className="font-medium">{p.name}</span>
+                  </div>
+                </td>
+                <td className="px-5 py-4">
+                  <CategoryPill category={p.category} />
+                </td>
+                <td className="px-5 py-4 text-muted-foreground">${p.costPrice.toFixed(2)}</td>
+                <td className="px-5 py-4 font-medium">${p.sellingPrice.toFixed(2)}</td>
+                <td className="px-5 py-4">
+                  <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset", stockPill(p.stock))}>
+                    {p.stock} units
+                  </span>
+                </td>
+                <td className="px-5 py-4 text-right">
+                  <button className="h-8 w-8 inline-grid place-items-center rounded-md text-muted-foreground hover:bg-surface hover:text-foreground transition-colors">
+                    <MoreVertical className="h-4 w-4" />
+                  </button>
+                </td>
+              </tr>
+            ))}
+            {rows.length === 0 && (
+              <tr>
+                <td colSpan={6} className="px-5 py-12 text-center text-muted-foreground">
+                  No products match your filters.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
+
+export default Inventory;
