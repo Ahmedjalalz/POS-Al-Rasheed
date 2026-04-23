@@ -11,17 +11,19 @@ const Orders = () => {
   const avg = totalRevenue / ORDERS.length;
 
   return (
-    <div className="p-8 max-w-[1400px] mx-auto">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-[1400px] mx-auto">
       <PageHeader title="Orders" subtitle="Track sales history and performance." />
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
         <Stat icon={ShoppingBag} label="Total Orders" value={ORDERS.length.toString()} />
         <Stat icon={DollarSign} label="Total Revenue" value={`$${totalRevenue.toFixed(2)}`} />
         <Stat icon={TrendingUp} label="Avg. Order Value" value={`$${avg.toFixed(2)}`} />
       </div>
 
-      <div className="rounded-xl border border-border bg-card overflow-hidden">
-        <table className="w-full text-sm">
+      {/* Desktop / tablet table */}
+      <div className="hidden md:block rounded-xl border border-border bg-card overflow-hidden">
+        <div className="overflow-x-auto">
+        <table className="w-full text-sm min-w-[760px]">
           <thead className="bg-background/40 border-b border-border">
             <tr className="text-left text-xs uppercase tracking-wider text-muted-foreground">
               <th className="px-5 py-3 font-medium">Order ID</th>
@@ -58,6 +60,42 @@ const Orders = () => {
             ))}
           </tbody>
         </table>
+        </div>
+      </div>
+
+      {/* Mobile card list */}
+      <div className="md:hidden space-y-3">
+        {ORDERS.map((o) => (
+          <div key={o.id} className="rounded-xl border border-border bg-card p-4">
+            <div className="flex items-center justify-between gap-3">
+              <span className="font-mono text-primary text-sm">{o.id}</span>
+              <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-success/15 text-success ring-success/30 capitalize">
+                {o.status}
+              </span>
+            </div>
+            <div className="mt-1 text-xs text-muted-foreground">{o.date}</div>
+            <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
+              <div>
+                <div className="text-muted-foreground">Items</div>
+                <div className="font-medium text-sm">{orderItemsCount(o)}</div>
+              </div>
+              <div>
+                <div className="text-muted-foreground">Employee</div>
+                <div className="font-medium text-sm truncate">{o.employee}</div>
+              </div>
+              <div>
+                <div className="text-muted-foreground">Total</div>
+                <div className="font-semibold text-sm">${orderTotal(o).toFixed(2)}</div>
+              </div>
+            </div>
+            <button
+              onClick={() => setActive(o)}
+              className="mt-3 w-full inline-flex items-center justify-center gap-1.5 rounded-md border border-border px-2.5 py-2 text-xs font-medium text-muted-foreground hover:bg-surface hover:text-foreground transition-colors"
+            >
+              <Eye className="h-4 w-4" /> View
+            </button>
+          </div>
+        ))}
       </div>
 
       <OrderDetailsModal order={active} onClose={() => setActive(null)} />

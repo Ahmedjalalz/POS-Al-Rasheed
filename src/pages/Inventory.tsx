@@ -24,16 +24,16 @@ const Inventory = () => {
   };
 
   return (
-    <div className="p-8 max-w-[1400px] mx-auto">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-[1400px] mx-auto">
       <PageHeader title="Inventory" subtitle="Manage your products and stock levels.">
-        <button className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors shadow-[0_0_0_1px_hsl(var(--primary)/0.4)]">
+        <button className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors shadow-[0_0_0_1px_hsl(var(--primary)/0.4)]">
           <Plus className="h-4 w-4" /> Add Product
         </button>
       </PageHeader>
 
       {/* Search + Filters */}
       <div className="space-y-4 mb-6">
-        <div className="relative max-w-md">
+        <div className="relative w-full sm:max-w-md">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
             value={query}
@@ -42,12 +42,12 @@ const Inventory = () => {
             className="w-full rounded-lg bg-input border border-border pl-10 pr-3 py-2.5 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
           />
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 sm:flex-wrap sm:overflow-visible">
           {(["All", ...CATEGORIES] as Filter[]).map((c) => (
             <button
               key={c}
               onClick={() => setFilter(c)}
-              className={cn("chip", filter === c && "chip-active")}
+              className={cn("chip whitespace-nowrap shrink-0", filter === c && "chip-active")}
             >
               {c === "All" ? "All Products" : c}
             </button>
@@ -55,9 +55,10 @@ const Inventory = () => {
         </div>
       </div>
 
-      {/* Table */}
-      <div className="rounded-xl border border-border bg-card overflow-hidden">
-        <table className="w-full text-sm">
+      {/* Table — desktop / tablet */}
+      <div className="hidden md:block rounded-xl border border-border bg-card overflow-hidden">
+        <div className="overflow-x-auto">
+        <table className="w-full text-sm min-w-[640px]">
           <thead className="bg-background/40 border-b border-border">
             <tr className="text-left text-xs uppercase tracking-wider text-muted-foreground">
               <th className="px-5 py-3 font-medium">Product</th>
@@ -105,6 +106,52 @@ const Inventory = () => {
             )}
           </tbody>
         </table>
+        </div>
+      </div>
+
+      {/* Card list — mobile */}
+      <div className="md:hidden space-y-3">
+        {rows.map((p) => (
+          <div key={p.id} className="rounded-xl border border-border bg-card p-4">
+            <div className="flex items-start gap-3">
+              <div className="h-10 w-10 rounded-md bg-primary/10 text-primary grid place-items-center ring-1 ring-primary/20 shrink-0">
+                <Package2 className="h-4 w-4" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="font-semibold truncate">{p.name}</div>
+                  <button className="h-8 w-8 -mr-2 -mt-1 shrink-0 inline-grid place-items-center rounded-md text-muted-foreground hover:bg-surface hover:text-foreground transition-colors">
+                    <MoreVertical className="h-4 w-4" />
+                  </button>
+                </div>
+                <div className="mt-1.5">
+                  <CategoryPill category={p.category} />
+                </div>
+                <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
+                  <div>
+                    <div className="text-muted-foreground">Cost</div>
+                    <div className="font-medium text-sm">${p.costPrice.toFixed(2)}</div>
+                  </div>
+                  <div>
+                    <div className="text-muted-foreground">Selling</div>
+                    <div className="font-medium text-sm">${p.sellingPrice.toFixed(2)}</div>
+                  </div>
+                  <div>
+                    <div className="text-muted-foreground">Stock</div>
+                    <span className={cn("inline-flex mt-0.5 items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset", stockPill(p.stock))}>
+                      {p.stock} units
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+        {rows.length === 0 && (
+          <div className="rounded-xl border border-border bg-card px-5 py-12 text-center text-muted-foreground">
+            No products match your filters.
+          </div>
+        )}
       </div>
     </div>
   );
