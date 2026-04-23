@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Search, Minus, Plus, Trash2, ShoppingCart, CheckCircle2 } from "lucide-react";
+import { Search, Minus, Plus, Trash2, ShoppingCart, CheckCircle2, X } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import { CATEGORIES, PRODUCTS, type Category } from "@/data/mock";
 import { cn } from "@/lib/utils";
