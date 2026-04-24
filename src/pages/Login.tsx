@@ -15,7 +15,7 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (appAuthed) navigate("/dashboard", { replace: true });
+    if (appAuthed) navigate("/new-order", { replace: true });
   }, [appAuthed, navigate]);
 
   const handleSubmit = (e: FormEvent) => {
@@ -26,7 +26,7 @@ const Login = () => {
       if (username === "dpwbilal" && password === "batainkrwalo") {
         setAppAuthed(true);
         toast.success("Welcome back");
-        navigate("/dashboard", { replace: true });
+        navigate("/new-order", { replace: true });
       } else {
         toast.error("Invalid username or password");
         setLoading(false);

@@ -58,7 +58,7 @@ const Sidebar = ({ inDrawer = false, onNavigate }: SidebarProps) => {
           </div>
           {!isCollapsed && (
             <div className="min-w-0">
-              <div className="font-semibold text-sidebar-accent-foreground truncate">StoreFlow</div>
+              <div className="font-semibold text-sidebar-accent-foreground truncate">Bills Store</div>
               <div className="text-xs text-muted-foreground truncate">Inventory System</div>
             </div>
           )}
@@ -119,7 +119,7 @@ const Sidebar = ({ inDrawer = false, onNavigate }: SidebarProps) => {
           <DialogHeader>
             <DialogTitle>Sign out?</DialogTitle>
             <p className="text-sm text-muted-foreground">
-              Are you sure you want to sign out of StoreFlow?
+              Are you sure you want to sign out of Bills Store?
             </p>
           </DialogHeader>
           <DialogFooter className="gap-2 sm:gap-2">

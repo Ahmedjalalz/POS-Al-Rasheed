@@ -153,12 +153,13 @@ const ProfitStat = ({ profit, unlocked, onToggle }: { profit: number; unlocked: 
         </button>
       </div>
     </div>
-    <div className="mt-3 flex items-center gap-2">
+    <div className={cn("mt-3 profit-frost inline-block", unlocked && "is-revealed")}>
       <div
         className={cn(
-          "text-2xl sm:text-3xl font-bold tracking-tight break-words transition-all duration-300 select-none",
-          !unlocked && "blur-md",
+          "text-2xl sm:text-3xl font-bold tracking-tight break-words select-none px-1 transition-opacity duration-500",
+          unlocked ? "text-success" : "text-foreground/80",
         )}
+        aria-hidden={!unlocked}
       >
         ${profit.toFixed(2)}
       </div>
@@ -166,15 +167,10 @@ const ProfitStat = ({ profit, unlocked, onToggle }: { profit: number; unlocked: 
     {unlocked && (
       <button
         onClick={onToggle}
-        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors animate-fade-in"
       >
         <EyeOff className="h-3 w-3" /> Hide
       </button>
-    )}
-    {!unlocked && (
-      <div className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground">
-        <Lock className="h-3 w-3" /> Tap eye to reveal
-      </div>
     )}
   </div>
 );

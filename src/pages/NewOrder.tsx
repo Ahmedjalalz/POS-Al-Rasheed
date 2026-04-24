@@ -94,9 +94,14 @@ const NewOrder = () => {
                     "relative text-left rounded-xl border border-border bg-card p-3 sm:p-4 transition-all",
                     "hover:border-primary/60 hover:shadow-[0_0_0_1px_hsl(var(--primary)/0.5),0_8px_24px_-12px_hsl(var(--primary)/0.4)]",
                     "focus:outline-none focus:ring-2 focus:ring-primary/40",
-                    out && "opacity-50 cursor-not-allowed",
+                    out && "grayscale opacity-60 cursor-not-allowed hover:border-border hover:shadow-none",
                   )}
                 >
+                  {out && (
+                    <span className="absolute top-2.5 left-2.5 rounded-full bg-destructive/90 text-destructive-foreground text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 ring-1 ring-destructive/40">
+                      Out of Stock
+                    </span>
+                  )}
                   {q > 0 && (
                     <span className="absolute top-2.5 right-2.5 h-6 min-w-[24px] px-1.5 grid place-items-center rounded-full bg-primary text-primary-foreground text-xs font-bold animate-scale-in">
                       {q}
