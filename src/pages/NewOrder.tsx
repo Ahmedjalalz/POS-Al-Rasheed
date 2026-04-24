@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { Search, Minus, Plus, Trash2, ShoppingCart, CheckCircle2, X } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
-import { CATEGORIES, PRODUCTS, type Category } from "@/data/mock";
+import type { Category } from "@/data/mock";
+import { useInventoryStore } from "@/stores/inventoryStore";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
@@ -9,6 +10,8 @@ type Filter = "All" | Category;
 interface CartItem { id: string; name: string; price: number; qty: number; }
 
 const NewOrder = () => {
+  const PRODUCTS = useInventoryStore((s) => s.products);
+  const CATEGORIES = useInventoryStore((s) => s.categories);
   const [filter, setFilter] = useState<Filter>("All");
   const [query, setQuery] = useState("");
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -18,7 +21,7 @@ const NewOrder = () => {
       PRODUCTS.filter((p) => (filter === "All" ? true : p.category === filter)).filter((p) =>
         p.name.toLowerCase().includes(query.toLowerCase()),
       ),
-    [filter, query],
+    [filter, query, PRODUCTS],
   );
 
   const add = (id: string) => {
