@@ -71,6 +71,26 @@ const Inventory = () => {
     toast.success(`${newProduct.name} added to inventory`);
   };
 
+  const handleAddProductClick = () => {
+    if (authed) {
+      setOpen(true);
+    } else {
+      setLoginForm({ username: "", password: "" });
+      setLoginOpen(true);
+    }
+  };
+
+  const handleLogin = () => {
+    if (loginForm.username === "dpwbilal" && loginForm.password === "batainkrwalo") {
+      setAuthed(true);
+      setLoginOpen(false);
+      setOpen(true);
+      toast.success("Access granted");
+    } else {
+      toast.error("Invalid username or password");
+    }
+  };
+
   const stockPill = (n: number) => {
     if (n <= 10) return "bg-warning/15 text-warning ring-warning/30";
     if (n <= 20) return "bg-yellow-500/15 text-yellow-300 ring-yellow-500/30";
