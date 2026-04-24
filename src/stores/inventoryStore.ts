@@ -6,6 +6,8 @@ interface InventoryState {
   categories: Category[];
   authed: boolean;
   setAuthed: (v: boolean) => void;
+  appAuthed: boolean;
+  setAppAuthed: (v: boolean) => void;
   addProduct: (p: Omit<Product, "id">) => void;
   updateProduct: (id: string, patch: Partial<Omit<Product, "id">>) => void;
   addCategory: (name: string) => void;
@@ -16,6 +18,8 @@ export const useInventoryStore = create<InventoryState>((set) => ({
   categories: [...CATEGORIES],
   authed: false,
   setAuthed: (v) => set({ authed: v }),
+  appAuthed: false,
+  setAppAuthed: (v) => set({ appAuthed: v }),
   addProduct: (p) =>
     set((s) => ({ products: [{ ...p, id: `p${Date.now()}` }, ...s.products] })),
   updateProduct: (id, patch) =>
