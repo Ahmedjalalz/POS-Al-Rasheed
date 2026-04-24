@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { Eye, ShoppingBag, DollarSign, TrendingUp } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
-import { ORDERS, orderItemsCount, orderTotal, type Order } from "@/data/mock";
+import { orderItemsCount, orderTotal, type Order } from "@/data/mock";
+import { useInventoryStore } from "@/stores/inventoryStore";
 import OrderDetailsModal from "@/components/OrderDetailsModal";
 
 const Orders = () => {
   const [active, setActive] = useState<Order | null>(null);
+  const ORDERS = useInventoryStore((s) => s.orders);
 
   const totalRevenue = ORDERS.reduce((s, o) => s + orderTotal(o), 0);
-  const avg = totalRevenue / ORDERS.length;
+  const avg = ORDERS.length > 0 ? totalRevenue / ORDERS.length : 0;
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-[1400px] mx-auto">
