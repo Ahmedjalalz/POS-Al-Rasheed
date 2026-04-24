@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
-import { Search, Plus, MoreVertical, Package2, Lock, Eye, EyeOff } from "lucide-react";
+import { Search, Plus, MoreVertical, Package2, Lock, Eye, EyeOff, Pencil } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import { CategoryPill } from "@/components/CategoryPill";
-import { CATEGORIES, PRODUCTS, type Category, type Product } from "@/data/mock";
+import type { Category, Product } from "@/data/mock";
+import { useInventoryStore } from "@/stores/inventoryStore";
 import { cn } from "@/lib/utils";
 import {
   Dialog,
@@ -18,34 +19,110 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
 
 type Filter = "All" | Category;
+type Mode = "create" | "edit";
+
+const ADD_NEW = "__add_new__";
 
 const Inventory = () => {
+  const products = useInventoryStore((s) => s.products);
+  const categories = useInventoryStore((s) => s.categories);
+  const authed = useInventoryStore((s) => s.authed);
+  const setAuthed = useInventoryStore((s) => s.setAuthed);
+  const addProduct = useInventoryStore((s) => s.addProduct);
+  const updateProduct = useInventoryStore((s) => s.updateProduct);
+  const addCategory = useInventoryStore((s) => s.addCategory);
+
   const [filter, setFilter] = useState<Filter>("All");
   const [query, setQuery] = useState("");
-  const [products, setProducts] = useState<Product[]>(PRODUCTS);
+
   const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<Mode>("create");
+  const [editingId, setEditingId] = useState<string | null>(null);
+
   const [loginOpen, setLoginOpen] = useState(false);
-  const [authed, setAuthed] = useState(false);
   const [loginForm, setLoginForm] = useState({ username: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
+  const [pendingProduct, setPendingProduct] = useState<Product | null>(null);
+
+  const [newCatOpen, setNewCatOpen] = useState(false);
+  const [newCatName, setNewCatName] = useState("");
+
   const [form, setForm] = useState<{
     name: string;
     category: Category;
     costPrice: string;
     sellingPrice: string;
     stock: string;
-  }>({ name: "", category: "Dairy", costPrice: "", sellingPrice: "", stock: "" });
+  }>({ name: "", category: categories[0] ?? "Dairy", costPrice: "", sellingPrice: "", stock: "" });
 
-  const rows = useMemo(() => {
-    return products.filter((p) => (filter === "All" ? true : p.category === filter)).filter((p) =>
-      p.name.toLowerCase().includes(query.toLowerCase()),
-    );
-  }, [filter, query, products]);
+  const rows = useMemo(
+    () =>
+      products
+        .filter((p) => (filter === "All" ? true : p.category === filter))
+        .filter((p) => p.name.toLowerCase().includes(query.toLowerCase())),
+    [filter, query, products],
+  );
 
-  const handleAdd = () => {
+  const openCreateForm = () => {
+    setMode("create");
+    setEditingId(null);
+    setForm({
+      name: "",
+      category: categories[0] ?? "Dairy",
+      costPrice: "",
+      sellingPrice: "",
+      stock: "",
+    });
+    setOpen(true);
+  };
+
+  const openEditForm = (p: Product) => {
+    setMode("edit");
+    setEditingId(p.id);
+    setForm({
+      name: p.name,
+      category: p.category,
+      costPrice: String(p.costPrice),
+      sellingPrice: String(p.sellingPrice),
+      stock: String(p.stock),
+    });
+    setOpen(true);
+  };
+
+  const requireAuth = (next: () => void, product?: Product) => {
+    if (authed) return next();
+    setPendingProduct(product ?? null);
+    setLoginForm({ username: "", password: "" });
+    setLoginOpen(true);
+  };
+
+  const handleAddProductClick = () => requireAuth(openCreateForm);
+
+  const handleEditClick = (p: Product) => requireAuth(() => openEditForm(p), p);
+
+  const handleLogin = () => {
+    if (loginForm.username === "dpwbilal" && loginForm.password === "batainkrwalo") {
+      setAuthed(true);
+      setLoginOpen(false);
+      toast.success("Access granted");
+      if (pendingProduct) openEditForm(pendingProduct);
+      else openCreateForm();
+      setPendingProduct(null);
+    } else {
+      toast.error("Invalid username or password");
+    }
+  };
+
+  const handleSave = () => {
     if (!form.name.trim()) {
       toast.error("Product name is required");
       return;
@@ -57,38 +134,46 @@ const Inventory = () => {
       toast.error("Please enter valid numbers for price and stock");
       return;
     }
-    const newProduct: Product = {
-      id: `p${Date.now()}`,
+    const payload = {
       name: form.name.trim(),
       category: form.category,
       costPrice: cost,
       sellingPrice: sell,
       stock,
     };
-    setProducts((prev) => [newProduct, ...prev]);
-    setForm({ name: "", category: "Dairy", costPrice: "", sellingPrice: "", stock: "" });
+    if (mode === "edit" && editingId) {
+      updateProduct(editingId, payload);
+      toast.success(`${payload.name} updated`);
+    } else {
+      addProduct(payload);
+      toast.success(`${payload.name} added to inventory`);
+    }
     setOpen(false);
-    toast.success(`${newProduct.name} added to inventory`);
   };
 
-  const handleAddProductClick = () => {
-    if (authed) {
-      setOpen(true);
-    } else {
-      setLoginForm({ username: "", password: "" });
-      setLoginOpen(true);
+  const handleCategoryChange = (v: string) => {
+    if (v === ADD_NEW) {
+      setNewCatName("");
+      setNewCatOpen(true);
+      return;
     }
+    setForm((f) => ({ ...f, category: v }));
   };
 
-  const handleLogin = () => {
-    if (loginForm.username === "dpwbilal" && loginForm.password === "batainkrwalo") {
-      setAuthed(true);
-      setLoginOpen(false);
-      setOpen(true);
-      toast.success("Access granted");
-    } else {
-      toast.error("Invalid username or password");
+  const handleCreateCategory = () => {
+    const name = newCatName.trim();
+    if (!name) {
+      toast.error("Category name is required");
+      return;
     }
+    if (categories.includes(name)) {
+      toast.error("Category already exists");
+      return;
+    }
+    addCategory(name);
+    setForm((f) => ({ ...f, category: name }));
+    setNewCatOpen(false);
+    toast.success(`Category "${name}" created`);
   };
 
   const stockPill = (n: number) => {
@@ -120,7 +205,7 @@ const Inventory = () => {
           />
         </div>
         <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 sm:flex-wrap sm:overflow-visible">
-          {(["All", ...CATEGORIES] as Filter[]).map((c) => (
+          {(["All", ...categories] as Filter[]).map((c) => (
             <button
               key={c}
               onClick={() => setFilter(c)}
@@ -168,9 +253,18 @@ const Inventory = () => {
                   </span>
                 </td>
                 <td className="px-5 py-4 text-right">
-                  <button className="h-8 w-8 inline-grid place-items-center rounded-md text-muted-foreground hover:bg-surface hover:text-foreground transition-colors">
-                    <MoreVertical className="h-4 w-4" />
-                  </button>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <button className="h-8 w-8 inline-grid place-items-center rounded-md text-muted-foreground hover:bg-surface hover:text-foreground transition-colors">
+                        <MoreVertical className="h-4 w-4" />
+                      </button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-36">
+                      <DropdownMenuItem onClick={() => handleEditClick(p)} className="cursor-pointer">
+                        <Pencil className="h-4 w-4 mr-2" /> Edit product
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </td>
               </tr>
             ))}
@@ -197,9 +291,18 @@ const Inventory = () => {
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
                   <div className="font-semibold truncate">{p.name}</div>
-                  <button className="h-8 w-8 -mr-2 -mt-1 shrink-0 inline-grid place-items-center rounded-md text-muted-foreground hover:bg-surface hover:text-foreground transition-colors">
-                    <MoreVertical className="h-4 w-4" />
-                  </button>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <button className="h-8 w-8 -mr-2 -mt-1 shrink-0 inline-grid place-items-center rounded-md text-muted-foreground hover:bg-surface hover:text-foreground transition-colors">
+                        <MoreVertical className="h-4 w-4" />
+                      </button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-36">
+                      <DropdownMenuItem onClick={() => handleEditClick(p)} className="cursor-pointer">
+                        <Pencil className="h-4 w-4 mr-2" /> Edit product
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </div>
                 <div className="mt-1.5">
                   <CategoryPill category={p.category} />
@@ -231,10 +334,11 @@ const Inventory = () => {
         )}
       </div>
 
+      {/* Product form modal */}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Add Product</DialogTitle>
+            <DialogTitle>{mode === "edit" ? "Edit Product" : "Add Product"}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-2">
             <div className="space-y-1.5">
@@ -248,19 +352,19 @@ const Inventory = () => {
             </div>
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-muted-foreground">Category</label>
-              <Select
-                value={form.category}
-                onValueChange={(v) => setForm((f) => ({ ...f, category: v as Category }))}
-              >
+              <Select value={form.category} onValueChange={handleCategoryChange}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {CATEGORIES.map((c) => (
+                  {categories.map((c) => (
                     <SelectItem key={c} value={c}>
                       {c}
                     </SelectItem>
                   ))}
+                  <SelectItem value={ADD_NEW} className="text-primary font-medium">
+                    + Add new category
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -307,15 +411,61 @@ const Inventory = () => {
               Cancel
             </button>
             <button
-              onClick={handleAdd}
+              onClick={handleSave}
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors"
             >
-              <Plus className="h-4 w-4" /> Add Product
+              {mode === "edit" ? <><Pencil className="h-4 w-4" /> Save changes</> : <><Plus className="h-4 w-4" /> Add Product</>}
             </button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
+      {/* Add-new-category modal */}
+      <Dialog open={newCatOpen} onOpenChange={setNewCatOpen}>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle>New Category</DialogTitle>
+            <p className="text-sm text-muted-foreground">
+              Create a new product category. It will appear as a filter chip across the app.
+            </p>
+          </DialogHeader>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleCreateCategory();
+            }}
+            className="space-y-4 py-2"
+          >
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-muted-foreground">Category name</label>
+              <input
+                autoFocus
+                value={newCatName}
+                onChange={(e) => setNewCatName(e.target.value)}
+                placeholder="e.g. Medical"
+                className="w-full rounded-lg bg-input border border-primary/40 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition"
+              />
+            </div>
+            <DialogFooter className="gap-2 sm:gap-2">
+              <button
+                type="button"
+                onClick={() => setNewCatOpen(false)}
+                className="inline-flex items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-surface hover:text-foreground transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors"
+              >
+                <Plus className="h-4 w-4" /> Create
+              </button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Login modal */}
       <Dialog open={loginOpen} onOpenChange={setLoginOpen}>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
@@ -324,7 +474,7 @@ const Inventory = () => {
             </div>
             <DialogTitle className="text-center">Authentication Required</DialogTitle>
             <p className="text-center text-sm text-muted-foreground">
-              Sign in to add new products
+              Sign in to manage products
             </p>
           </DialogHeader>
           <form
