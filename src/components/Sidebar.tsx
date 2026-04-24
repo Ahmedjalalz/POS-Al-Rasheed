@@ -1,7 +1,16 @@
 import { NavLink } from "@/components/NavLink";
 import { LayoutDashboard, Package, PlusSquare, Receipt, Store, ChevronsLeft, LogOut } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { useInventoryStore } from "@/stores/inventoryStore";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
 
 const links = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -20,6 +29,18 @@ interface SidebarProps {
 const Sidebar = ({ inDrawer = false, onNavigate }: SidebarProps) => {
   const [collapsed, setCollapsed] = useState(false);
   const isCollapsed = !inDrawer && collapsed;
+  const [signOutOpen, setSignOutOpen] = useState(false);
+  const navigate = useNavigate();
+  const setAppAuthed = useInventoryStore((s) => s.setAppAuthed);
+  const setAuthed = useInventoryStore((s) => s.setAuthed);
+
+  const confirmSignOut = () => {
+    setAppAuthed(false);
+    setAuthed(false);
+    setSignOutOpen(false);
+    onNavigate?.();
+    navigate("/login", { replace: true });
+  };
 
   return (
     <aside
@@ -84,11 +105,39 @@ const Sidebar = ({ inDrawer = false, onNavigate }: SidebarProps) => {
           )}
         </div>
 
-        <button className="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors">
+        <button
+          onClick={() => setSignOutOpen(true)}
+          className="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
+        >
           <LogOut className="h-4 w-4" />
           {!isCollapsed && <span>Sign Out</span>}
         </button>
       </div>
+
+      <Dialog open={signOutOpen} onOpenChange={setSignOutOpen}>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle>Sign out?</DialogTitle>
+            <p className="text-sm text-muted-foreground">
+              Are you sure you want to sign out of StoreFlow?
+            </p>
+          </DialogHeader>
+          <DialogFooter className="gap-2 sm:gap-2">
+            <button
+              onClick={() => setSignOutOpen(false)}
+              className="inline-flex items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-surface hover:text-foreground transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              onClick={confirmSignOut}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-destructive px-4 py-2 text-sm font-semibold text-destructive-foreground hover:bg-destructive/90 transition-colors"
+            >
+              Yes, sign out
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </aside>
   );
 };
