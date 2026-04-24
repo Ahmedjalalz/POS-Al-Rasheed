@@ -43,6 +43,14 @@ const NewOrder = () => {
   const qtyOf = (id: string) => cart.find((i) => i.id === id)?.qty ?? 0;
 
   const complete = () => {
+    if (cart.length === 0) return;
+    const items = cart.map((i) => ({
+      productId: i.id,
+      name: i.name,
+      price: i.price,
+      qty: i.qty,
+    }));
+    useInventoryStore.getState().completeOrder(items);
     toast.success("Order completed", { description: `Total $${total.toFixed(2)}` });
     setCart([]);
   };

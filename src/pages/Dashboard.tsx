@@ -1,19 +1,65 @@
+import { useState } from "react";
 import PageHeader from "@/components/PageHeader";
-import { Package, ShoppingBag, DollarSign, AlertTriangle } from "lucide-react";
-import { ORDERS, PRODUCTS, orderTotal } from "@/data/mock";
+import { Package, ShoppingBag, DollarSign, AlertTriangle, TrendingUp, Eye, EyeOff, Lock } from "lucide-react";
+import { orderTotal } from "@/data/mock";
+import { useInventoryStore } from "@/stores/inventoryStore";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { toast } from "sonner";
+import { cn } from "@/lib/utils";
 
 const Dashboard = () => {
+  const PRODUCTS = useInventoryStore((s) => s.products);
+  const ORDERS = useInventoryStore((s) => s.orders);
+  const profitUnlocked = useInventoryStore((s) => s.profitUnlocked);
+  const setProfitUnlocked = useInventoryStore((s) => s.setProfitUnlocked);
+
   const lowStock = PRODUCTS.filter((p) => p.stock <= 10);
   const revenue = ORDERS.reduce((s, o) => s + orderTotal(o), 0);
+
+  // Profit = sum over all orders & items of (sellingPrice - costPrice) * qty
+  // (excludes tax — uses item-level prices only)
+  const profit = ORDERS.reduce((sum, o) => {
+    return (
+      sum +
+      o.items.reduce((s, line) => {
+        const product = PRODUCTS.find((p) => p.id === line.productId);
+        const cost = product?.costPrice ?? 0;
+        return s + (line.price - cost) * line.qty;
+      }, 0)
+    );
+  }, 0);
+
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [loginForm, setLoginForm] = useState({ username: "", password: "" });
+
+  const handleEyeClick = () => {
+    if (profitUnlocked) {
+      setProfitUnlocked(false);
+      return;
+    }
+    setLoginForm({ username: "", password: "" });
+    setLoginOpen(true);
+  };
+
+  const handleLogin = () => {
+    if (loginForm.username === "dpwbilal" && loginForm.password === "batainkrwalo") {
+      setProfitUnlocked(true);
+      setLoginOpen(false);
+      toast.success("Profit unlocked for this session");
+    } else {
+      toast.error("Invalid username or password");
+    }
+  };
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-[1400px] mx-auto">
       <PageHeader title="Dashboard" subtitle="Welcome back. Here's a snapshot of your store." />
 
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 mb-6">
+      <div className="grid grid-cols-2 xl:grid-cols-5 gap-3 sm:gap-4 mb-6">
         <Stat icon={Package} label="Products" value={PRODUCTS.length.toString()} />
         <Stat icon={ShoppingBag} label="Orders" value={ORDERS.length.toString()} />
-        <Stat icon={DollarSign} label="Revenue" value={`$${revenue.toFixed(2)}`} />
+        <Stat icon={DollarSign} label="Total Revenue" value={`$${revenue.toFixed(2)}`} />
+        <ProfitStat profit={profit} unlocked={profitUnlocked} onToggle={handleEyeClick} />
         <Stat icon={AlertTriangle} label="Low Stock" value={lowStock.length.toString()} accent />
       </div>
 
@@ -29,6 +75,54 @@ const Dashboard = () => {
           {lowStock.length === 0 && <div className="text-sm text-muted-foreground">All products are well-stocked.</div>}
         </div>
       </div>
+
+      {/* Profit auth modal */}
+      <Dialog open={loginOpen} onOpenChange={setLoginOpen}>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Lock className="h-4 w-4 text-primary" /> Authentication required
+            </DialogTitle>
+            <p className="text-sm text-muted-foreground">Sign in to reveal profit data.</p>
+          </DialogHeader>
+          <div className="space-y-3 py-2">
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-muted-foreground">Username</label>
+              <input
+                value={loginForm.username}
+                onChange={(e) => setLoginForm((f) => ({ ...f, username: e.target.value }))}
+                autoComplete="username"
+                className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-muted-foreground">Password</label>
+              <input
+                type="password"
+                value={loginForm.password}
+                onChange={(e) => setLoginForm((f) => ({ ...f, password: e.target.value }))}
+                onKeyDown={(e) => e.key === "Enter" && handleLogin()}
+                autoComplete="current-password"
+                className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
+              />
+            </div>
+          </div>
+          <DialogFooter className="gap-2 sm:gap-2">
+            <button
+              onClick={() => setLoginOpen(false)}
+              className="inline-flex items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-surface hover:text-foreground transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              onClick={handleLogin}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors"
+            >
+              Unlock
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
@@ -42,6 +136,46 @@ const Stat = ({ icon: Icon, label, value, accent }: { icon: React.ElementType; l
       </div>
     </div>
     <div className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight break-words">{value}</div>
+  </div>
+);
+
+const ProfitStat = ({ profit, unlocked, onToggle }: { profit: number; unlocked: boolean; onToggle: () => void }) => (
+  <div className="stat-card">
+    <div className="flex items-center justify-between">
+      <span className="text-sm text-muted-foreground">Total Profit</span>
+      <div className="flex items-center gap-1.5">
+        <button
+          onClick={onToggle}
+          aria-label={unlocked ? "Hide profit" : "Reveal profit"}
+          className="h-9 w-9 shrink-0 rounded-lg grid place-items-center ring-1 bg-success/15 text-success ring-success/20 hover:bg-success/25 transition-colors"
+        >
+          {unlocked ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+        </button>
+      </div>
+    </div>
+    <div className="mt-3 flex items-center gap-2">
+      <div
+        className={cn(
+          "text-2xl sm:text-3xl font-bold tracking-tight break-words transition-all duration-300 select-none",
+          !unlocked && "blur-md",
+        )}
+      >
+        ${profit.toFixed(2)}
+      </div>
+    </div>
+    {unlocked && (
+      <button
+        onClick={onToggle}
+        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+      >
+        <EyeOff className="h-3 w-3" /> Hide
+      </button>
+    )}
+    {!unlocked && (
+      <div className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground">
+        <Lock className="h-3 w-3" /> Tap eye to reveal
+      </div>
+    )}
   </div>
 );
 
