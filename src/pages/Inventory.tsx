@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Search, Plus, MoreVertical, Package2 } from "lucide-react";
+import { Search, Plus, MoreVertical, Package2, Lock, Eye, EyeOff } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import { CategoryPill } from "@/components/CategoryPill";
 import { CATEGORIES, PRODUCTS, type Category, type Product } from "@/data/mock";
@@ -27,6 +27,10 @@ const Inventory = () => {
   const [query, setQuery] = useState("");
   const [products, setProducts] = useState<Product[]>(PRODUCTS);
   const [open, setOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [authed, setAuthed] = useState(false);
+  const [loginForm, setLoginForm] = useState({ username: "", password: "" });
+  const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState<{
     name: string;
     category: Category;
