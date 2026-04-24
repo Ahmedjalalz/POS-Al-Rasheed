@@ -2,20 +2,70 @@ import { useMemo, useState } from "react";
 import { Search, Plus, MoreVertical, Package2 } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import { CategoryPill } from "@/components/CategoryPill";
-import { CATEGORIES, PRODUCTS, type Category } from "@/data/mock";
+import { CATEGORIES, PRODUCTS, type Category, type Product } from "@/data/mock";
 import { cn } from "@/lib/utils";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { toast } from "sonner";
 
 type Filter = "All" | Category;
 
 const Inventory = () => {
   const [filter, setFilter] = useState<Filter>("All");
   const [query, setQuery] = useState("");
+  const [products, setProducts] = useState<Product[]>(PRODUCTS);
+  const [open, setOpen] = useState(false);
+  const [form, setForm] = useState<{
+    name: string;
+    category: Category;
+    costPrice: string;
+    sellingPrice: string;
+    stock: string;
+  }>({ name: "", category: "Dairy", costPrice: "", sellingPrice: "", stock: "" });
 
   const rows = useMemo(() => {
-    return PRODUCTS.filter((p) => (filter === "All" ? true : p.category === filter)).filter((p) =>
+    return products.filter((p) => (filter === "All" ? true : p.category === filter)).filter((p) =>
       p.name.toLowerCase().includes(query.toLowerCase()),
     );
-  }, [filter, query]);
+  }, [filter, query, products]);
+
+  const handleAdd = () => {
+    if (!form.name.trim()) {
+      toast.error("Product name is required");
+      return;
+    }
+    const cost = parseFloat(form.costPrice);
+    const sell = parseFloat(form.sellingPrice);
+    const stock = parseInt(form.stock, 10);
+    if (Number.isNaN(cost) || Number.isNaN(sell) || Number.isNaN(stock)) {
+      toast.error("Please enter valid numbers for price and stock");
+      return;
+    }
+    const newProduct: Product = {
+      id: `p${Date.now()}`,
+      name: form.name.trim(),
+      category: form.category,
+      costPrice: cost,
+      sellingPrice: sell,
+      stock,
+    };
+    setProducts((prev) => [newProduct, ...prev]);
+    setForm({ name: "", category: "Dairy", costPrice: "", sellingPrice: "", stock: "" });
+    setOpen(false);
+    toast.success(`${newProduct.name} added to inventory`);
+  };
 
   const stockPill = (n: number) => {
     if (n <= 10) return "bg-warning/15 text-warning ring-warning/30";
