@@ -2,20 +2,70 @@ import { useMemo, useState } from "react";
 import { Search, Plus, MoreVertical, Package2 } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import { CategoryPill } from "@/components/CategoryPill";
-import { CATEGORIES, PRODUCTS, type Category } from "@/data/mock";
+import { CATEGORIES, PRODUCTS, type Category, type Product } from "@/data/mock";
 import { cn } from "@/lib/utils";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { toast } from "sonner";
 
 type Filter = "All" | Category;
 
 const Inventory = () => {
   const [filter, setFilter] = useState<Filter>("All");
   const [query, setQuery] = useState("");
+  const [products, setProducts] = useState<Product[]>(PRODUCTS);
+  const [open, setOpen] = useState(false);
+  const [form, setForm] = useState<{
+    name: string;
+    category: Category;
+    costPrice: string;
+    sellingPrice: string;
+    stock: string;
+  }>({ name: "", category: "Dairy", costPrice: "", sellingPrice: "", stock: "" });
 
   const rows = useMemo(() => {
-    return PRODUCTS.filter((p) => (filter === "All" ? true : p.category === filter)).filter((p) =>
+    return products.filter((p) => (filter === "All" ? true : p.category === filter)).filter((p) =>
       p.name.toLowerCase().includes(query.toLowerCase()),
     );
-  }, [filter, query]);
+  }, [filter, query, products]);
+
+  const handleAdd = () => {
+    if (!form.name.trim()) {
+      toast.error("Product name is required");
+      return;
+    }
+    const cost = parseFloat(form.costPrice);
+    const sell = parseFloat(form.sellingPrice);
+    const stock = parseInt(form.stock, 10);
+    if (Number.isNaN(cost) || Number.isNaN(sell) || Number.isNaN(stock)) {
+      toast.error("Please enter valid numbers for price and stock");
+      return;
+    }
+    const newProduct: Product = {
+      id: `p${Date.now()}`,
+      name: form.name.trim(),
+      category: form.category,
+      costPrice: cost,
+      sellingPrice: sell,
+      stock,
+    };
+    setProducts((prev) => [newProduct, ...prev]);
+    setForm({ name: "", category: "Dairy", costPrice: "", sellingPrice: "", stock: "" });
+    setOpen(false);
+    toast.success(`${newProduct.name} added to inventory`);
+  };
 
   const stockPill = (n: number) => {
     if (n <= 10) return "bg-warning/15 text-warning ring-warning/30";
@@ -26,7 +76,10 @@ const Inventory = () => {
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-[1400px] mx-auto">
       <PageHeader title="Inventory" subtitle="Manage your products and stock levels.">
-        <button className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors shadow-[0_0_0_1px_hsl(var(--primary)/0.4)]">
+        <button
+          onClick={() => setOpen(true)}
+          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors shadow-[0_0_0_1px_hsl(var(--primary)/0.4)]"
+        >
           <Plus className="h-4 w-4" /> Add Product
         </button>
       </PageHeader>
@@ -153,6 +206,91 @@ const Inventory = () => {
           </div>
         )}
       </div>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Add Product</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 py-2">
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-muted-foreground">Product name</label>
+              <input
+                value={form.name}
+                onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                placeholder="e.g. Almond Milk"
+                className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-muted-foreground">Category</label>
+              <Select
+                value={form.category}
+                onValueChange={(v) => setForm((f) => ({ ...f, category: v as Category }))}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {CATEGORIES.map((c) => (
+                    <SelectItem key={c} value={c}>
+                      {c}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-muted-foreground">Cost price</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={form.costPrice}
+                  onChange={(e) => setForm((f) => ({ ...f, costPrice: e.target.value }))}
+                  placeholder="0.00"
+                  className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-muted-foreground">Selling price</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={form.sellingPrice}
+                  onChange={(e) => setForm((f) => ({ ...f, sellingPrice: e.target.value }))}
+                  placeholder="0.00"
+                  className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
+                />
+              </div>
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-muted-foreground">Stock (units)</label>
+              <input
+                type="number"
+                value={form.stock}
+                onChange={(e) => setForm((f) => ({ ...f, stock: e.target.value }))}
+                placeholder="0"
+                className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
+              />
+            </div>
+          </div>
+          <DialogFooter className="gap-2 sm:gap-2">
+            <button
+              onClick={() => setOpen(false)}
+              className="inline-flex items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-surface hover:text-foreground transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              onClick={handleAdd}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors"
+            >
+              <Plus className="h-4 w-4" /> Add Product
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
