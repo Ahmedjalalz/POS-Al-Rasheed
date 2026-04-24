@@ -101,7 +101,7 @@ const Inventory = () => {
     <div className="p-4 sm:p-6 lg:p-8 max-w-[1400px] mx-auto">
       <PageHeader title="Inventory" subtitle="Manage your products and stock levels.">
         <button
-          onClick={() => setOpen(true)}
+          onClick={handleAddProductClick}
           className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors shadow-[0_0_0_1px_hsl(var(--primary)/0.4)]"
         >
           <Plus className="h-4 w-4" /> Add Product
