@@ -59,7 +59,7 @@ const NewOrder = () => {
     <div className="p-4 sm:p-6 lg:p-8 max-w-[1500px] mx-auto pb-32 lg:pb-8">
       <PageHeader title="New Order" subtitle="Build a customer order from your inventory." />
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_380px] gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_380px] gap-6 items-start">
         {/* Products */}
         <div>
           <div className="space-y-4 mb-5">
