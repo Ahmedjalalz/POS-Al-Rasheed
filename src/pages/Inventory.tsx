@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Search, Plus, MoreVertical, Package2, Lock, Eye, EyeOff, Pencil } from "lucide-react";
+import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { Search, Plus, MoreVertical, Package2, Lock, Eye, EyeOff, Pencil, Star } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import { CategoryPill } from "@/components/CategoryPill";
 import type { Category, Product } from "@/data/mock";
@@ -63,6 +63,13 @@ const Inventory = () => {
     sellingPrice: string;
     stock: string;
   }>({ name: "", category: categories[0] ?? "Dairy", costPrice: "", sellingPrice: "", stock: "" });
+
+  // Refs for keyboard-only Add Product flow
+  const nameRef = useRef<HTMLInputElement>(null);
+  const categoryTriggerRef = useRef<HTMLButtonElement>(null);
+  const costRef = useRef<HTMLInputElement>(null);
+  const sellingRef = useRef<HTMLInputElement>(null);
+  const stockRef = useRef<HTMLInputElement>(null);
 
   const rows = useMemo(
     () =>
@@ -134,8 +141,22 @@ const Inventory = () => {
       toast.error("Please enter valid numbers for price and stock");
       return;
     }
+    if (sell < cost) {
+      toast.error("Selling price must be higher than cost.");
+      return;
+    }
+    const trimmedName = form.name.trim();
+    const duplicate = products.some(
+      (p) =>
+        p.name.toLowerCase() === trimmedName.toLowerCase() &&
+        (mode === "create" || p.id !== editingId),
+    );
+    if (duplicate) {
+      toast.error("Product already exists.");
+      return;
+    }
     const payload = {
-      name: form.name.trim(),
+      name: trimmedName,
       category: form.category,
       costPrice: cost,
       sellingPrice: sell,
@@ -158,6 +179,8 @@ const Inventory = () => {
       return;
     }
     setForm((f) => ({ ...f, category: v }));
+    // After picking a category, jump to Cost price for fast keyboard entry
+    requestAnimationFrame(() => costRef.current?.focus());
   };
 
   const handleCreateCategory = () => {
