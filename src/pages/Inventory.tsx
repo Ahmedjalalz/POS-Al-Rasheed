@@ -407,12 +407,21 @@ const Inventory = () => {
           <DialogHeader>
             <DialogTitle>{mode === "edit" ? "Edit Product" : "Add Product"}</DialogTitle>
           </DialogHeader>
-          <div className="space-y-4 py-2">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleSave();
+            }}
+            className="space-y-4 py-2"
+          >
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-muted-foreground">Product name</label>
               <input
+                ref={nameRef}
+                autoFocus
                 value={form.name}
                 onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                onKeyDown={handleNameKeyDown}
                 placeholder="e.g. Almond Milk"
                 className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
               />
@@ -420,7 +429,7 @@ const Inventory = () => {
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-muted-foreground">Category</label>
               <Select value={form.category} onValueChange={handleCategoryChange}>
-                <SelectTrigger>
+                <SelectTrigger ref={categoryTriggerRef}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -439,10 +448,12 @@ const Inventory = () => {
               <div className="space-y-1.5">
                 <label className="text-xs font-medium text-muted-foreground">Cost price</label>
                 <input
+                  ref={costRef}
                   type="number"
                   step="0.01"
                   value={form.costPrice}
                   onChange={(e) => setForm((f) => ({ ...f, costPrice: e.target.value }))}
+                  onKeyDown={(e) => handlePriceKeyDown(e, "selling")}
                   placeholder="0.00"
                   className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
                 />
@@ -450,10 +461,12 @@ const Inventory = () => {
               <div className="space-y-1.5">
                 <label className="text-xs font-medium text-muted-foreground">Selling price</label>
                 <input
+                  ref={sellingRef}
                   type="number"
                   step="0.01"
                   value={form.sellingPrice}
                   onChange={(e) => setForm((f) => ({ ...f, sellingPrice: e.target.value }))}
+                  onKeyDown={(e) => handlePriceKeyDown(e, "stock")}
                   placeholder="0.00"
                   className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
                 />
@@ -462,28 +475,31 @@ const Inventory = () => {
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-muted-foreground">Stock (units)</label>
               <input
+                ref={stockRef}
                 type="number"
                 value={form.stock}
                 onChange={(e) => setForm((f) => ({ ...f, stock: e.target.value }))}
+                onKeyDown={handleStockKeyDown}
                 placeholder="0"
                 className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
               />
             </div>
-          </div>
-          <DialogFooter className="gap-2 sm:gap-2">
-            <button
-              onClick={() => setOpen(false)}
-              className="inline-flex items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-surface hover:text-foreground transition-colors"
-            >
-              Cancel
-            </button>
-            <button
-              onClick={handleSave}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors"
-            >
-              {mode === "edit" ? <><Pencil className="h-4 w-4" /> Save changes</> : <><Plus className="h-4 w-4" /> Add Product</>}
-            </button>
-          </DialogFooter>
+            <DialogFooter className="gap-2 sm:gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-surface hover:text-foreground transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors"
+              >
+                {mode === "edit" ? <><Pencil className="h-4 w-4" /> Save changes</> : <><Plus className="h-4 w-4" /> Add Product</>}
+              </button>
+            </DialogFooter>
+          </form>
         </DialogContent>
       </Dialog>
 
