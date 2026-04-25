@@ -54,7 +54,7 @@ const AppLayout = () => {
             <div className="h-8 w-8 rounded-md bg-primary/15 text-primary grid place-items-center ring-1 ring-primary/30">
               <Store className="h-4 w-4" />
             </div>
-            <span className="font-semibold">StoreFlow</span>
+            <span className="font-semibold">Bills Store</span>
           </div>
           <div className="w-10" aria-hidden />
         </header>
