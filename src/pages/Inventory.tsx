@@ -293,6 +293,12 @@ const Inventory = () => {
                       <Package2 className="h-4 w-4" />
                     </div>
                     <span className="font-medium">{p.name}</span>
+                    {isLowMargin(p) && (
+                      <Star
+                        aria-hidden
+                        className="h-3 w-3 text-red-500/80 fill-red-500/80 shrink-0"
+                      />
+                    )}
                   </div>
                 </td>
                 <td className="px-5 py-4">
@@ -343,7 +349,15 @@ const Inventory = () => {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
-                  <div className="font-semibold truncate">{p.name}</div>
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <div className="font-semibold truncate">{p.name}</div>
+                    {isLowMargin(p) && (
+                      <Star
+                        aria-hidden
+                        className="h-3 w-3 text-red-500/80 fill-red-500/80 shrink-0"
+                      />
+                    )}
+                  </div>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <button className="h-8 w-8 -mr-2 -mt-1 shrink-0 inline-grid place-items-center rounded-md text-muted-foreground hover:bg-surface hover:text-foreground transition-colors">
