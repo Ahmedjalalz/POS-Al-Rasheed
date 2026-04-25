@@ -205,6 +205,36 @@ const Inventory = () => {
     return "bg-success/15 text-success ring-success/30";
   };
 
+  const isLowMargin = (p: Product) => p.sellingPrice - p.costPrice < 2;
+
+  // Enter-key handlers for the Add/Edit Product flow
+  const handleNameKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      // Open the Select and move focus to its trigger
+      categoryTriggerRef.current?.focus();
+      categoryTriggerRef.current?.click();
+    }
+  };
+
+  const handlePriceKeyDown = (
+    e: KeyboardEvent<HTMLInputElement>,
+    next: "selling" | "stock",
+  ) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (next === "selling") sellingRef.current?.focus();
+      else stockRef.current?.focus();
+    }
+  };
+
+  const handleStockKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleSave();
+    }
+  };
+
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-[1400px] mx-auto">
       <PageHeader title="Inventory" subtitle="Manage your products and stock levels.">
