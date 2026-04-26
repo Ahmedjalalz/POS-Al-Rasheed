@@ -331,8 +331,8 @@ const Inventory = () => {
                 <td className="px-5 py-4">
                   <CategoryPill category={p.category} />
                 </td>
-                <td className="px-5 py-4 text-muted-foreground">${p.costPrice.toFixed(2)}</td>
-                <td className="px-5 py-4 font-medium">${p.sellingPrice.toFixed(2)}</td>
+                <td className="px-5 py-4 text-muted-foreground">{formatPkr(p.costPrice)}</td>
+                <td className="px-5 py-4 font-medium">{formatPkr(p.sellingPrice)}</td>
                 <td className="px-5 py-4">
                   <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset", stockPill(p.stock))}>
                     {p.stock} units
@@ -345,9 +345,15 @@ const Inventory = () => {
                         <MoreVertical className="h-4 w-4" />
                       </button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-36">
+                    <DropdownMenuContent align="end" className="w-44">
                       <DropdownMenuItem onClick={() => handleEditClick(p)} className="cursor-pointer">
                         <Pencil className="h-4 w-4 mr-2" /> Edit product
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={() => handleDeleteClick(p)}
+                        className="cursor-pointer text-destructive focus:text-destructive"
+                      >
+                        <Trash2 className="h-4 w-4 mr-2" /> Delete product
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
