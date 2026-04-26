@@ -1,7 +1,7 @@
 import { useState } from "react";
 import PageHeader from "@/components/PageHeader";
-import { Package, ShoppingBag, DollarSign, AlertTriangle, TrendingUp, Eye, EyeOff, Lock } from "lucide-react";
-import { orderTotal } from "@/data/mock";
+import { Package, ShoppingBag, AlertTriangle, Eye, EyeOff, Lock, Wallet, Archive } from "lucide-react";
+import { formatPkr, orderTotal } from "@/data/mock";
 import { useInventoryStore } from "@/stores/inventoryStore";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "sonner";
@@ -10,8 +10,10 @@ import { cn } from "@/lib/utils";
 const Dashboard = () => {
   const PRODUCTS = useInventoryStore((s) => s.products);
   const ORDERS = useInventoryStore((s) => s.orders);
+  const DELETIONS = useInventoryStore((s) => s.deletions);
   const profitUnlocked = useInventoryStore((s) => s.profitUnlocked);
   const setProfitUnlocked = useInventoryStore((s) => s.setProfitUnlocked);
+  const role = useInventoryStore((s) => s.role);
 
   const lowStock = PRODUCTS.filter((p) => p.stock <= 10);
   const revenue = ORDERS.reduce((s, o) => s + orderTotal(o), 0);
@@ -37,17 +39,27 @@ const Dashboard = () => {
       setProfitUnlocked(false);
       return;
     }
+    // Owner can reveal directly
+    if (role === "owner") {
+      setProfitUnlocked(true);
+      toast.success("Profit revealed");
+      return;
+    }
     setLoginForm({ username: "", password: "" });
     setLoginOpen(true);
   };
 
   const handleLogin = () => {
-    if (loginForm.username === "dpwbilal" && loginForm.password === "batainkrwalo") {
+    // Accept username+password OR just owner password (faster flow)
+    const ok =
+      (loginForm.username === "dpwbilal" && loginForm.password === "batainkrwalo") ||
+      (loginForm.username === "" && loginForm.password === "batainkrwalo");
+    if (ok) {
       setProfitUnlocked(true);
       setLoginOpen(false);
       toast.success("Profit unlocked for this session");
     } else {
-      toast.error("Invalid username or password");
+      toast.error("Incorrect Owner password");
     }
   };
 
@@ -58,7 +70,7 @@ const Dashboard = () => {
       <div className="grid grid-cols-2 xl:grid-cols-5 gap-3 sm:gap-4 mb-6">
         <Stat icon={Package} label="Products" value={PRODUCTS.length.toString()} />
         <Stat icon={ShoppingBag} label="Orders" value={ORDERS.length.toString()} />
-        <Stat icon={DollarSign} label="Total Revenue" value={`$${revenue.toFixed(2)}`} />
+        <Stat icon={Wallet} label="Total Revenue" value={formatPkr(revenue)} />
         <ProfitStat profit={profit} unlocked={profitUnlocked} onToggle={handleEyeClick} />
         <Stat icon={AlertTriangle} label="Low Stock" value={lowStock.length.toString()} accent />
       </div>
@@ -74,6 +86,53 @@ const Dashboard = () => {
           ))}
           {lowStock.length === 0 && <div className="text-sm text-muted-foreground">All products are well-stocked.</div>}
         </div>
+      </div>
+
+      {/* Returns & Waste Logs */}
+      <div className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-6">
+        <div className="flex items-center justify-between mb-4 gap-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <Archive className="h-4 w-4 text-destructive shrink-0" />
+            <h2 className="font-semibold truncate">Returns &amp; Waste Logs</h2>
+          </div>
+          <span className="text-xs text-muted-foreground shrink-0">{DELETIONS.length} entries</span>
+        </div>
+        {DELETIONS.length === 0 ? (
+          <div className="text-sm text-muted-foreground">No deletions yet. Removed products will be archived here.</div>
+        ) : (
+          <div className="space-y-2">
+            {DELETIONS.map((d) => (
+              <div key={d.id} className="rounded-lg border border-border/60 bg-background/40 p-3 sm:p-4">
+                <div className="flex items-start justify-between gap-3 flex-wrap">
+                  <div className="min-w-0">
+                    <div className="font-medium truncate">{d.productName}</div>
+                    <div className="text-xs text-muted-foreground mt-0.5">
+                      {d.category} · {d.deletedAt} · by {d.deletedBy}
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ring-inset bg-destructive/15 text-destructive ring-destructive/30 shrink-0">
+                    {d.reason}
+                  </span>
+                </div>
+                <div className="mt-2 grid grid-cols-3 gap-2 text-[11px]">
+                  <div>
+                    <div className="text-muted-foreground">Cost</div>
+                    <div className="font-medium text-xs">{formatPkr(d.costPrice)}</div>
+                  </div>
+                  <div>
+                    <div className="text-muted-foreground">Sell</div>
+                    <div className="font-medium text-xs">{formatPkr(d.sellingPrice)}</div>
+                  </div>
+                  <div>
+                    <div className="text-muted-foreground">Stock at delete</div>
+                    <div className="font-medium text-xs">{d.stock} units</div>
+                  </div>
+                </div>
+                <p className="mt-2 text-xs text-muted-foreground italic">"{d.comment}"</p>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Profit auth modal */}
@@ -161,7 +220,7 @@ const ProfitStat = ({ profit, unlocked, onToggle }: { profit: number; unlocked: 
         )}
         aria-hidden={!unlocked}
       >
-        ${profit.toFixed(2)}
+        {formatPkr(profit)}
       </div>
     </div>
     {unlocked && (

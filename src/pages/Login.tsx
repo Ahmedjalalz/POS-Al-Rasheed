@@ -1,14 +1,23 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { Lock, User, Store, Eye, EyeOff, ArrowRight } from "lucide-react";
-import { useInventoryStore } from "@/stores/inventoryStore";
+import { Lock, User, Store, Eye, EyeOff, ArrowRight, Crown, UserRound } from "lucide-react";
+import { useInventoryStore, type Role } from "@/stores/inventoryStore";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils";
+
+const CREDS: Record<Exclude<Role, null>, { username: string; password: string }> = {
+  owner:    { username: "dpwbilal", password: "batainkrwalo" },
+  employee: { username: "periperi", password: "kelakhalo" },
+};
 
 const Login = () => {
   const navigate = useNavigate();
   const setAppAuthed = useInventoryStore((s) => s.setAppAuthed);
+  const setRole = useInventoryStore((s) => s.setRole);
+  const setAuthed = useInventoryStore((s) => s.setAuthed);
   const appAuthed = useInventoryStore((s) => s.appAuthed);
 
+  const [activeRole, setActiveRole] = useState<Exclude<Role, null>>("owner");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -21,17 +30,20 @@ const Login = () => {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // brief delay so the browser's password manager can offer to save
     setTimeout(() => {
-      if (username === "dpwbilal" && password === "batainkrwalo") {
+      const expected = CREDS[activeRole];
+      if (username === expected.username && password === expected.password) {
+        setRole(activeRole);
         setAppAuthed(true);
-        toast.success("Welcome back");
+        // Owner gets profit/manage gate auto-unlocked for the session
+        setAuthed(activeRole === "owner");
+        toast.success(`Welcome, ${activeRole === "owner" ? "Owner" : "Employee"}`);
         navigate("/new-order", { replace: true });
       } else {
         toast.error("Invalid username or password");
         setLoading(false);
       }
-    }, 250);
+    }, 200);
   };
 
   return (
@@ -67,6 +79,34 @@ const Login = () => {
             </div>
             <h1 className="mt-4 text-2xl font-semibold tracking-tight">Bills Store</h1>
             <p className="mt-1 text-sm text-white/55">Sign in to continue</p>
+          </div>
+
+          {/* Role tabs */}
+          <div className="mt-6 grid grid-cols-2 gap-2 rounded-xl bg-white/5 p-1 ring-1 ring-white/10">
+            {(["owner", "employee"] as const).map((r) => {
+              const Icon = r === "owner" ? Crown : UserRound;
+              const active = activeRole === r;
+              return (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => {
+                    setActiveRole(r);
+                    setUsername("");
+                    setPassword("");
+                  }}
+                  className={cn(
+                    "flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-medium transition-colors",
+                    active
+                      ? "bg-white text-[hsl(0_0%_7%)] shadow"
+                      : "text-white/70 hover:text-white",
+                  )}
+                >
+                  <Icon className="h-4 w-4" />
+                  {r === "owner" ? "Owner" : "Employee"}
+                </button>
+              );
+            })}
           </div>
 
           {/* Form */}
@@ -115,7 +155,7 @@ const Login = () => {
             disabled={loading}
             className="group mt-6 w-full inline-flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-[hsl(0_0%_7%)] hover:bg-white/90 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed transition shadow-lg"
           >
-            <span>{loading ? "Signing in..." : "Login"}</span>
+            <span>{loading ? "Signing in..." : `Login as ${activeRole === "owner" ? "Owner" : "Employee"}`}</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </button>
         </form>

@@ -1,8 +1,8 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { Search, Plus, MoreVertical, Package2, Lock, Eye, EyeOff, Pencil, Star } from "lucide-react";
+import { Search, Plus, MoreVertical, Package2, Lock, Eye, EyeOff, Pencil, Star, Trash2 } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import { CategoryPill } from "@/components/CategoryPill";
-import type { Category, Product } from "@/data/mock";
+import { formatPkr, type Category, type DeletionReason, type Product } from "@/data/mock";
 import { useInventoryStore } from "@/stores/inventoryStore";
 import { cn } from "@/lib/utils";
 import {
@@ -39,6 +39,8 @@ const Inventory = () => {
   const setAuthed = useInventoryStore((s) => s.setAuthed);
   const addProduct = useInventoryStore((s) => s.addProduct);
   const updateProduct = useInventoryStore((s) => s.updateProduct);
+  const deleteProduct = useInventoryStore((s) => s.deleteProduct);
+  const role = useInventoryStore((s) => s.role);
   const addCategory = useInventoryStore((s) => s.addCategory);
 
   const [filter, setFilter] = useState<Filter>("All");
@@ -57,15 +59,24 @@ const Inventory = () => {
   const [newCatName, setNewCatName] = useState("");
 
   const [form, setForm] = useState<{
-    name: string;
+    brand: string;
+    variant: string;
     category: Category;
     costPrice: string;
     sellingPrice: string;
     stock: string;
-  }>({ name: "", category: categories[0] ?? "Dairy", costPrice: "", sellingPrice: "", stock: "" });
+  }>({
+    brand: "",
+    variant: "",
+    category: categories[0] ?? "Other",
+    costPrice: "",
+    sellingPrice: "",
+    stock: "",
+  });
 
   // Refs for keyboard-only Add Product flow
   const nameRef = useRef<HTMLInputElement>(null);
+  const variantRef = useRef<HTMLInputElement>(null);
   const categoryTriggerRef = useRef<HTMLButtonElement>(null);
   const costRef = useRef<HTMLInputElement>(null);
   const sellingRef = useRef<HTMLInputElement>(null);
@@ -83,8 +94,9 @@ const Inventory = () => {
     setMode("create");
     setEditingId(null);
     setForm({
-      name: "",
-      category: categories[0] ?? "Dairy",
+      brand: "",
+      variant: "",
+      category: categories[0] ?? "Other",
       costPrice: "",
       sellingPrice: "",
       stock: "",
@@ -96,7 +108,8 @@ const Inventory = () => {
     setMode("edit");
     setEditingId(p.id);
     setForm({
-      name: p.name,
+      brand: p.brand,
+      variant: p.variant,
       category: p.category,
       costPrice: String(p.costPrice),
       sellingPrice: String(p.sellingPrice),
@@ -116,6 +129,56 @@ const Inventory = () => {
 
   const handleEditClick = (p: Product) => requireAuth(() => openEditForm(p), p);
 
+  // ---- Delete flow ----
+  const [deleteTarget, setDeleteTarget] = useState<Product | null>(null);
+  const [deleteAuthOpen, setDeleteAuthOpen] = useState(false);
+  const [deleteFormOpen, setDeleteFormOpen] = useState(false);
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deleteShowPassword, setDeleteShowPassword] = useState(false);
+  const [deleteReason, setDeleteReason] = useState<DeletionReason>("Returning to Company");
+  const [deleteComment, setDeleteComment] = useState("");
+
+  const handleDeleteClick = (p: Product) => {
+    setDeleteTarget(p);
+    if (role === "owner" || authed) {
+      setDeleteFormOpen(true);
+      return;
+    }
+    setDeletePassword("");
+    setDeleteAuthOpen(true);
+  };
+
+  const verifyDeletePassword = () => {
+    if (deletePassword === "batainkrwalo") {
+      setAuthed(true);
+      setDeleteAuthOpen(false);
+      setDeleteFormOpen(true);
+    } else {
+      toast.error("Incorrect Owner password");
+    }
+  };
+
+  const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+
+  const confirmDelete = () => {
+    if (!deleteTarget) return;
+    const wc = wordCount(deleteComment);
+    if (wc < 20 || wc > 150) {
+      toast.error(`Comment must be 20–150 words (currently ${wc}).`);
+      return;
+    }
+    deleteProduct(deleteTarget.id, {
+      reason: deleteReason,
+      comment: deleteComment.trim(),
+      deletedBy: role === "owner" ? "Owner" : "Employee",
+    });
+    toast.success(`${deleteTarget.name} deleted and archived.`);
+    setDeleteFormOpen(false);
+    setDeleteTarget(null);
+    setDeleteComment("");
+    setDeleteReason("Returning to Company");
+  };
+
   const handleLogin = () => {
     if (loginForm.username === "dpwbilal" && loginForm.password === "batainkrwalo") {
       setAuthed(true);
@@ -130,8 +193,14 @@ const Inventory = () => {
   };
 
   const handleSave = () => {
-    if (!form.name.trim()) {
-      toast.error("Product name is required");
+    const brand = form.brand.trim();
+    const variant = form.variant.trim();
+    if (!brand) {
+      toast.error("Brand / product name is required");
+      return;
+    }
+    if (!variant) {
+      toast.error("Variant (e.g. 1kg, 250ml) is required");
       return;
     }
     const cost = parseFloat(form.costPrice);
@@ -145,10 +214,10 @@ const Inventory = () => {
       toast.error("Selling price must be higher than cost.");
       return;
     }
-    const trimmedName = form.name.trim();
+    const fullName = `${brand} (${variant})`;
     const duplicate = products.some(
       (p) =>
-        p.name.toLowerCase() === trimmedName.toLowerCase() &&
+        p.name.toLowerCase() === fullName.toLowerCase() &&
         (mode === "create" || p.id !== editingId),
     );
     if (duplicate) {
@@ -156,7 +225,9 @@ const Inventory = () => {
       return;
     }
     const payload = {
-      name: trimmedName,
+      name: fullName,
+      brand,
+      variant,
       category: form.category,
       costPrice: cost,
       sellingPrice: sell,
@@ -205,13 +276,19 @@ const Inventory = () => {
     return "bg-success/15 text-success ring-success/30";
   };
 
-  const isLowMargin = (p: Product) => p.sellingPrice - p.costPrice < 2;
+  const isLowMargin = (p: Product) => p.sellingPrice - p.costPrice < 50;
 
   // Enter-key handlers for the Add/Edit Product flow
   const handleNameKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       e.preventDefault();
-      // Open the Select and move focus to its trigger
+      variantRef.current?.focus();
+    }
+  };
+
+  const handleVariantKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
       categoryTriggerRef.current?.focus();
       categoryTriggerRef.current?.click();
     }
@@ -304,8 +381,8 @@ const Inventory = () => {
                 <td className="px-5 py-4">
                   <CategoryPill category={p.category} />
                 </td>
-                <td className="px-5 py-4 text-muted-foreground">${p.costPrice.toFixed(2)}</td>
-                <td className="px-5 py-4 font-medium">${p.sellingPrice.toFixed(2)}</td>
+                <td className="px-5 py-4 text-muted-foreground">{formatPkr(p.costPrice)}</td>
+                <td className="px-5 py-4 font-medium">{formatPkr(p.sellingPrice)}</td>
                 <td className="px-5 py-4">
                   <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset", stockPill(p.stock))}>
                     {p.stock} units
@@ -318,9 +395,15 @@ const Inventory = () => {
                         <MoreVertical className="h-4 w-4" />
                       </button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-36">
+                    <DropdownMenuContent align="end" className="w-44">
                       <DropdownMenuItem onClick={() => handleEditClick(p)} className="cursor-pointer">
                         <Pencil className="h-4 w-4 mr-2" /> Edit product
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={() => handleDeleteClick(p)}
+                        className="cursor-pointer text-destructive focus:text-destructive"
+                      >
+                        <Trash2 className="h-4 w-4 mr-2" /> Delete product
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -364,9 +447,15 @@ const Inventory = () => {
                         <MoreVertical className="h-4 w-4" />
                       </button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-36">
+                    <DropdownMenuContent align="end" className="w-44">
                       <DropdownMenuItem onClick={() => handleEditClick(p)} className="cursor-pointer">
                         <Pencil className="h-4 w-4 mr-2" /> Edit product
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={() => handleDeleteClick(p)}
+                        className="cursor-pointer text-destructive focus:text-destructive"
+                      >
+                        <Trash2 className="h-4 w-4 mr-2" /> Delete product
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -377,11 +466,11 @@ const Inventory = () => {
                 <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
                   <div>
                     <div className="text-muted-foreground">Cost</div>
-                    <div className="font-medium text-sm">${p.costPrice.toFixed(2)}</div>
+                    <div className="font-medium text-sm">{formatPkr(p.costPrice)}</div>
                   </div>
                   <div>
                     <div className="text-muted-foreground">Selling</div>
-                    <div className="font-medium text-sm">${p.sellingPrice.toFixed(2)}</div>
+                    <div className="font-medium text-sm">{formatPkr(p.sellingPrice)}</div>
                   </div>
                   <div>
                     <div className="text-muted-foreground">Stock</div>
@@ -414,17 +503,30 @@ const Inventory = () => {
             }}
             className="space-y-4 py-2"
           >
-            <div className="space-y-1.5">
-              <label className="text-xs font-medium text-muted-foreground">Product name</label>
-              <input
-                ref={nameRef}
-                autoFocus
-                value={form.name}
-                onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                onKeyDown={handleNameKeyDown}
-                placeholder="e.g. Almond Milk"
-                className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
-              />
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-muted-foreground">Brand / Name</label>
+                <input
+                  ref={nameRef}
+                  autoFocus
+                  value={form.brand}
+                  onChange={(e) => setForm((f) => ({ ...f, brand: e.target.value }))}
+                  onKeyDown={handleNameKeyDown}
+                  placeholder="e.g. Sufi"
+                  className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-muted-foreground">Variant</label>
+                <input
+                  ref={variantRef}
+                  value={form.variant}
+                  onChange={(e) => setForm((f) => ({ ...f, variant: e.target.value }))}
+                  onKeyDown={handleVariantKeyDown}
+                  placeholder="e.g. 1kg"
+                  className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
+                />
+              </div>
             </div>
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-muted-foreground">Category</label>
@@ -603,6 +705,156 @@ const Inventory = () => {
             >
               Login
             </button>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Delete — Owner password gate (employees only) */}
+      <Dialog open={deleteAuthOpen} onOpenChange={setDeleteAuthOpen}>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Lock className="h-4 w-4 text-destructive" /> Owner password required
+            </DialogTitle>
+            <p className="text-sm text-muted-foreground">
+              Deleting a product is restricted. Please enter the Owner password to continue.
+            </p>
+          </DialogHeader>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              verifyDeletePassword();
+            }}
+            className="space-y-3 py-2"
+          >
+            <div className="relative">
+              <input
+                autoFocus
+                type={deleteShowPassword ? "text" : "password"}
+                value={deletePassword}
+                onChange={(e) => setDeletePassword(e.target.value)}
+                placeholder="Owner password"
+                className="w-full rounded-lg bg-input border border-border px-3 py-2 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-destructive/40 focus:border-destructive/40 transition"
+              />
+              <button
+                type="button"
+                onClick={() => setDeleteShowPassword((s) => !s)}
+                className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 grid place-items-center rounded-md text-muted-foreground hover:text-foreground transition-colors"
+                aria-label={deleteShowPassword ? "Hide password" : "Show password"}
+              >
+                {deleteShowPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+            <DialogFooter className="gap-2 sm:gap-2">
+              <button
+                type="button"
+                onClick={() => setDeleteAuthOpen(false)}
+                className="inline-flex items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-surface hover:text-foreground transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-destructive px-4 py-2 text-sm font-semibold text-destructive-foreground hover:bg-destructive/90 transition-colors"
+              >
+                Continue
+              </button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Delete — reason + audit comment */}
+      <Dialog open={deleteFormOpen} onOpenChange={setDeleteFormOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-destructive">
+              <Trash2 className="h-4 w-4" /> Delete product
+            </DialogTitle>
+            <p className="text-sm text-muted-foreground">
+              This will be archived to <span className="font-medium text-foreground">Returns &amp; Waste Logs</span>.
+            </p>
+          </DialogHeader>
+
+          {deleteTarget && (
+            <div className="rounded-lg border border-border bg-background/40 p-3 text-sm">
+              <div className="font-medium">{deleteTarget.name}</div>
+              <div className="mt-1.5 grid grid-cols-3 gap-2 text-xs">
+                <div>
+                  <div className="text-muted-foreground">Cost</div>
+                  <div className="font-medium">{formatPkr(deleteTarget.costPrice)}</div>
+                </div>
+                <div>
+                  <div className="text-muted-foreground">Sell</div>
+                  <div className="font-medium">{formatPkr(deleteTarget.sellingPrice)}</div>
+                </div>
+                <div>
+                  <div className="text-muted-foreground">Stock</div>
+                  <div className="font-medium">{deleteTarget.stock} units</div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              confirmDelete();
+            }}
+            className="space-y-4 py-2"
+          >
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-muted-foreground">Reason</label>
+              <Select
+                value={deleteReason}
+                onValueChange={(v) => setDeleteReason(v as DeletionReason)}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Returning to Company">Returning to Company</SelectItem>
+                  <SelectItem value="No longer selling">No longer selling</SelectItem>
+                  <SelectItem value="Expired">Expired</SelectItem>
+                  <SelectItem value="Other">Other</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-medium text-muted-foreground">Comment (20–150 words)</label>
+                <span className={cn(
+                  "text-[11px]",
+                  wordCount(deleteComment) < 20 || wordCount(deleteComment) > 150
+                    ? "text-destructive"
+                    : "text-muted-foreground",
+                )}>
+                  {wordCount(deleteComment)} words
+                </span>
+              </div>
+              <textarea
+                value={deleteComment}
+                onChange={(e) => setDeleteComment(e.target.value)}
+                rows={5}
+                placeholder="Describe what happened, batch / supplier info, expiry date, decision context…"
+                className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-destructive/40 focus:border-destructive/40 transition resize-none"
+              />
+            </div>
+            <DialogFooter className="gap-2 sm:gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setDeleteFormOpen(false)}
+                className="inline-flex items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-surface hover:text-foreground transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-destructive px-4 py-2 text-sm font-semibold text-destructive-foreground hover:bg-destructive/90 transition-colors"
+              >
+                <Trash2 className="h-4 w-4" /> Delete &amp; Archive
+              </button>
+            </DialogFooter>
           </form>
         </DialogContent>
       </Dialog>

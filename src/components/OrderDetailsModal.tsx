@@ -1,6 +1,6 @@
 import { X, Printer } from "lucide-react";
 import { useEffect } from "react";
-import { orderItemsCount, orderSubtotal, type Order } from "@/data/mock";
+import { formatPkr, orderItemsCount, orderSubtotal, type Order } from "@/data/mock";
 
 interface Props {
   order: Order | null;
@@ -15,9 +15,7 @@ const OrderDetailsModal = ({ order, onClose }: Props) => {
   }, [onClose]);
 
   if (!order) return null;
-  const subtotal = orderSubtotal(order);
-  const tax = subtotal * 0.1;
-  const total = subtotal + tax;
+  const total = orderSubtotal(order);
 
   return (
     <div
@@ -64,21 +62,19 @@ const OrderDetailsModal = ({ order, onClose }: Props) => {
                   <div className="min-w-0">
                     <div className="font-medium truncate">{i.name}</div>
                     <div className="text-xs text-muted-foreground">
-                      ${i.price.toFixed(2)} × {i.qty}
+                      {formatPkr(i.price)} × {i.qty}
                     </div>
                   </div>
-                  <div className="font-semibold shrink-0">${(i.price * i.qty).toFixed(2)}</div>
+                  <div className="font-semibold shrink-0">{formatPkr(i.price * i.qty)}</div>
                 </div>
               ))}
             </div>
           </div>
 
           <div className="space-y-2 border-t border-border pt-4">
-            <Row label="Subtotal" value={`$${subtotal.toFixed(2)}`} />
-            <Row label="Tax (10%)" value={`$${tax.toFixed(2)}`} />
-            <div className="flex items-baseline justify-between pt-2 border-t border-border">
+            <div className="flex items-baseline justify-between pt-2">
               <span className="text-sm text-muted-foreground">Total</span>
-              <span className="text-2xl font-bold text-primary">${total.toFixed(2)}</span>
+              <span className="text-2xl font-bold text-primary">{formatPkr(total)}</span>
             </div>
           </div>
         </div>

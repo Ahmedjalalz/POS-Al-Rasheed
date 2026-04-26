@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Eye, ShoppingBag, DollarSign, TrendingUp } from "lucide-react";
+import { Eye, ShoppingBag, Wallet, TrendingUp } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
-import { orderItemsCount, orderTotal, type Order } from "@/data/mock";
+import { formatPkr, orderItemsCount, orderTotal, type Order } from "@/data/mock";
 import { useInventoryStore } from "@/stores/inventoryStore";
 import OrderDetailsModal from "@/components/OrderDetailsModal";
 
@@ -18,8 +18,8 @@ const Orders = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
         <Stat icon={ShoppingBag} label="Total Orders" value={ORDERS.length.toString()} />
-        <Stat icon={DollarSign} label="Total Revenue" value={`$${totalRevenue.toFixed(2)}`} />
-        <Stat icon={TrendingUp} label="Avg. Order Value" value={`$${avg.toFixed(2)}`} />
+        <Stat icon={Wallet} label="Total Revenue" value={formatPkr(totalRevenue)} />
+        <Stat icon={TrendingUp} label="Avg. Order Value" value={formatPkr(avg)} />
       </div>
 
       {/* Desktop / tablet table */}
@@ -44,7 +44,7 @@ const Orders = () => {
                 <td className="px-5 py-4 text-muted-foreground">{o.date}</td>
                 <td className="px-5 py-4">{orderItemsCount(o)}</td>
                 <td className="px-5 py-4">{o.employee}</td>
-                <td className="px-5 py-4 font-semibold">${orderTotal(o).toFixed(2)}</td>
+                <td className="px-5 py-4 font-semibold">{formatPkr(orderTotal(o))}</td>
                 <td className="px-5 py-4">
                   <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-success/15 text-success ring-success/30 capitalize">
                     {o.status}
@@ -87,7 +87,7 @@ const Orders = () => {
               </div>
               <div>
                 <div className="text-muted-foreground">Total</div>
-                <div className="font-semibold text-sm">${orderTotal(o).toFixed(2)}</div>
+                <div className="font-semibold text-sm">{formatPkr(orderTotal(o))}</div>
               </div>
             </div>
             <button
