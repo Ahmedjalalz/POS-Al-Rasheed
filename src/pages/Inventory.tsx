@@ -397,9 +397,15 @@ const Inventory = () => {
                         <MoreVertical className="h-4 w-4" />
                       </button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-36">
+                    <DropdownMenuContent align="end" className="w-44">
                       <DropdownMenuItem onClick={() => handleEditClick(p)} className="cursor-pointer">
                         <Pencil className="h-4 w-4 mr-2" /> Edit product
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={() => handleDeleteClick(p)}
+                        className="cursor-pointer text-destructive focus:text-destructive"
+                      >
+                        <Trash2 className="h-4 w-4 mr-2" /> Delete product
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -410,11 +416,11 @@ const Inventory = () => {
                 <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
                   <div>
                     <div className="text-muted-foreground">Cost</div>
-                    <div className="font-medium text-sm">${p.costPrice.toFixed(2)}</div>
+                    <div className="font-medium text-sm">{formatPkr(p.costPrice)}</div>
                   </div>
                   <div>
                     <div className="text-muted-foreground">Selling</div>
-                    <div className="font-medium text-sm">${p.sellingPrice.toFixed(2)}</div>
+                    <div className="font-medium text-sm">{formatPkr(p.sellingPrice)}</div>
                   </div>
                   <div>
                     <div className="text-muted-foreground">Stock</div>
@@ -447,17 +453,30 @@ const Inventory = () => {
             }}
             className="space-y-4 py-2"
           >
-            <div className="space-y-1.5">
-              <label className="text-xs font-medium text-muted-foreground">Product name</label>
-              <input
-                ref={nameRef}
-                autoFocus
-                value={form.name}
-                onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                onKeyDown={handleNameKeyDown}
-                placeholder="e.g. Almond Milk"
-                className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
-              />
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-muted-foreground">Brand / Name</label>
+                <input
+                  ref={nameRef}
+                  autoFocus
+                  value={form.brand}
+                  onChange={(e) => setForm((f) => ({ ...f, brand: e.target.value }))}
+                  onKeyDown={handleNameKeyDown}
+                  placeholder="e.g. Sufi"
+                  className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-muted-foreground">Variant</label>
+                <input
+                  ref={variantRef}
+                  value={form.variant}
+                  onChange={(e) => setForm((f) => ({ ...f, variant: e.target.value }))}
+                  onKeyDown={handleVariantKeyDown}
+                  placeholder="e.g. 1kg"
+                  className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
+                />
+              </div>
             </div>
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-muted-foreground">Category</label>
