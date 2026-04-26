@@ -1,8 +1,8 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { Search, Plus, MoreVertical, Package2, Lock, Eye, EyeOff, Pencil, Star } from "lucide-react";
+import { Search, Plus, MoreVertical, Package2, Lock, Eye, EyeOff, Pencil, Star, Trash2 } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import { CategoryPill } from "@/components/CategoryPill";
-import type { Category, Product } from "@/data/mock";
+import { formatPkr, type Category, type DeletionReason, type Product } from "@/data/mock";
 import { useInventoryStore } from "@/stores/inventoryStore";
 import { cn } from "@/lib/utils";
 import {
@@ -39,6 +39,8 @@ const Inventory = () => {
   const setAuthed = useInventoryStore((s) => s.setAuthed);
   const addProduct = useInventoryStore((s) => s.addProduct);
   const updateProduct = useInventoryStore((s) => s.updateProduct);
+  const deleteProduct = useInventoryStore((s) => s.deleteProduct);
+  const role = useInventoryStore((s) => s.role);
   const addCategory = useInventoryStore((s) => s.addCategory);
 
   const [filter, setFilter] = useState<Filter>("All");
@@ -57,15 +59,24 @@ const Inventory = () => {
   const [newCatName, setNewCatName] = useState("");
 
   const [form, setForm] = useState<{
-    name: string;
+    brand: string;
+    variant: string;
     category: Category;
     costPrice: string;
     sellingPrice: string;
     stock: string;
-  }>({ name: "", category: categories[0] ?? "Dairy", costPrice: "", sellingPrice: "", stock: "" });
+  }>({
+    brand: "",
+    variant: "",
+    category: categories[0] ?? "Other",
+    costPrice: "",
+    sellingPrice: "",
+    stock: "",
+  });
 
   // Refs for keyboard-only Add Product flow
   const nameRef = useRef<HTMLInputElement>(null);
+  const variantRef = useRef<HTMLInputElement>(null);
   const categoryTriggerRef = useRef<HTMLButtonElement>(null);
   const costRef = useRef<HTMLInputElement>(null);
   const sellingRef = useRef<HTMLInputElement>(null);
@@ -83,8 +94,9 @@ const Inventory = () => {
     setMode("create");
     setEditingId(null);
     setForm({
-      name: "",
-      category: categories[0] ?? "Dairy",
+      brand: "",
+      variant: "",
+      category: categories[0] ?? "Other",
       costPrice: "",
       sellingPrice: "",
       stock: "",
@@ -96,7 +108,8 @@ const Inventory = () => {
     setMode("edit");
     setEditingId(p.id);
     setForm({
-      name: p.name,
+      brand: p.brand,
+      variant: p.variant,
       category: p.category,
       costPrice: String(p.costPrice),
       sellingPrice: String(p.sellingPrice),
@@ -130,8 +143,14 @@ const Inventory = () => {
   };
 
   const handleSave = () => {
-    if (!form.name.trim()) {
-      toast.error("Product name is required");
+    const brand = form.brand.trim();
+    const variant = form.variant.trim();
+    if (!brand) {
+      toast.error("Brand / product name is required");
+      return;
+    }
+    if (!variant) {
+      toast.error("Variant (e.g. 1kg, 250ml) is required");
       return;
     }
     const cost = parseFloat(form.costPrice);
@@ -145,10 +164,10 @@ const Inventory = () => {
       toast.error("Selling price must be higher than cost.");
       return;
     }
-    const trimmedName = form.name.trim();
+    const fullName = `${brand} (${variant})`;
     const duplicate = products.some(
       (p) =>
-        p.name.toLowerCase() === trimmedName.toLowerCase() &&
+        p.name.toLowerCase() === fullName.toLowerCase() &&
         (mode === "create" || p.id !== editingId),
     );
     if (duplicate) {
@@ -156,7 +175,9 @@ const Inventory = () => {
       return;
     }
     const payload = {
-      name: trimmedName,
+      name: fullName,
+      brand,
+      variant,
       category: form.category,
       costPrice: cost,
       sellingPrice: sell,
@@ -205,13 +226,19 @@ const Inventory = () => {
     return "bg-success/15 text-success ring-success/30";
   };
 
-  const isLowMargin = (p: Product) => p.sellingPrice - p.costPrice < 2;
+  const isLowMargin = (p: Product) => p.sellingPrice - p.costPrice < 50;
 
   // Enter-key handlers for the Add/Edit Product flow
   const handleNameKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       e.preventDefault();
-      // Open the Select and move focus to its trigger
+      variantRef.current?.focus();
+    }
+  };
+
+  const handleVariantKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
       categoryTriggerRef.current?.focus();
       categoryTriggerRef.current?.click();
     }
