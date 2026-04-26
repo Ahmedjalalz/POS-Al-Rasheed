@@ -129,6 +129,56 @@ const Inventory = () => {
 
   const handleEditClick = (p: Product) => requireAuth(() => openEditForm(p), p);
 
+  // ---- Delete flow ----
+  const [deleteTarget, setDeleteTarget] = useState<Product | null>(null);
+  const [deleteAuthOpen, setDeleteAuthOpen] = useState(false);
+  const [deleteFormOpen, setDeleteFormOpen] = useState(false);
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deleteShowPassword, setDeleteShowPassword] = useState(false);
+  const [deleteReason, setDeleteReason] = useState<DeletionReason>("Returning to Company");
+  const [deleteComment, setDeleteComment] = useState("");
+
+  const handleDeleteClick = (p: Product) => {
+    setDeleteTarget(p);
+    if (role === "owner" || authed) {
+      setDeleteFormOpen(true);
+      return;
+    }
+    setDeletePassword("");
+    setDeleteAuthOpen(true);
+  };
+
+  const verifyDeletePassword = () => {
+    if (deletePassword === "batainkrwalo") {
+      setAuthed(true);
+      setDeleteAuthOpen(false);
+      setDeleteFormOpen(true);
+    } else {
+      toast.error("Incorrect Owner password");
+    }
+  };
+
+  const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+
+  const confirmDelete = () => {
+    if (!deleteTarget) return;
+    const wc = wordCount(deleteComment);
+    if (wc < 20 || wc > 150) {
+      toast.error(`Comment must be 20–150 words (currently ${wc}).`);
+      return;
+    }
+    deleteProduct(deleteTarget.id, {
+      reason: deleteReason,
+      comment: deleteComment.trim(),
+      deletedBy: role === "owner" ? "Owner" : "Employee",
+    });
+    toast.success(`${deleteTarget.name} deleted and archived.`);
+    setDeleteFormOpen(false);
+    setDeleteTarget(null);
+    setDeleteComment("");
+    setDeleteReason("Returning to Company");
+  };
+
   const handleLogin = () => {
     if (loginForm.username === "dpwbilal" && loginForm.password === "batainkrwalo") {
       setAuthed(true);
