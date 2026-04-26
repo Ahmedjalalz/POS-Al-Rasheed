@@ -33,10 +33,15 @@ const Sidebar = ({ inDrawer = false, onNavigate }: SidebarProps) => {
   const navigate = useNavigate();
   const setAppAuthed = useInventoryStore((s) => s.setAppAuthed);
   const setAuthed = useInventoryStore((s) => s.setAuthed);
+  const setRole = useInventoryStore((s) => s.setRole);
+  const role = useInventoryStore((s) => s.role);
+  const setProfitUnlocked = useInventoryStore((s) => s.setProfitUnlocked);
 
   const confirmSignOut = () => {
     setAppAuthed(false);
     setAuthed(false);
+    setRole(null);
+    setProfitUnlocked(false);
     setSignOutOpen(false);
     onNavigate?.();
     navigate("/login", { replace: true });
@@ -95,12 +100,16 @@ const Sidebar = ({ inDrawer = false, onNavigate }: SidebarProps) => {
 
         <div className={cn("flex items-center gap-3 rounded-lg p-2", !isCollapsed && "bg-sidebar-accent/40")}>
           <div className="h-9 w-9 rounded-full bg-primary text-primary-foreground grid place-items-center font-semibold shrink-0">
-            E
+            {role === "owner" ? "O" : "E"}
           </div>
           {!isCollapsed && (
             <div className="min-w-0 flex-1">
-              <div className="text-sm font-medium text-sidebar-accent-foreground truncate">Employee</div>
-              <div className="text-xs text-muted-foreground truncate">Employee</div>
+              <div className="text-sm font-medium text-sidebar-accent-foreground truncate">
+                {role === "owner" ? "Owner" : "Employee"}
+              </div>
+              <div className="text-xs text-muted-foreground truncate">
+                {role === "owner" ? "Full access" : "Limited access"}
+              </div>
             </div>
           )}
         </div>
