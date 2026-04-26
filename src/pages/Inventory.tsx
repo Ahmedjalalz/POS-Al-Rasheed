@@ -708,6 +708,156 @@ const Inventory = () => {
           </form>
         </DialogContent>
       </Dialog>
+
+      {/* Delete — Owner password gate (employees only) */}
+      <Dialog open={deleteAuthOpen} onOpenChange={setDeleteAuthOpen}>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Lock className="h-4 w-4 text-destructive" /> Owner password required
+            </DialogTitle>
+            <p className="text-sm text-muted-foreground">
+              Deleting a product is restricted. Please enter the Owner password to continue.
+            </p>
+          </DialogHeader>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              verifyDeletePassword();
+            }}
+            className="space-y-3 py-2"
+          >
+            <div className="relative">
+              <input
+                autoFocus
+                type={deleteShowPassword ? "text" : "password"}
+                value={deletePassword}
+                onChange={(e) => setDeletePassword(e.target.value)}
+                placeholder="Owner password"
+                className="w-full rounded-lg bg-input border border-border px-3 py-2 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-destructive/40 focus:border-destructive/40 transition"
+              />
+              <button
+                type="button"
+                onClick={() => setDeleteShowPassword((s) => !s)}
+                className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 grid place-items-center rounded-md text-muted-foreground hover:text-foreground transition-colors"
+                aria-label={deleteShowPassword ? "Hide password" : "Show password"}
+              >
+                {deleteShowPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+            <DialogFooter className="gap-2 sm:gap-2">
+              <button
+                type="button"
+                onClick={() => setDeleteAuthOpen(false)}
+                className="inline-flex items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-surface hover:text-foreground transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-destructive px-4 py-2 text-sm font-semibold text-destructive-foreground hover:bg-destructive/90 transition-colors"
+              >
+                Continue
+              </button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Delete — reason + audit comment */}
+      <Dialog open={deleteFormOpen} onOpenChange={setDeleteFormOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-destructive">
+              <Trash2 className="h-4 w-4" /> Delete product
+            </DialogTitle>
+            <p className="text-sm text-muted-foreground">
+              This will be archived to <span className="font-medium text-foreground">Returns &amp; Waste Logs</span>.
+            </p>
+          </DialogHeader>
+
+          {deleteTarget && (
+            <div className="rounded-lg border border-border bg-background/40 p-3 text-sm">
+              <div className="font-medium">{deleteTarget.name}</div>
+              <div className="mt-1.5 grid grid-cols-3 gap-2 text-xs">
+                <div>
+                  <div className="text-muted-foreground">Cost</div>
+                  <div className="font-medium">{formatPkr(deleteTarget.costPrice)}</div>
+                </div>
+                <div>
+                  <div className="text-muted-foreground">Sell</div>
+                  <div className="font-medium">{formatPkr(deleteTarget.sellingPrice)}</div>
+                </div>
+                <div>
+                  <div className="text-muted-foreground">Stock</div>
+                  <div className="font-medium">{deleteTarget.stock} units</div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              confirmDelete();
+            }}
+            className="space-y-4 py-2"
+          >
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-muted-foreground">Reason</label>
+              <Select
+                value={deleteReason}
+                onValueChange={(v) => setDeleteReason(v as DeletionReason)}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Returning to Company">Returning to Company</SelectItem>
+                  <SelectItem value="No longer selling">No longer selling</SelectItem>
+                  <SelectItem value="Expired">Expired</SelectItem>
+                  <SelectItem value="Other">Other</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-medium text-muted-foreground">Comment (20–150 words)</label>
+                <span className={cn(
+                  "text-[11px]",
+                  wordCount(deleteComment) < 20 || wordCount(deleteComment) > 150
+                    ? "text-destructive"
+                    : "text-muted-foreground",
+                )}>
+                  {wordCount(deleteComment)} words
+                </span>
+              </div>
+              <textarea
+                value={deleteComment}
+                onChange={(e) => setDeleteComment(e.target.value)}
+                rows={5}
+                placeholder="Describe what happened, batch / supplier info, expiry date, decision context…"
+                className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-destructive/40 focus:border-destructive/40 transition resize-none"
+              />
+            </div>
+            <DialogFooter className="gap-2 sm:gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setDeleteFormOpen(false)}
+                className="inline-flex items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-surface hover:text-foreground transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-destructive px-4 py-2 text-sm font-semibold text-destructive-foreground hover:bg-destructive/90 transition-colors"
+              >
+                <Trash2 className="h-4 w-4" /> Delete &amp; Archive
+              </button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
