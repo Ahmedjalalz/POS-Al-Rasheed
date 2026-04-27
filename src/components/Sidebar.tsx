@@ -1,9 +1,10 @@
 import { NavLink } from "@/components/NavLink";
-import { LayoutDashboard, Package, PlusSquare, Receipt, Store, ChevronsLeft, LogOut } from "lucide-react";
+import { LayoutDashboard, Package, PlusSquare, Receipt, Store, ChevronsLeft, LogOut, BarChart3 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { useInventoryStore } from "@/stores/inventoryStore";
+import ThemeToggle from "./ThemeToggle";
 import {
   Dialog,
   DialogContent,
@@ -12,7 +13,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 
-const links = [
+const baseLinks = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/inventory", label: "Inventory", icon: Package },
   { to: "/new-order", label: "New Order", icon: PlusSquare },
@@ -36,6 +37,11 @@ const Sidebar = ({ inDrawer = false, onNavigate }: SidebarProps) => {
   const setRole = useInventoryStore((s) => s.setRole);
   const role = useInventoryStore((s) => s.role);
   const setProfitUnlocked = useInventoryStore((s) => s.setProfitUnlocked);
+
+  const links =
+    role === "owner"
+      ? [...baseLinks, { to: "/reports", label: "Reports", icon: BarChart3 }]
+      : baseLinks;
 
   const confirmSignOut = () => {
     setAppAuthed(false);
@@ -68,6 +74,17 @@ const Sidebar = ({ inDrawer = false, onNavigate }: SidebarProps) => {
             </div>
           )}
         </div>
+        {!isCollapsed && (
+          <div className="mt-4 flex items-center justify-between gap-2">
+            <span className="text-xs text-muted-foreground">Theme</span>
+            <ThemeToggle />
+          </div>
+        )}
+        {isCollapsed && (
+          <div className="mt-4 flex justify-center">
+            <ThemeToggle compact />
+          </div>
+        )}
       </div>
 
       {/* Nav */}
