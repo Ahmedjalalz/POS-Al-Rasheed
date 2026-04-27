@@ -26,7 +26,7 @@ const OrderDetailsModal = ({ order, onClose }: Props) => {
         onClick={(e) => e.stopPropagation()}
         className="w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-xl border border-border bg-card shadow-2xl animate-scale-in"
       >
-        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-border sticky top-0 bg-card z-10">
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-border sticky top-0 bg-card z-10 receipt-modal-header">
           <h3 className="text-base sm:text-lg font-semibold truncate">
             Order Details — <span className="font-mono text-primary">{order.id}</span>
           </h3>
@@ -80,7 +80,10 @@ const OrderDetailsModal = ({ order, onClose }: Props) => {
         </div>
 
         <div className="px-4 sm:px-6 py-4 border-t border-border flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-2 sticky bottom-0 bg-card">
-          <button className="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-surface hover:text-foreground transition-colors">
+          <button
+            onClick={() => window.print()}
+            className="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-surface hover:text-foreground transition-colors"
+          >
             <Printer className="h-4 w-4" /> Print Receipt
           </button>
           <button
