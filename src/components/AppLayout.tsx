@@ -2,6 +2,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Menu, Store, Crown, UserRound } from "lucide-react";
 import Sidebar from "./Sidebar";
+import ThemeToggle from "./ThemeToggle";
 import { cn } from "@/lib/utils";
 import { useInventoryStore } from "@/stores/inventoryStore";
 
@@ -9,6 +10,29 @@ const AppLayout = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const role = useInventoryStore((s) => s.role);
+  const theme = useInventoryStore((s) => s.theme);
+
+  // Apply theme to <html> so design tokens flip globally.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === "light") root.classList.add("light");
+    else root.classList.remove("light");
+  }, [theme]);
+
+  // Global "/" shortcut → focus the page-level search input.
+  // Pages register a CustomEvent listener `bs:focus-search`.
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.key !== "/") return;
+      const t = e.target as HTMLElement | null;
+      const tag = t?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || t?.isContentEditable) return;
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent("bs:focus-search"));
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, []);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -58,7 +82,7 @@ const AppLayout = () => {
             </div>
             <span className="font-semibold">Bills Store</span>
           </div>
-          <div className="w-10" aria-hidden />
+          <ThemeToggle compact />
         </header>
 
         <main className="flex-1 min-w-0 overflow-x-hidden animate-fade-in">

@@ -1,7 +1,31 @@
-import { useMemo, useState } from "react";
-import { Search, Minus, Plus, Trash2, ShoppingCart, CheckCircle2, X, ChevronRight, Package2 } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  Search,
+  Minus,
+  Plus,
+  Trash2,
+  ShoppingCart,
+  CheckCircle2,
+  X,
+  ChevronRight,
+  Package2,
+  MoreVertical,
+  RotateCcw,
+  Keyboard,
+  Lock,
+  Printer,
+  Banknote,
+  CreditCard,
+  Building2,
+} from "lucide-react";
 import PageHeader from "@/components/PageHeader";
-import { formatPkr, type Category, type Product } from "@/data/mock";
+import {
+  formatPkr,
+  orderTotal,
+  type Category,
+  type PaymentMethod,
+  type Product,
+} from "@/data/mock";
 import { useInventoryStore } from "@/stores/inventoryStore";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -10,19 +34,89 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
+  DialogFooter,
 } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type Filter = "All" | Category;
 interface CartItem { id: string; name: string; price: number; qty: number; }
 
+const PAYMENTS: { value: PaymentMethod; icon: typeof Banknote }[] = [
+  { value: "Cash", icon: Banknote },
+  { value: "Card", icon: CreditCard },
+  { value: "Bank Transfer", icon: Building2 },
+];
+
 const NewOrder = () => {
   const PRODUCTS = useInventoryStore((s) => s.products);
   const CATEGORIES = useInventoryStore((s) => s.categories);
+  const ORDERS = useInventoryStore((s) => s.orders);
+  const SHORTCUTS = useInventoryStore((s) => s.shortcuts);
+  const upsertShortcut = useInventoryStore((s) => s.upsertShortcut);
+  const removeShortcut = useInventoryStore((s) => s.removeShortcut);
+  const returnOrderItem = useInventoryStore((s) => s.returnOrderItem);
   const role = useInventoryStore((s) => s.role);
+
   const [filter, setFilter] = useState<Filter>("All");
   const [query, setQuery] = useState("");
   const [cart, setCart] = useState<CartItem[]>([]);
   const [openBrand, setOpenBrand] = useState<{ brand: string; category: Category } | null>(null);
+
+  const [payment, setPayment] = useState<PaymentMethod>("Cash");
+  const [printReceipt, setPrintReceipt] = useState(true);
+
+  // Quick Action: Returns
+  const [returnsOpen, setReturnsOpen] = useState(false);
+
+  // Quick Action: Shortcuts
+  const [shortcutsAuthOpen, setShortcutsAuthOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [shortcutPwd, setShortcutPwd] = useState("");
+
+  // Last completed order — for receipt print
+  const [lastReceipt, setLastReceipt] = useState<{
+    id: string;
+    date: string;
+    items: CartItem[];
+    total: number;
+    payment: PaymentMethod;
+    cashier: string;
+  } | null>(null);
+
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  // Listen for global "/" focus event from AppLayout
+  useEffect(() => {
+    const focus = () => searchRef.current?.focus();
+    window.addEventListener("bs:focus-search", focus);
+    return () => window.removeEventListener("bs:focus-search", focus);
+  }, []);
+
+  // Quick Key 'Y' opens Returns
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "y" && e.key !== "Y") return;
+      const t = e.target as HTMLElement | null;
+      const tag = t?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || t?.isContentEditable) return;
+      e.preventDefault();
+      setReturnsOpen(true);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   /** Filter products by chip + search, then group by brand. */
   const brandGroups = useMemo(() => {
@@ -55,7 +149,8 @@ const NewOrder = () => {
   }, [PRODUCTS, openBrand]);
 
   const add = (id: string) => {
-    const p = PRODUCTS.find((x) => x.id === id)!;
+    const p = PRODUCTS.find((x) => x.id === id);
+    if (!p) return;
     if (p.stock <= 0) {
       toast.error("Out of stock");
       return;
@@ -74,6 +169,21 @@ const NewOrder = () => {
   const itemCount = cart.reduce((s, i) => s + i.qty, 0);
   const qtyOf = (id: string) => cart.find((i) => i.id === id)?.qty ?? 0;
 
+  /** Shortcut-code: if the search exactly matches a code, Enter adds the product. */
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== "Enter") return;
+    const code = query.trim();
+    if (!code) return;
+    const match = SHORTCUTS.find((s) => s.code === code);
+    if (match) {
+      add(match.productId);
+      const p = PRODUCTS.find((x) => x.id === match.productId);
+      toast.success(`Added: ${p?.name ?? match.productId}`, { description: `Code "${code}"` });
+      setQuery("");
+      e.preventDefault();
+    }
+  };
+
   const complete = () => {
     if (cart.length === 0) return;
     const items = cart.map((i) => ({
@@ -82,14 +192,57 @@ const NewOrder = () => {
       price: i.price,
       qty: i.qty,
     }));
-    useInventoryStore.getState().completeOrder(items, role === "owner" ? "Owner" : "Employee");
-    toast.success("Order completed", { description: `Total ${formatPkr(total)}` });
+    const cashier = role === "owner" ? "Owner" : "Employee";
+    useInventoryStore.getState().completeOrder(items, cashier, payment);
+    const receipt = {
+      id: `ORD-${String(ORDERS.length + 1).padStart(3, "0")}`,
+      date: new Date().toLocaleString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+      items: [...cart],
+      total,
+      payment,
+      cashier,
+    };
+    toast.success("Order completed", { description: `Total ${formatPkr(total)} · ${payment}` });
     setCart([]);
+    if (printReceipt) {
+      setLastReceipt(receipt);
+      // Wait for the receipt DOM to render before invoking print.
+      requestAnimationFrame(() => requestAnimationFrame(() => window.print()));
+    }
+  };
+
+  const handleShortcutsClick = () => {
+    if (role === "owner") {
+      setShortcutsOpen(true);
+      return;
+    }
+    setShortcutPwd("");
+    setShortcutsAuthOpen(true);
+  };
+
+  const verifyShortcutPwd = () => {
+    if (shortcutPwd === "batainkrwalo") {
+      setShortcutsAuthOpen(false);
+      setShortcutsOpen(true);
+    } else {
+      toast.error("Incorrect Owner password");
+    }
   };
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-[1500px] mx-auto pb-32 lg:pb-8">
-      <PageHeader title="New Order" subtitle="Build a customer order from your inventory." />
+      <PageHeader title="New Order" subtitle="Build a customer order from your inventory.">
+        <QuickActionMenu
+          onReturns={() => setReturnsOpen(true)}
+          onShortcuts={handleShortcutsClick}
+        />
+      </PageHeader>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_380px] gap-6 items-start">
         {/* Products */}
@@ -98,9 +251,11 @@ const NewOrder = () => {
             <div className="relative w-full sm:max-w-md">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <input
+                ref={searchRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search brand, variant…"
+                onKeyDown={handleSearchKeyDown}
+                placeholder="Search brand, variant, or shortcut code… (press / to focus)"
                 className="w-full rounded-lg bg-input border border-border pl-10 pr-3 py-2.5 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
               />
             </div>
@@ -113,7 +268,6 @@ const NewOrder = () => {
             </div>
           </div>
 
-          {/* Brand cards */}
           <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
             {brandGroups.map((g) => {
               const totalStock = g.variants.reduce((s, v) => s + v.stock, 0);
@@ -162,8 +316,8 @@ const NewOrder = () => {
           </div>
         </div>
 
-        {/* Cart — sticky dark navy sidebar */}
-        <aside className="hidden lg:flex lg:sticky lg:top-6 self-start rounded-xl border border-border flex-col max-h-[calc(100vh-3rem)] bg-[hsl(222_47%_7%)] shadow-[0_10px_40px_-12px_hsl(var(--primary)/0.25)]">
+        {/* Cart — sticky sidebar (theme-aware) */}
+        <aside className="hidden lg:flex lg:sticky lg:top-6 self-start rounded-xl border border-border flex-col max-h-[calc(100vh-3rem)] bg-card shadow-[0_10px_40px_-12px_hsl(var(--primary)/0.25)]">
           <div className="px-5 py-4 border-b border-border flex items-center gap-2">
             <ShoppingCart className="h-4 w-4 text-primary" />
             <h2 className="font-semibold">Current Order</h2>
@@ -178,7 +332,7 @@ const NewOrder = () => {
               </div>
             )}
             {cart.map((i) => (
-              <div key={i.id} className="rounded-lg bg-card/60 border border-border/60 p-3 animate-fade-in">
+              <div key={i.id} className="rounded-lg bg-background/40 border border-border/60 p-3 animate-fade-in">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="font-medium truncate">{i.name}</div>
@@ -204,15 +358,54 @@ const NewOrder = () => {
             ))}
           </div>
 
-          <div className="border-t border-border p-5 space-y-2.5">
-            <div className="flex items-baseline justify-between pt-2">
+          <div className="border-t border-border p-5 space-y-3">
+            {/* Payment selector */}
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Payment</label>
+              <div className="grid grid-cols-3 gap-1.5 rounded-lg bg-background/40 p-1 ring-1 ring-border">
+                {PAYMENTS.map(({ value, icon: Icon }) => (
+                  <button
+                    key={value}
+                    onClick={() => setPayment(value)}
+                    className={cn(
+                      "inline-flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium transition-colors",
+                      payment === value
+                        ? "bg-primary text-primary-foreground"
+                        : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    {value === "Bank Transfer" ? "Bank" : value}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Print toggle */}
+            <label className="flex items-center justify-between gap-3 rounded-lg bg-background/40 px-3 py-2 ring-1 ring-border cursor-pointer">
+              <span className="inline-flex items-center gap-2 text-sm">
+                <Printer className="h-4 w-4 text-muted-foreground" />
+                Print Receipt
+              </span>
+              <span className={cn("relative h-5 w-9 rounded-full transition-colors", printReceipt ? "bg-primary" : "bg-muted")}>
+                <span className={cn("absolute top-0.5 h-4 w-4 rounded-full bg-background transition-all", printReceipt ? "left-[18px]" : "left-0.5")} />
+              </span>
+              <input
+                type="checkbox"
+                className="sr-only"
+                checked={printReceipt}
+                onChange={(e) => setPrintReceipt(e.target.checked)}
+              />
+            </label>
+
+            <div className="flex items-baseline justify-between pt-1">
               <span className="text-sm text-muted-foreground">Total</span>
               <span className="text-2xl font-bold text-primary">{formatPkr(total)}</span>
             </div>
             <button
               disabled={cart.length === 0}
               onClick={complete}
-              className="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="mt-1 w-full inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <CheckCircle2 className="h-4 w-4" /> Complete Order
             </button>
@@ -274,29 +467,315 @@ const NewOrder = () => {
         </DialogContent>
       </Dialog>
 
+      {/* Returns modal */}
+      <ReturnsDialog
+        open={returnsOpen}
+        onClose={() => setReturnsOpen(false)}
+        onReturn={(orderId, productId) => {
+          returnOrderItem(orderId, productId);
+          toast.success("Item returned to stock");
+        }}
+      />
+
+      {/* Shortcuts owner-password gate */}
+      <Dialog open={shortcutsAuthOpen} onOpenChange={setShortcutsAuthOpen}>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Lock className="h-4 w-4 text-primary" /> Owner password required
+            </DialogTitle>
+            <p className="text-sm text-muted-foreground">Enter the Owner password to manage shortcut codes.</p>
+          </DialogHeader>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              verifyShortcutPwd();
+            }}
+            className="space-y-3 py-2"
+          >
+            <input
+              autoFocus
+              type="password"
+              value={shortcutPwd}
+              onChange={(e) => setShortcutPwd(e.target.value)}
+              placeholder="Owner password"
+              className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
+            />
+            <DialogFooter className="gap-2 sm:gap-2">
+              <button type="button" onClick={() => setShortcutsAuthOpen(false)} className="inline-flex items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-surface hover:text-foreground transition-colors">
+                Cancel
+              </button>
+              <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors">
+                Continue
+              </button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Shortcuts manager */}
+      <ShortcutsDialog
+        open={shortcutsOpen}
+        onClose={() => setShortcutsOpen(false)}
+        shortcuts={SHORTCUTS}
+        products={PRODUCTS}
+        onSave={upsertShortcut}
+        onRemove={removeShortcut}
+      />
+
       {/* Mobile floating cart */}
       <MobileCart
         cart={cart}
         total={total}
+        payment={payment}
+        setPayment={setPayment}
+        printReceipt={printReceipt}
+        setPrintReceipt={setPrintReceipt}
         onAdd={add}
         onDec={dec}
         onRemove={remove}
         onComplete={complete}
       />
+
+      {/* Hidden print-only receipt */}
+      {lastReceipt && <ReceiptPrint receipt={lastReceipt} />}
     </div>
   );
 };
 
+/* ---------------- Quick Action menu ---------------- */
+
+const QuickActionMenu = ({
+  onReturns,
+  onShortcuts,
+}: {
+  onReturns: () => void;
+  onShortcuts: () => void;
+}) => (
+  <DropdownMenu>
+    <DropdownMenuTrigger asChild>
+      <button className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-surface transition-colors">
+        <MoreVertical className="h-4 w-4" /> Quick Actions
+      </button>
+    </DropdownMenuTrigger>
+    <DropdownMenuContent align="end" className="w-52">
+      <DropdownMenuItem onClick={onReturns} className="cursor-pointer">
+        <RotateCcw className="h-4 w-4 mr-2" /> Returns
+        <span className="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-muted text-muted-foreground">Y</span>
+      </DropdownMenuItem>
+      <DropdownMenuItem onClick={onShortcuts} className="cursor-pointer">
+        <Keyboard className="h-4 w-4 mr-2" /> Shortcuts Manager
+      </DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+);
+
+/* ---------------- Returns dialog ---------------- */
+
+const ReturnsDialog = ({
+  open,
+  onClose,
+  onReturn,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onReturn: (orderId: string, productId: string) => void;
+}) => {
+  const orders = useInventoryStore((s) => s.orders);
+  const [q, setQ] = useState("");
+  const filtered = orders.filter(
+    (o) =>
+      !q ||
+      o.id.toLowerCase().includes(q.toLowerCase()) ||
+      o.items.some((i) => i.name.toLowerCase().includes(q.toLowerCase())),
+  );
+
+  return (
+    <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <RotateCcw className="h-4 w-4 text-primary" /> Returns
+          </DialogTitle>
+          <p className="text-sm text-muted-foreground">
+            Pick a previous sale and return an item to stock. No password required.
+          </p>
+        </DialogHeader>
+        <div className="space-y-3">
+          <input
+            autoFocus
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search by order ID or product name…"
+            className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
+          />
+          <div className="max-h-[55vh] overflow-y-auto space-y-3">
+            {filtered.length === 0 && (
+              <div className="text-center py-8 text-sm text-muted-foreground">
+                No orders found.
+              </div>
+            )}
+            {filtered.map((o) => (
+              <div key={o.id} className="rounded-lg border border-border bg-background/40 p-3">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <div className="min-w-0">
+                    <div className="font-mono text-primary text-sm truncate">{o.id}</div>
+                    <div className="text-[11px] text-muted-foreground">{o.date} · {o.payment}</div>
+                  </div>
+                  <span className="text-xs font-semibold">{formatPkr(orderTotal(o))}</span>
+                </div>
+                <ul className="divide-y divide-border/60">
+                  {o.items.map((i) => (
+                    <li key={i.productId} className="flex items-center justify-between gap-2 py-2">
+                      <div className="min-w-0">
+                        <div className={cn("text-sm truncate", i.returned && "line-through text-muted-foreground")}>{i.name}</div>
+                        <div className="text-[11px] text-muted-foreground">{i.qty} × {formatPkr(i.price)}</div>
+                      </div>
+                      <button
+                        disabled={i.returned}
+                        onClick={() => onReturn(o.id, i.productId)}
+                        className="inline-flex items-center gap-1 rounded-md bg-warning/15 text-warning ring-1 ring-warning/30 px-2.5 py-1 text-xs font-semibold hover:bg-warning/25 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        <RotateCcw className="h-3 w-3" /> {i.returned ? "Returned" : "Return"}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+/* ---------------- Shortcuts Manager ---------------- */
+
+const ShortcutsDialog = ({
+  open,
+  onClose,
+  shortcuts,
+  products,
+  onSave,
+  onRemove,
+}: {
+  open: boolean;
+  onClose: () => void;
+  shortcuts: { code: string; productId: string }[];
+  products: Product[];
+  onSave: (code: string, productId: string) => void;
+  onRemove: (code: string) => void;
+}) => {
+  const [code, setCode] = useState("");
+  const [productId, setProductId] = useState<string>("");
+
+  const submit = () => {
+    const c = code.trim();
+    if (!c) return toast.error("Code is required");
+    if (!productId) return toast.error("Select a product");
+    onSave(c, productId);
+    toast.success(`Code "${c}" linked`);
+    setCode("");
+    setProductId("");
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <Keyboard className="h-4 w-4 text-primary" /> Shortcuts Manager
+          </DialogTitle>
+          <p className="text-sm text-muted-foreground">
+            Type a code in the search bar and press Enter to instantly add the linked product.
+          </p>
+        </DialogHeader>
+
+        <div className="space-y-3">
+          <div className="grid grid-cols-[100px_1fr_auto] gap-2 items-end">
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Code</label>
+              <input
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                placeholder="1"
+                className="w-full rounded-lg bg-input border border-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Product</label>
+              <Select value={productId} onValueChange={setProductId}>
+                <SelectTrigger><SelectValue placeholder="Select a product…" /></SelectTrigger>
+                <SelectContent className="max-h-[40vh]">
+                  {products.map((p) => (
+                    <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <button
+              onClick={submit}
+              className="inline-flex items-center justify-center gap-1 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors"
+            >
+              <Plus className="h-4 w-4" /> Save
+            </button>
+          </div>
+
+          <div className="rounded-lg border border-border bg-background/40">
+            <div className="px-3 py-2 border-b border-border text-[11px] uppercase tracking-wider text-muted-foreground">
+              Existing shortcuts ({shortcuts.length})
+            </div>
+            <div className="max-h-[40vh] overflow-y-auto">
+              {shortcuts.length === 0 && (
+                <div className="p-4 text-center text-sm text-muted-foreground">
+                  No shortcuts yet. e.g. add "1" → Sufi (1000ml) for instant billing.
+                </div>
+              )}
+              {shortcuts.map((s) => {
+                const p = products.find((x) => x.id === s.productId);
+                return (
+                  <div key={s.code} className="flex items-center justify-between gap-2 px-3 py-2 border-b border-border/60 last:border-0">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="font-mono text-xs px-2 py-1 rounded bg-primary/15 text-primary ring-1 ring-primary/30">
+                        {s.code}
+                      </span>
+                      <span className="text-sm truncate">{p?.name ?? "(deleted)"}</span>
+                    </div>
+                    <button
+                      onClick={() => onRemove(s.code)}
+                      className="text-muted-foreground hover:text-destructive transition-colors"
+                      aria-label="Remove shortcut"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+/* ---------------- Mobile Cart ---------------- */
+
 interface MobileCartProps {
   cart: CartItem[];
   total: number;
+  payment: PaymentMethod;
+  setPayment: (p: PaymentMethod) => void;
+  printReceipt: boolean;
+  setPrintReceipt: (v: boolean) => void;
   onAdd: (id: string) => void;
   onDec: (id: string) => void;
   onRemove: (id: string) => void;
   onComplete: () => void;
 }
 
-const MobileCart = ({ cart, total, onAdd, onDec, onRemove, onComplete }: MobileCartProps) => {
+const MobileCart = ({ cart, total, payment, setPayment, printReceipt, setPrintReceipt, onAdd, onDec, onRemove, onComplete }: MobileCartProps) => {
   const [open, setOpen] = useState(false);
   const itemCount = cart.reduce((s, i) => s + i.qty, 0);
 
@@ -333,7 +812,7 @@ const MobileCart = ({ cart, total, onAdd, onDec, onRemove, onComplete }: MobileC
       />
       <div
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 max-h-[85vh] flex flex-col rounded-t-2xl border-t border-border bg-[hsl(222_47%_7%)] transition-transform duration-300",
+          "fixed inset-x-0 bottom-0 z-50 max-h-[88vh] flex flex-col rounded-t-2xl border-t border-border bg-card transition-transform duration-300",
           open ? "translate-y-0" : "translate-y-full",
         )}
       >
@@ -358,7 +837,7 @@ const MobileCart = ({ cart, total, onAdd, onDec, onRemove, onComplete }: MobileC
             </div>
           )}
           {cart.map((i) => (
-            <div key={i.id} className="rounded-lg bg-card/60 border border-border/60 p-3 animate-fade-in">
+            <div key={i.id} className="rounded-lg bg-background/40 border border-border/60 p-3 animate-fade-in">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <div className="font-medium truncate">{i.name}</div>
@@ -384,8 +863,37 @@ const MobileCart = ({ cart, total, onAdd, onDec, onRemove, onComplete }: MobileC
           ))}
         </div>
 
-        <div className="border-t border-border p-4 sm:p-5 space-y-2.5">
-          <div className="flex items-baseline justify-between pt-2">
+        <div className="border-t border-border p-4 sm:p-5 space-y-3">
+          <div className="grid grid-cols-3 gap-1.5 rounded-lg bg-background/40 p-1 ring-1 ring-border">
+            {PAYMENTS.map(({ value, icon: Icon }) => (
+              <button
+                key={value}
+                onClick={() => setPayment(value)}
+                className={cn(
+                  "inline-flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium transition-colors",
+                  payment === value
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                <Icon className="h-3.5 w-3.5" />
+                {value === "Bank Transfer" ? "Bank" : value}
+              </button>
+            ))}
+          </div>
+
+          <label className="flex items-center justify-between gap-3 rounded-lg bg-background/40 px-3 py-2 ring-1 ring-border cursor-pointer">
+            <span className="inline-flex items-center gap-2 text-sm">
+              <Printer className="h-4 w-4 text-muted-foreground" />
+              Print Receipt
+            </span>
+            <span className={cn("relative h-5 w-9 rounded-full transition-colors", printReceipt ? "bg-primary" : "bg-muted")}>
+              <span className={cn("absolute top-0.5 h-4 w-4 rounded-full bg-background transition-all", printReceipt ? "left-[18px]" : "left-0.5")} />
+            </span>
+            <input type="checkbox" className="sr-only" checked={printReceipt} onChange={(e) => setPrintReceipt(e.target.checked)} />
+          </label>
+
+          <div className="flex items-baseline justify-between pt-1">
             <span className="text-sm text-muted-foreground">Total</span>
             <span className="text-2xl font-bold text-primary">{formatPkr(total)}</span>
           </div>
@@ -395,7 +903,7 @@ const MobileCart = ({ cart, total, onAdd, onDec, onRemove, onComplete }: MobileC
               onComplete();
               setOpen(false);
             }}
-            className="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <CheckCircle2 className="h-4 w-4" /> Complete Order
           </button>
@@ -404,5 +912,52 @@ const MobileCart = ({ cart, total, onAdd, onDec, onRemove, onComplete }: MobileC
     </div>
   );
 };
+
+/* ---------------- Print-only thermal receipt ---------------- */
+
+const ReceiptPrint = ({
+  receipt,
+}: {
+  receipt: {
+    id: string;
+    date: string;
+    items: CartItem[];
+    total: number;
+    payment: PaymentMethod;
+    cashier: string;
+  };
+}) => (
+  <div className="receipt-print" style={{ display: "none" }}>
+    <div style={{ textAlign: "center", marginBottom: 8 }}>
+      <div style={{ fontWeight: 700, fontSize: 14 }}>BILLS STORE</div>
+      <div>Sales Receipt</div>
+    </div>
+    <div>Order: {receipt.id}</div>
+    <div>Date:  {receipt.date}</div>
+    <div>By:    {receipt.cashier}</div>
+    <div style={{ borderTop: "1px dashed #000", margin: "6px 0" }} />
+    {receipt.items.map((i) => (
+      <div key={i.id} style={{ marginBottom: 4 }}>
+        <div>{i.name}</div>
+        <div style={{ display: "flex", justifyContent: "space-between" }}>
+          <span>{i.qty} x {formatPkr(i.price)}</span>
+          <span>{formatPkr(i.qty * i.price)}</span>
+        </div>
+      </div>
+    ))}
+    <div style={{ borderTop: "1px dashed #000", margin: "6px 0" }} />
+    <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700 }}>
+      <span>TOTAL</span>
+      <span>{formatPkr(receipt.total)}</span>
+    </div>
+    <div style={{ display: "flex", justifyContent: "space-between" }}>
+      <span>Payment</span>
+      <span>{receipt.payment}</span>
+    </div>
+    <div style={{ textAlign: "center", marginTop: 10 }}>
+      Thank you for shopping!
+    </div>
+  </div>
+);
 
 export default NewOrder;
