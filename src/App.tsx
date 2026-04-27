@@ -10,6 +10,7 @@ import Inventory from "./pages/Inventory";
 import Login from "./pages/Login";
 import NewOrder from "./pages/NewOrder";
 import Orders from "./pages/Orders";
+import Reports from "./pages/Reports";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -34,6 +35,7 @@ const App = () => (
             <Route path="/inventory" element={<Inventory />} />
             <Route path="/new-order" element={<NewOrder />} />
             <Route path="/orders" element={<Orders />} />
+            <Route path="/reports" element={<Reports />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
