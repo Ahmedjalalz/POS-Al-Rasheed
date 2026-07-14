@@ -10,7 +10,7 @@
   :root {
     /* Core surfaces */
     --background: 222 47% 11%;          /* #0F172A main */
-    --foreground: 310 40% 98%;
+    --foreground: 210 40% 98%;
 
     --surface: 217 33% 24%;             /* hover/elevated */
     --card: 217 33% 17%;                /* #1E293B cards/sidebar */
