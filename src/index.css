@@ -4,8 +4,6 @@
 
 /* StoreFlow Design System — Deep dark + mint accent. All colors HSL. */
 
-@import url('https://rsms.me/inter/inter.css');
-
 @layer base {
   :root {
     /* Core surfaces */
@@ -181,20 +179,29 @@
   opacity: 0;
 }
 
-/* ---------------- Print: thermal-style receipt ---------------- */
+/* ---------------- Print: thermal-style POS slip (80mm) ---------------- */
 @media print {
+  html, body {
+    width: 80mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
   body * { visibility: hidden !important; }
   .receipt-print, .receipt-print * { visibility: visible !important; }
   .receipt-print {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 80mm;
-    margin: 0 auto;
-    padding: 8mm 4mm;
+    display: block !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 80mm !important;
+    margin: 0 !important;
+    padding: 4mm 3mm !important;
     color: #000 !important;
     background: #fff !important;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
-    font-size: 12px !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
   }
   .receipt-print * { color: #000 !important; background: transparent !important; }
   @page { size: 80mm auto; margin: 0; }

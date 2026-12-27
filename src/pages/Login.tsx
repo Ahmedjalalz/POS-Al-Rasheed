@@ -77,7 +77,7 @@ const Login = () => {
             <div className="h-12 w-12 rounded-xl bg-white/10 grid place-items-center ring-1 ring-white/15 animate-scale-in">
               <Store className="h-6 w-6 text-white" />
             </div>
-            <h1 className="mt-4 text-2xl font-semibold tracking-tight">Bills Store</h1>
+            <h1 className="mt-4 text-2xl font-semibold tracking-tight">Al Rashid Auto Spare Parts</h1>
             <p className="mt-1 text-sm text-white/55">Sign in to continue</p>
           </div>
 
@@ -162,7 +162,7 @@ const Login = () => {
       </div>
 
       <div className="pointer-events-none absolute bottom-3 right-4 z-10 text-xs text-white/55">
-        © Bills Store. All rights reserved.
+        © Al Rashid Auto Spare Parts. All rights reserved.
       </div>
     </div>
   );

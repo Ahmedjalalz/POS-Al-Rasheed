@@ -928,17 +928,18 @@ const ReceiptPrint = ({
   };
 }) => (
   <div className="receipt-print" style={{ display: "none" }}>
-    <div style={{ textAlign: "center", marginBottom: 8 }}>
-      <div style={{ fontWeight: 700, fontSize: 14 }}>BILLS STORE</div>
-      <div>Sales Receipt</div>
+    <div style={{ textAlign: "center", marginBottom: 6 }}>
+      <div style={{ fontWeight: 700, fontSize: 13 }}>Al Rasheed Auto Spare Parts</div>
+      <div style={{ fontSize: 11 }}>Highway road Faqirwali</div>
+      <div style={{ fontSize: 11 }}>Tel: 03000613665</div>
     </div>
+    <div style={{ borderTop: "1px dashed #000", margin: "6px 0" }} />
     <div>Order: {receipt.id}</div>
     <div>Date:  {receipt.date}</div>
-    <div>By:    {receipt.cashier}</div>
     <div style={{ borderTop: "1px dashed #000", margin: "6px 0" }} />
     {receipt.items.map((i) => (
       <div key={i.id} style={{ marginBottom: 4 }}>
-        <div>{i.name}</div>
+        <div style={{ fontWeight: 600 }}>{i.name}</div>
         <div style={{ display: "flex", justifyContent: "space-between" }}>
           <span>{i.qty} x {formatPkr(i.price)}</span>
           <span>{formatPkr(i.qty * i.price)}</span>
@@ -946,16 +947,17 @@ const ReceiptPrint = ({
       </div>
     ))}
     <div style={{ borderTop: "1px dashed #000", margin: "6px 0" }} />
-    <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700 }}>
+    <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, fontSize: 13 }}>
       <span>TOTAL</span>
       <span>{formatPkr(receipt.total)}</span>
     </div>
-    <div style={{ display: "flex", justifyContent: "space-between" }}>
+    <div style={{ display: "flex", justifyContent: "space-between", marginTop: 2 }}>
       <span>Payment</span>
       <span>{receipt.payment}</span>
     </div>
-    <div style={{ textAlign: "center", marginTop: 10 }}>
-      Thank you for shopping!
+    <div style={{ borderTop: "1px dashed #000", margin: "6px 0" }} />
+    <div style={{ textAlign: "center", marginTop: 6 }}>
+      Thank you for your business!
     </div>
   </div>
 );

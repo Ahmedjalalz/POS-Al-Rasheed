@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { persist, createJSONStorage } from "zustand/middleware";
+import { persist, createJSONStorage, type StateStorage } from "zustand/middleware";
 import {
   CATEGORIES,
   ORDERS,
@@ -62,6 +62,34 @@ interface InventoryState {
   setSortOrder: (ids: string[]) => void;
 }
 
+const desktopAwareStorage: StateStorage = {
+  getItem: async (name: string): Promise<string | null> => {
+    if (window.desktopAPI?.isDesktop) {
+      const existing = await window.desktopAPI.readStore();
+      if (existing !== null) return existing;
+      // One-time migration from browser localStorage if present
+      const legacy = localStorage.getItem(name) ?? localStorage.getItem("billsstore.v1");
+      if (legacy) {
+        await window.desktopAPI.writeStore(legacy);
+      }
+      return legacy;
+    }
+    return localStorage.getItem(name) ?? localStorage.getItem("billsstore.v1");
+  },
+  setItem: async (name: string, value: string): Promise<void> => {
+    if (window.desktopAPI?.isDesktop) {
+      await window.desktopAPI.writeStore(value);
+    } else {
+      localStorage.setItem(name, value);
+    }
+  },
+  removeItem: async (name: string): Promise<void> => {
+    if (!window.desktopAPI?.isDesktop) {
+      localStorage.removeItem(name);
+    }
+  },
+};
+
 export const useInventoryStore = create<InventoryState>()(
   persist(
     (set) => ({
@@ -73,11 +101,11 @@ export const useInventoryStore = create<InventoryState>()(
       sortOrder: [],
       theme: "dark",
       setTheme: (t) => set({ theme: t }),
-      authed: false,
+      authed: true,
       setAuthed: (v) => set({ authed: v }),
-      role: null,
+      role: "owner",
       setRole: (r) => set({ role: r }),
-      appAuthed: false,
+      appAuthed: true,
       setAppAuthed: (v) => set({ appAuthed: v }),
       profitUnlocked: false,
       setProfitUnlocked: (v) => set({ profitUnlocked: v }),
@@ -177,8 +205,8 @@ export const useInventoryStore = create<InventoryState>()(
       setSortOrder: (ids) => set({ sortOrder: ids }),
     }),
     {
-      name: "billsstore.v1",
-      storage: createJSONStorage(() => localStorage),
+      name: "alrashid-pos.v1",
+      storage: createJSONStorage(() => desktopAwareStorage),
       partialize: (s) => ({
         products: s.products,
         categories: s.categories,

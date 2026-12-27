@@ -1,6 +1,6 @@
 import { Outlet, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { Menu, Store, Crown, UserRound } from "lucide-react";
+import { Menu, Store } from "lucide-react";
 import Sidebar from "./Sidebar";
 import ThemeToggle from "./ThemeToggle";
 import { cn } from "@/lib/utils";
@@ -9,7 +9,6 @@ import { useInventoryStore } from "@/stores/inventoryStore";
 const AppLayout = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
-  const role = useInventoryStore((s) => s.role);
   const theme = useInventoryStore((s) => s.theme);
 
   // Apply theme to <html> so design tokens flip globally.
@@ -80,7 +79,7 @@ const AppLayout = () => {
             <div className="h-8 w-8 rounded-md bg-primary/15 text-primary grid place-items-center ring-1 ring-primary/30">
               <Store className="h-4 w-4" />
             </div>
-            <span className="font-semibold">Bills Store</span>
+            <span className="font-semibold truncate">Al Rashid Auto Spare Parts</span>
           </div>
           <ThemeToggle compact />
         </header>
@@ -89,21 +88,6 @@ const AppLayout = () => {
           <Outlet />
         </main>
       </div>
-
-      {/* Role identity badge — fixed bottom-right on every page */}
-      {role && (
-        <div
-          className={cn(
-            "fixed bottom-3 right-3 z-30 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ring-1 backdrop-blur",
-            role === "owner"
-              ? "bg-primary/15 text-primary ring-primary/30"
-              : "bg-muted text-muted-foreground ring-border",
-          )}
-        >
-          {role === "owner" ? <Crown className="h-3.5 w-3.5" /> : <UserRound className="h-3.5 w-3.5" />}
-          {role === "owner" ? "Owner" : "Employee"}
-        </div>
-      )}
     </div>
   );
 };

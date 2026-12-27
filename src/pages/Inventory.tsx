@@ -1,8 +1,9 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { Search, Plus, MoreVertical, Package2, Lock, Eye, EyeOff, Pencil, Star, Trash2 } from "lucide-react";
+import { Search, Plus, MoreVertical, Package2, Lock, Eye, EyeOff, Pencil, Star, Trash2, Download, FileSpreadsheet, FileJson } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import { CategoryPill } from "@/components/CategoryPill";
 import { formatPkr, type Category, type DeletionReason, type Product } from "@/data/mock";
+import { exportInventoryFile, type InventoryExportFormat } from "@/lib/exportInventory";
 import { useInventoryStore } from "@/stores/inventoryStore";
 import { cn } from "@/lib/utils";
 import {
@@ -312,9 +313,87 @@ const Inventory = () => {
     }
   };
 
+  const isFiltered = filter !== "All" || query.trim() !== "";
+
+  const handleExport = async (items: Product[], format: InventoryExportFormat) => {
+    if (items.length === 0) {
+      toast.error("No products to export.");
+      return;
+    }
+    try {
+      const res = await exportInventoryFile(items, format);
+      if (res.ok) {
+        toast.success(
+          res.path
+            ? `Exported ${items.length} products to ${res.path}`
+            : `Exported ${items.length} products as ${format.toUpperCase()}`,
+        );
+      } else if (!res.canceled) {
+        toast.error(res.error || "Failed to export inventory");
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to export inventory");
+    }
+  };
+
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-[1400px] mx-auto">
       <PageHeader title="Inventory" subtitle="Manage your products and stock levels.">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              type="button"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground hover:bg-surface transition-colors"
+            >
+              <Download className="h-4 w-4" /> Export
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-56">
+            {isFiltered ? (
+              <>
+                <DropdownMenuItem
+                  onClick={() => handleExport(rows, "csv")}
+                  className="cursor-pointer"
+                >
+                  <FileSpreadsheet className="h-4 w-4 mr-2" /> Export Filtered CSV ({rows.length})
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleExport(products, "csv")}
+                  className="cursor-pointer"
+                >
+                  <FileSpreadsheet className="h-4 w-4 mr-2" /> Export All CSV ({products.length})
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleExport(rows, "json")}
+                  className="cursor-pointer"
+                >
+                  <FileJson className="h-4 w-4 mr-2" /> Export Filtered JSON ({rows.length})
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleExport(products, "json")}
+                  className="cursor-pointer"
+                >
+                  <FileJson className="h-4 w-4 mr-2" /> Export All JSON ({products.length})
+                </DropdownMenuItem>
+              </>
+            ) : (
+              <>
+                <DropdownMenuItem
+                  onClick={() => handleExport(products, "csv")}
+                  className="cursor-pointer"
+                >
+                  <FileSpreadsheet className="h-4 w-4 mr-2" /> Export as CSV ({products.length})
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleExport(products, "json")}
+                  className="cursor-pointer"
+                >
+                  <FileJson className="h-4 w-4 mr-2" /> Export as JSON ({products.length})
+                </DropdownMenuItem>
+              </>
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
         <button
           onClick={handleAddProductClick}
           className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-glow transition-colors shadow-[0_0_0_1px_hsl(var(--primary)/0.4)]"
