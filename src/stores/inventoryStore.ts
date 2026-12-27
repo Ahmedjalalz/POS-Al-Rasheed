@@ -216,14 +216,14 @@ export const useInventoryStore = create<InventoryState>()(
         sortOrder: s.sortOrder,
         theme: s.theme,
       }),
-      version: 1,
+      version: 2,
       migrate: (persisted: unknown) => {
         const p = (persisted as Partial<InventoryState>) ?? {};
         return {
           ...p,
           orders: (p.orders ?? []).map((o: Order) => ({
             ...o,
-            payment: o.payment ?? "Cash",
+            payment: !o.payment || o.payment === "Cash" ? "Cash" : "Online",
             items: (o.items ?? []).map((i) => ({ ...i, returned: i.returned ?? false })),
           })),
           shortcuts: p.shortcuts ?? [],

@@ -42,7 +42,7 @@ const OrderDetailsModal = ({ order, onClose }: Props) => {
         <div className="px-4 sm:px-6 py-5 space-y-5">
           <div className="grid grid-cols-2 gap-4 text-sm">
             <Info label="Date & Time" value={order.date} />
-            <Info label="Employee" value={order.employee} />
+            <Info label="Payment" value={order.payment ?? "Cash"} />
             <Info
               label="Status"
               value={

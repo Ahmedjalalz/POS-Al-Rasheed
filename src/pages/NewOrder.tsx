@@ -15,8 +15,7 @@ import {
   Lock,
   Printer,
   Banknote,
-  CreditCard,
-  Building2,
+  Globe,
 } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import {
@@ -55,8 +54,7 @@ interface CartItem { id: string; name: string; price: number; qty: number; }
 
 const PAYMENTS: { value: PaymentMethod; icon: typeof Banknote }[] = [
   { value: "Cash", icon: Banknote },
-  { value: "Card", icon: CreditCard },
-  { value: "Bank Transfer", icon: Building2 },
+  { value: "Online", icon: Globe },
 ];
 
 const NewOrder = () => {
@@ -362,7 +360,7 @@ const NewOrder = () => {
             {/* Payment selector */}
             <div className="space-y-1.5">
               <label className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Payment</label>
-              <div className="grid grid-cols-3 gap-1.5 rounded-lg bg-background/40 p-1 ring-1 ring-border">
+              <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-background/40 p-1 ring-1 ring-border">
                 {PAYMENTS.map(({ value, icon: Icon }) => (
                   <button
                     key={value}
@@ -375,7 +373,7 @@ const NewOrder = () => {
                     )}
                   >
                     <Icon className="h-3.5 w-3.5" />
-                    {value === "Bank Transfer" ? "Bank" : value}
+                    {value}
                   </button>
                 ))}
               </div>
@@ -864,7 +862,7 @@ const MobileCart = ({ cart, total, payment, setPayment, printReceipt, setPrintRe
         </div>
 
         <div className="border-t border-border p-4 sm:p-5 space-y-3">
-          <div className="grid grid-cols-3 gap-1.5 rounded-lg bg-background/40 p-1 ring-1 ring-border">
+          <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-background/40 p-1 ring-1 ring-border">
             {PAYMENTS.map(({ value, icon: Icon }) => (
               <button
                 key={value}
@@ -877,7 +875,7 @@ const MobileCart = ({ cart, total, payment, setPayment, printReceipt, setPrintRe
                 )}
               >
                 <Icon className="h-3.5 w-3.5" />
-                {value === "Bank Transfer" ? "Bank" : value}
+                {value}
               </button>
             ))}
           </div>

@@ -145,7 +145,7 @@ export const PRODUCTS: Product[] = [
   ...OTHER,
 ];
 
-export type PaymentMethod = "Cash" | "Card" | "Bank Transfer";
+export type PaymentMethod = "Cash" | "Online";
 
 export interface OrderLine {
   productId: string;

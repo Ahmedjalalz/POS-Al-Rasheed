@@ -18,8 +18,7 @@ import { useInventoryStore } from "@/stores/inventoryStore";
 
 const PAYMENT_COLORS: Record<string, string> = {
   Cash: "hsl(var(--primary))",
-  Card: "hsl(var(--success))",
-  "Bank Transfer": "hsl(var(--warning))",
+  Online: "hsl(var(--success))",
 };
 
 const Reports = () => {
@@ -46,7 +45,8 @@ const Reports = () => {
       const refundLine = o.items
         .filter((i) => i.returned)
         .reduce((s, i) => s + i.price * i.qty, 0);
-      map.set(o.payment, (map.get(o.payment) ?? 0) + (total - refundLine));
+      const method = o.payment === "Cash" ? "Cash" : "Online";
+      map.set(method, (map.get(method) ?? 0) + (total - refundLine));
     }
     if (map.size === 0) map.set("Cash", 0);
     return Array.from(map.entries()).map(([name, value]) => ({ name, value }));
