@@ -266,7 +266,7 @@ const NewOrder = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {brandGroups.map((g) => {
               const totalStock = g.variants.reduce((s, v) => s + v.stock, 0);
               const inCart = g.variants.reduce((s, v) => s + qtyOf(v.id), 0);
@@ -275,7 +275,7 @@ const NewOrder = () => {
                   key={`${g.brand}-${g.category}`}
                   onClick={() => setOpenBrand({ brand: g.brand, category: g.category })}
                   className={cn(
-                    "relative text-left rounded-xl border border-border bg-card p-3 sm:p-4 transition-all",
+                    "relative flex flex-col justify-between h-full text-left rounded-xl border border-border bg-card p-3.5 sm:p-4 transition-all",
                     "hover:border-primary/60 hover:shadow-[0_0_0_1px_hsl(var(--primary)/0.5),0_8px_24px_-12px_hsl(var(--primary)/0.4)]",
                     "focus:outline-none focus:ring-2 focus:ring-primary/40",
                   )}
@@ -285,13 +285,13 @@ const NewOrder = () => {
                       {inCart}
                     </span>
                   )}
-                  <div className="flex items-start gap-2">
+                  <div className="flex items-start gap-2.5 pr-6">
                     <div className="h-9 w-9 rounded-md bg-primary/10 text-primary grid place-items-center ring-1 ring-primary/20 shrink-0">
                       <Package2 className="h-4 w-4" />
                     </div>
-                    <div className="min-w-0">
-                      <div className="text-[10px] uppercase tracking-wider text-muted-foreground truncate">{g.category}</div>
-                      <div className="font-semibold leading-snug text-sm sm:text-base truncate">{g.brand}</div>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{g.category}</div>
+                      <div className="font-semibold leading-snug text-sm sm:text-base break-words">{g.brand}</div>
                     </div>
                   </div>
                   <div className="mt-3 flex items-center justify-between gap-2">
@@ -415,7 +415,7 @@ const NewOrder = () => {
       <Dialog open={!!openBrand} onOpenChange={(v) => !v && setOpenBrand(null)}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="truncate">{openBrand?.brand}</DialogTitle>
+            <DialogTitle className="break-words pr-4">{openBrand?.brand}</DialogTitle>
             <p className="text-xs text-muted-foreground">{openBrand?.category} · choose a variant</p>
           </DialogHeader>
           <div className="space-y-2 py-1 max-h-[60vh] overflow-y-auto">
@@ -431,7 +431,7 @@ const NewOrder = () => {
                   )}
                 >
                   <div className="min-w-0">
-                    <div className="font-medium text-sm truncate">{v.variant}</div>
+                    <div className="font-medium text-sm break-words">{v.variant}</div>
                     <div className="text-xs text-muted-foreground">
                       {formatPkr(v.sellingPrice)} · {v.stock} in stock
                     </div>
