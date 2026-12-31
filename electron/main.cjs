@@ -188,9 +188,18 @@ app.whenReady().then(() => {
     sendUpdateStatus({ status: "downloaded", version: info?.version });
   });
   autoUpdater.on("error", (err) => {
+    const raw = err?.message || "";
+    let friendly = "Unable to check for updates. Please check your internet connection.";
+    if (/404|Cannot find latest\.yml/i.test(raw)) {
+      friendly = "Update metadata (latest.yml) not found on GitHub release.";
+    } else if (/ENOTFOUND|ECONNREFUSED|ERR_INTERNET_DISCONNECTED|net::/i.test(raw)) {
+      friendly = "You appear to be offline. Connect to the internet to check for updates.";
+    } else if (raw) {
+      friendly = raw.split("\n")[0].slice(0, 140);
+    }
     sendUpdateStatus({
       status: "error",
-      message: err?.message || "Unable to check for updates (offline?)",
+      message: friendly,
     });
   });
 
@@ -253,9 +262,18 @@ app.whenReady().then(() => {
     sendUpdateStatus({ status: "downloaded", version: info?.version });
   });
   autoUpdater.on("error", (err) => {
+    const raw = err?.message || "";
+    let friendly = "Unable to check for updates. Please check your internet connection.";
+    if (/404|Cannot find latest\.yml/i.test(raw)) {
+      friendly = "Update metadata (latest.yml) not found on GitHub release.";
+    } else if (/ENOTFOUND|ECONNREFUSED|ERR_INTERNET_DISCONNECTED|net::/i.test(raw)) {
+      friendly = "You appear to be offline. Connect to the internet to check for updates.";
+    } else if (raw) {
+      friendly = raw.split("\n")[0].slice(0, 140);
+    }
     sendUpdateStatus({
       status: "error",
-      message: err?.message || "Unable to check for updates (offline?)",
+      message: friendly,
     });
   });
 
