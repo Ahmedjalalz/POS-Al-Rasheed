@@ -2,7 +2,7 @@
   "name": "al-rashid-auto-spare-parts",
   "productName": "Al Rashid Auto Spare Parts",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "main": "electron/main.cjs",
   "type": "module",
   "scripts": {

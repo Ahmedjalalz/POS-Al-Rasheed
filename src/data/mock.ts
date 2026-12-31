@@ -132,18 +132,7 @@ const OTHER = [
   make("Chain Lube Spray", "150ml", "Other", 320, 450, 20),
 ];
 
-export const PRODUCTS: Product[] = [
-  ...ENGINE,
-  ...BRAKES,
-  ...CHAIN,
-  ...FILTERS_OILS,
-  ...ELECTRICAL,
-  ...TYRES,
-  ...CABLES,
-  ...BODY,
-  ...BEARINGS,
-  ...OTHER,
-];
+export const PRODUCTS: Product[] = [];
 
 export type PaymentMethod = "Cash" | "Online";
 
