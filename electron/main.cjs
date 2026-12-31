@@ -1,8 +1,8 @@
 const { app, BrowserWindow, ipcMain, dialog, shell, safeStorage } = require("electron");
 const fs = require("fs");
 const path = require("path");
-const { autoUpdater } = require("electron-updater");
 const { SecurePosStorage } = require("./storage.cjs");
+const { LightweightUpdater } = require("./updater.cjs");
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
@@ -11,6 +11,7 @@ if (!gotLock) {
 
 let mainWindow = null;
 let storage = null;
+let updater = null;
 let backupInterval = null;
 
 function createWindow() {
@@ -37,7 +38,15 @@ function createWindow() {
   if (devUrl) {
     mainWindow.loadURL(devUrl);
   } else {
-    mainWindow.loadFile(path.join(__dirname, "..", "dist", "index.html"));
+    const builtInHtml = path.join(__dirname, "..", "dist", "index.html");
+    const target = updater ? updater.getLoadHtmlPath() : { filePath: builtInHtml, isOta: false };
+    mainWindow.webContents.once("did-fail-load", () => {
+      if (target.isOta && updater) {
+        updater.clearOtaFallback();
+        mainWindow.loadFile(builtInHtml);
+      }
+    });
+    mainWindow.loadFile(target.filePath);
   }
 
   mainWindow.on("closed", () => {
@@ -153,151 +162,35 @@ app.whenReady().then(() => {
     }
   });
 
-  createWindow();
-
-  // ---- Auto-Updater (packaged builds only; completely silent when offline) ----
-  const sendUpdateStatus = (payload) => {
-    if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.webContents.send("pos:updateStatus", payload);
-    }
-  };
-
-  autoUpdater.autoDownload = true;
-  autoUpdater.autoInstallOnAppQuit = true;
-
-  autoUpdater.on("checking-for-update", () => {
-    sendUpdateStatus({ status: "checking" });
-  });
-  autoUpdater.on("update-available", (info) => {
-    sendUpdateStatus({ status: "available", version: info?.version });
-  });
-  autoUpdater.on("update-not-available", () => {
-    sendUpdateStatus({ status: "up-to-date" });
-  });
-  autoUpdater.on("download-progress", (progress) => {
-    sendUpdateStatus({
-      status: "downloading",
-      percent: Math.round(progress?.percent || 0),
-    });
-  });
-  autoUpdater.on("update-downloaded", (info) => {
-    if (storage) {
-      storage.createRollingBackup("pre-update");
-      storage.ensureDailyBackup();
-    }
-    sendUpdateStatus({ status: "downloaded", version: info?.version });
-  });
-  autoUpdater.on("error", (err) => {
-    const raw = err?.message || "";
-    let friendly = "Unable to check for updates. Please check your internet connection.";
-    if (/404|Cannot find latest\.yml/i.test(raw)) {
-      friendly = "Update metadata (latest.yml) not found on GitHub release.";
-    } else if (/ENOTFOUND|ECONNREFUSED|ERR_INTERNET_DISCONNECTED|net::/i.test(raw)) {
-      friendly = "You appear to be offline. Connect to the internet to check for updates.";
-    } else if (raw) {
-      friendly = raw.split("\n")[0].slice(0, 140);
-    }
-    sendUpdateStatus({
-      status: "error",
-      message: friendly,
-    });
+  updater = new LightweightUpdater({
+    app,
+    storage,
+    builtInDistDir: path.join(__dirname, "..", "dist"),
+    sendStatus: (payload) => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send("pos:updateStatus", payload);
+      }
+    },
   });
 
-  ipcMain.handle("pos:getAppVersion", () => app.getVersion());
+  ipcMain.handle("pos:getAppVersion", () => updater.getEffectiveVersion());
 
   ipcMain.handle("pos:checkForUpdates", async () => {
     if (!app.isPackaged) {
       return { ok: false, error: "Updates are only available in the installed desktop app." };
     }
-    try {
-      await autoUpdater.checkForUpdates();
-      return { ok: true };
-    } catch (err) {
-      return { ok: false, error: err?.message || "Failed to check for updates" };
-    }
+    return updater.checkForUpdates();
   });
 
   ipcMain.handle("pos:installUpdate", () => {
-    if (storage) {
-      storage.createRollingBackup("pre-update");
-      storage.ensureDailyBackup();
-    }
-    autoUpdater.quitAndInstall();
+    updater.installUpdate();
   });
+
+  createWindow();
 
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) {
       createWindow();
-
-  // ---- Auto-Updater (packaged builds only; completely silent when offline) ----
-  const sendUpdateStatus = (payload) => {
-    if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.webContents.send("pos:updateStatus", payload);
-    }
-  };
-
-  autoUpdater.autoDownload = true;
-  autoUpdater.autoInstallOnAppQuit = true;
-
-  autoUpdater.on("checking-for-update", () => {
-    sendUpdateStatus({ status: "checking" });
-  });
-  autoUpdater.on("update-available", (info) => {
-    sendUpdateStatus({ status: "available", version: info?.version });
-  });
-  autoUpdater.on("update-not-available", () => {
-    sendUpdateStatus({ status: "up-to-date" });
-  });
-  autoUpdater.on("download-progress", (progress) => {
-    sendUpdateStatus({
-      status: "downloading",
-      percent: Math.round(progress?.percent || 0),
-    });
-  });
-  autoUpdater.on("update-downloaded", (info) => {
-    if (storage) {
-      storage.createRollingBackup("pre-update");
-      storage.ensureDailyBackup();
-    }
-    sendUpdateStatus({ status: "downloaded", version: info?.version });
-  });
-  autoUpdater.on("error", (err) => {
-    const raw = err?.message || "";
-    let friendly = "Unable to check for updates. Please check your internet connection.";
-    if (/404|Cannot find latest\.yml/i.test(raw)) {
-      friendly = "Update metadata (latest.yml) not found on GitHub release.";
-    } else if (/ENOTFOUND|ECONNREFUSED|ERR_INTERNET_DISCONNECTED|net::/i.test(raw)) {
-      friendly = "You appear to be offline. Connect to the internet to check for updates.";
-    } else if (raw) {
-      friendly = raw.split("\n")[0].slice(0, 140);
-    }
-    sendUpdateStatus({
-      status: "error",
-      message: friendly,
-    });
-  });
-
-  ipcMain.handle("pos:getAppVersion", () => app.getVersion());
-
-  ipcMain.handle("pos:checkForUpdates", async () => {
-    if (!app.isPackaged) {
-      return { ok: false, error: "Updates are only available in the installed desktop app." };
-    }
-    try {
-      await autoUpdater.checkForUpdates();
-      return { ok: true };
-    } catch (err) {
-      return { ok: false, error: err?.message || "Failed to check for updates" };
-    }
-  });
-
-  ipcMain.handle("pos:installUpdate", () => {
-    if (storage) {
-      storage.createRollingBackup("pre-update");
-      storage.ensureDailyBackup();
-    }
-    autoUpdater.quitAndInstall();
-  });
     }
   });
 });

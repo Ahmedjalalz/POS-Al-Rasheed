@@ -27,6 +27,26 @@ jobs:
       - name: Build Windows installer
         run: npm run desktop:build -- --publish never
 
+      - name: Package lightweight OTA bundle (~350 KB)
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist\* -DestinationPath release\app-dist.zip -Force
+          node -e "
+            const fs = require('fs');
+            const crypto = require('crypto');
+            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            const zipBuf = fs.readFileSync('release/app-dist.zip');
+            const sha256 = crypto.createHash('sha256').update(zipBuf).digest('hex');
+            const tag = process.env.GITHUB_REF_NAME || ('v' + pkg.version);
+            const manifest = {
+              version: pkg.version,
+              sha256,
+              size: zipBuf.length,
+              url: 'https://github.com/Ahmedjalalz/POS-Al-Rasheed/releases/download/' + tag + '/app-dist.zip'
+            };
+            fs.writeFileSync('release/app-update.json', JSON.stringify(manifest, null, 2));
+          "
+
       - name: Create Draft GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -36,3 +56,5 @@ jobs:
             release/*.exe
             release/*.blockmap
             release/latest.yml
+            release/app-dist.zip
+            release/app-update.json
