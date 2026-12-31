@@ -9,4 +9,12 @@ contextBridge.exposeInMainWorld("desktopAPI", {
   getStorageInfo: () => ipcRenderer.invoke("pos:getStorageInfo"),
   openBackupFolder: () => ipcRenderer.invoke("pos:openBackupFolder"),
   saveFile: (opts) => ipcRenderer.invoke("pos:saveFile", opts),
+  getAppVersion: () => ipcRenderer.invoke("pos:getAppVersion"),
+  checkForUpdates: () => ipcRenderer.invoke("pos:checkForUpdates"),
+  installUpdate: () => ipcRenderer.invoke("pos:installUpdate"),
+  onUpdateStatus: (callback) => {
+    const handler = (_event, payload) => callback(payload);
+    ipcRenderer.on("pos:updateStatus", handler);
+    return () => ipcRenderer.removeListener("pos:updateStatus", handler);
+  },
 });

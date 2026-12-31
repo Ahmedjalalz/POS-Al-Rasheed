@@ -113,7 +113,7 @@ const Inventory = () => {
       variant: p.variant,
       category: p.category,
       costPrice: String(p.costPrice),
-      sellingPrice: String(p.sellingPrice),
+      sellingPrice: p.sellingPrice > 0 ? String(p.sellingPrice) : "",
       stock: String(p.stock),
     });
     setOpen(true);
@@ -205,13 +205,14 @@ const Inventory = () => {
       return;
     }
     const cost = parseFloat(form.costPrice);
-    const sell = parseFloat(form.sellingPrice);
+    const sellTrimmed = form.sellingPrice.trim();
+    const sell = sellTrimmed === "" ? 0 : parseFloat(sellTrimmed);
     const stock = parseInt(form.stock, 10);
     if (Number.isNaN(cost) || Number.isNaN(sell) || Number.isNaN(stock)) {
       toast.error("Please enter valid numbers for price and stock");
       return;
     }
-    if (sell < cost) {
+    if (sell > 0 && sell < cost) {
       toast.error("Selling price must be higher than cost.");
       return;
     }
@@ -277,7 +278,7 @@ const Inventory = () => {
     return "bg-success/15 text-success ring-success/30";
   };
 
-  const isLowMargin = (p: Product) => p.sellingPrice - p.costPrice < 50;
+  const isLowMargin = (p: Product) => p.sellingPrice > 0 && p.sellingPrice - p.costPrice < 50;
 
   // Enter-key handlers for the Add/Edit Product flow
   const handleNameKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -461,7 +462,13 @@ const Inventory = () => {
                   <CategoryPill category={p.category} />
                 </td>
                 <td className="px-5 py-4 text-muted-foreground">{formatPkr(p.costPrice)}</td>
-                <td className="px-5 py-4 font-medium">{formatPkr(p.sellingPrice)}</td>
+                <td className="px-5 py-4 font-medium">
+                  {p.sellingPrice > 0 ? (
+                    formatPkr(p.sellingPrice)
+                  ) : (
+                    <span className="text-muted-foreground italic font-normal">Not set</span>
+                  )}
+                </td>
                 <td className="px-5 py-4">
                   <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset", stockPill(p.stock))}>
                     {p.stock} units
@@ -549,7 +556,13 @@ const Inventory = () => {
                   </div>
                   <div>
                     <div className="text-muted-foreground">Selling</div>
-                    <div className="font-medium text-sm">{formatPkr(p.sellingPrice)}</div>
+                    <div className="font-medium text-sm">
+                      {p.sellingPrice > 0 ? (
+                        formatPkr(p.sellingPrice)
+                      ) : (
+                        <span className="text-muted-foreground italic font-normal">Not set</span>
+                      )}
+                    </div>
                   </div>
                   <div>
                     <div className="text-muted-foreground">Stock</div>

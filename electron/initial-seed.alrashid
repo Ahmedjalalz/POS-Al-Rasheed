@@ -1,0 +1,4581 @@
+{
+  "format": "alrashid-pos-backup",
+  "version": 1,
+  "appName": "Al Rashid Auto Spare Parts",
+  "exportedAt": "2026-12-31T10:18:00.977Z",
+  "checksum": "af20f19d8bd18daaab1b134ef4837436b07f1f4fc616fe0c62fa255c3c62fc38",
+  "data": {
+    "state": {
+      "products": [
+        {
+          "id": "p1798652320654",
+          "name": "Wheel Chain Crownlifan (420-104L)",
+          "brand": "Wheel Chain Crownlifan",
+          "variant": "420-104L",
+          "category": "Chain & Sprockets",
+          "costPrice": 696.15,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320655",
+          "name": "Single Koli Guard Full SP (CD70)",
+          "brand": "Single Koli Guard Full SP",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 370,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320656",
+          "name": "Brake Light Bracket N/M (CD70)",
+          "brand": "Brake Light Bracket N/M",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 100,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320657",
+          "name": "Brake Light Bracket (CG125)",
+          "brand": "Brake Light Bracket",
+          "variant": "CG125",
+          "category": "Brakes & Clutch",
+          "costPrice": 115,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320658",
+          "name": "Brake Light Bracket O/M (CD70)",
+          "brand": "Brake Light Bracket O/M",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 95,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320659",
+          "name": "Kick New Model Auto Master (CD70)",
+          "brand": "Kick New Model Auto Master",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 225,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320660",
+          "name": "Silencer Patri Black (CD70)",
+          "brand": "Silencer Patri Black",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 100,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320661",
+          "name": "Kick Auto Master (CD70)",
+          "brand": "Kick Auto Master",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 225,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320662",
+          "name": "Kick Auto Master (United)",
+          "brand": "Kick Auto Master",
+          "variant": "United",
+          "category": "Engine & Piston",
+          "costPrice": 400,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320663",
+          "name": "Kick Auto Master (CG125)",
+          "brand": "Kick Auto Master",
+          "variant": "CG125",
+          "category": "Engine & Piston",
+          "costPrice": 415,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320664",
+          "name": "Gear Lever Auto Master (CD70 SP)",
+          "brand": "Gear Lever Auto Master",
+          "variant": "CD70 SP",
+          "category": "Cables & Levers",
+          "costPrice": 125,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320665",
+          "name": "Gear Lever Auto Master (CG125 6MM)",
+          "brand": "Gear Lever Auto Master",
+          "variant": "CG125 6MM",
+          "category": "Cables & Levers",
+          "costPrice": 170,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320666",
+          "name": "Sariya Jali Karachi ZK (CD70)",
+          "brand": "Sariya Jali Karachi ZK",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 450,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320667",
+          "name": "Sariya Jali Full Wazni (CD70)",
+          "brand": "Sariya Jali Full Wazni",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 460,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320668",
+          "name": "Brake Pedal Auto Master (CD70)",
+          "brand": "Brake Pedal Auto Master",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 200,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320669",
+          "name": "Brake Pedal Auto Master (CG125)",
+          "brand": "Brake Pedal Auto Master",
+          "variant": "CG125",
+          "category": "Brakes & Clutch",
+          "costPrice": 220,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320670",
+          "name": "Single Koli Safe Guard Auto Master (CG125)",
+          "brand": "Single Koli Safe Guard Auto Master",
+          "variant": "CG125",
+          "category": "Body & Mirrors",
+          "costPrice": 410,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320671",
+          "name": "Tanki New Model Medium (CD70)",
+          "brand": "Tanki New Model Medium",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 330,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320672",
+          "name": "Foot Rest Auto Master (CD70)",
+          "brand": "Foot Rest Auto Master",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 145,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320673",
+          "name": "Foot Rest Auto Master (CG125)",
+          "brand": "Foot Rest Auto Master",
+          "variant": "CG125",
+          "category": "Body & Mirrors",
+          "costPrice": 160,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320674",
+          "name": "Monogram Patri O/M (CD70)",
+          "brand": "Monogram Patri O/M",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 40,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320675",
+          "name": "Silencer Band Jali Double Colour (CD70)",
+          "brand": "Silencer Band Jali Double Colour",
+          "variant": "CD70",
+          "category": "Other",
+          "costPrice": 160,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320676",
+          "name": "Silencer Band Jali Chrome (CD70)",
+          "brand": "Silencer Band Jali Chrome",
+          "variant": "CD70",
+          "category": "Other",
+          "costPrice": 140,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320677",
+          "name": "Engine Mat (Rider)",
+          "brand": "Engine Mat",
+          "variant": "Rider",
+          "category": "Body & Mirrors",
+          "costPrice": 65,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320678",
+          "name": "Engine Mat (Patri)",
+          "brand": "Engine Mat",
+          "variant": "Patri",
+          "category": "Body & Mirrors",
+          "costPrice": 250,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320679",
+          "name": "Wheel Goat Auto Master (CD70)",
+          "brand": "Wheel Goat Auto Master",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 38,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320680",
+          "name": "Foot Rest Jali (Suzuki 110)",
+          "brand": "Foot Rest Jali",
+          "variant": "Suzuki 110",
+          "category": "Body & Mirrors",
+          "costPrice": 1100,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320681",
+          "name": "Main Stand Full SP Auto Master (CD70)",
+          "brand": "Main Stand Full SP Auto Master",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 375,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320682",
+          "name": "Seat Frame Old Model Sariya Auto Master (CD70)",
+          "brand": "Seat Frame Old Model Sariya Auto Master",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 335,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320683",
+          "name": "Silencer Band Auto Master (CD70 SP)",
+          "brand": "Silencer Band Auto Master",
+          "variant": "CD70 SP",
+          "category": "Other",
+          "costPrice": 195,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320684",
+          "name": "Garai Hub Full SP Auto Master (CD70)",
+          "brand": "Garai Hub Full SP Auto Master",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 250,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320685",
+          "name": "Single Stand New Model Auto Master (CD70)",
+          "brand": "Single Stand New Model Auto Master",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 130,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320686",
+          "name": "Single Stand Auto Master (CG125)",
+          "brand": "Single Stand Auto Master",
+          "variant": "CG125",
+          "category": "Body & Mirrors",
+          "costPrice": 130,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320687",
+          "name": "Foot Bar Full SP Auto Master (CD70)",
+          "brand": "Foot Bar Full SP Auto Master",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 300,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320688",
+          "name": "Coil Plate (CD70)",
+          "brand": "Coil Plate",
+          "variant": "CD70",
+          "category": "Electrical & Lights",
+          "costPrice": 165,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320689",
+          "name": "Shock Pump Auto Master (China)",
+          "brand": "Shock Pump Auto Master",
+          "variant": "China",
+          "category": "Brakes & Clutch",
+          "costPrice": 650,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320690",
+          "name": "Shock Pump Auto Master (CD70)",
+          "brand": "Shock Pump Auto Master",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 450,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320691",
+          "name": "Single Koli Guard Medium (CD70)",
+          "brand": "Single Koli Guard Medium",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 260,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320692",
+          "name": "Single Koli Guard SP Auto Master (CD70)",
+          "brand": "Single Koli Guard SP Auto Master",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 330,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320693",
+          "name": "Gear Lever Auto Master (United 100)",
+          "brand": "Gear Lever Auto Master",
+          "variant": "United 100",
+          "category": "Cables & Levers",
+          "costPrice": 160,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320694",
+          "name": "Brake Shoe Koyo (CD70)",
+          "brand": "Brake Shoe Koyo",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 150,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320695",
+          "name": "Brake Shoe SP Quality Lamba Spring (CD70)",
+          "brand": "Brake Shoe SP Quality Lamba Spring",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 170,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320696",
+          "name": "Sariya Jali Wazni (CD70)",
+          "brand": "Sariya Jali Wazni",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 360,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320697",
+          "name": "Bearing 6300 Crownlifan (Standard)",
+          "brand": "Bearing 6300 Crownlifan",
+          "variant": "Standard",
+          "category": "Bearings & Seals",
+          "costPrice": 91,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320698",
+          "name": "Bearing 6301 Crownlifan (Standard)",
+          "brand": "Bearing 6301 Crownlifan",
+          "variant": "Standard",
+          "category": "Bearings & Seals",
+          "costPrice": 98.28,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320699",
+          "name": "Bearing 6203 Crownlifan (Standard)",
+          "brand": "Bearing 6203 Crownlifan",
+          "variant": "Standard",
+          "category": "Bearings & Seals",
+          "costPrice": 107.38,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320700",
+          "name": "Con Rod Kit Crownlifan (GN5)",
+          "brand": "Con Rod Kit Crownlifan",
+          "variant": "GN5",
+          "category": "Engine & Piston",
+          "costPrice": 677.95,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320701",
+          "name": "Transmission Complete Crownlifan (CD70)",
+          "brand": "Transmission Complete Crownlifan",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 2020.2,
+          "sellingPrice": 0,
+          "stock": 1
+        },
+        {
+          "id": "p1798652320702",
+          "name": "Gear Shaft Spring Crownlifan (CD70)",
+          "brand": "Gear Shaft Spring Crownlifan",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 7.28,
+          "sellingPrice": 0,
+          "stock": 30
+        },
+        {
+          "id": "p1798652320703",
+          "name": "Clutch Grarey Small Crownlifan (CD70)",
+          "brand": "Clutch Grarey Small Crownlifan",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 238.42,
+          "sellingPrice": 0,
+          "stock": 6
+        },
+        {
+          "id": "p1798652320704",
+          "name": "Clutch Bush Crownlifan (CD70)",
+          "brand": "Clutch Bush Crownlifan",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 56.42,
+          "sellingPrice": 0,
+          "stock": 12
+        },
+        {
+          "id": "p1798652320705",
+          "name": "Clutch Bush Crownlifan (U100)",
+          "brand": "Clutch Bush Crownlifan",
+          "variant": "U100",
+          "category": "Brakes & Clutch",
+          "costPrice": 82.81,
+          "sellingPrice": 0,
+          "stock": 12
+        },
+        {
+          "id": "p1798652320706",
+          "name": "Clutch Pusher Crownlifan (CD70)",
+          "brand": "Clutch Pusher Crownlifan",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 40.95,
+          "sellingPrice": 0,
+          "stock": 12
+        },
+        {
+          "id": "p1798652320707",
+          "name": "Gear Gari Crownlifan (23451)",
+          "brand": "Gear Gari Crownlifan",
+          "variant": "23451",
+          "category": "Engine & Piston",
+          "costPrice": 232.96,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320708",
+          "name": "Gear Gari Crownlifan (23461-2L)",
+          "brand": "Gear Gari Crownlifan",
+          "variant": "23461-2L",
+          "category": "Engine & Piston",
+          "costPrice": 232.96,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320709",
+          "name": "Kick Spring Crownlifan (CD70)",
+          "brand": "Kick Spring Crownlifan",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 64.61,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320710",
+          "name": "Float Ball Crownlifan (CD70 NM)",
+          "brand": "Float Ball Crownlifan",
+          "variant": "CD70 NM",
+          "category": "Engine & Piston",
+          "costPrice": 68.25,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320711",
+          "name": "Float Ball Crownlifan (CD70 OM)",
+          "brand": "Float Ball Crownlifan",
+          "variant": "CD70 OM",
+          "category": "Engine & Piston",
+          "costPrice": 191.1,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320712",
+          "name": "Clutch Housing Set Crownlifan (CG125)",
+          "brand": "Clutch Housing Set Crownlifan",
+          "variant": "CG125",
+          "category": "Brakes & Clutch",
+          "costPrice": 764.4,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320713",
+          "name": "Wheel Drum Rubber Crownlifan (CD70)",
+          "brand": "Wheel Drum Rubber Crownlifan",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 70.07,
+          "sellingPrice": 0,
+          "stock": 12
+        },
+        {
+          "id": "p1798652320714",
+          "name": "Con Rod Kit Crownlifan (JH70)",
+          "brand": "Con Rod Kit Crownlifan",
+          "variant": "JH70",
+          "category": "Engine & Piston",
+          "costPrice": 659.75,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320715",
+          "name": "Gear Drum Complete Crownlifan (CD70)",
+          "brand": "Gear Drum Complete Crownlifan",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 1010.1,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320716",
+          "name": "Gear Drum Complete Crownlifan (JH70)",
+          "brand": "Gear Drum Complete Crownlifan",
+          "variant": "JH70",
+          "category": "Engine & Piston",
+          "costPrice": 923.65,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320717",
+          "name": "Chain Sprocket Kit Crownlifan (CD70 JS)",
+          "brand": "Chain Sprocket Kit Crownlifan",
+          "variant": "CD70 JS",
+          "category": "Chain & Sprockets",
+          "costPrice": 1294.02,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320718",
+          "name": "Chain Sprocket Kit Crownlifan (CG125)",
+          "brand": "Chain Sprocket Kit Crownlifan",
+          "variant": "CG125",
+          "category": "Chain & Sprockets",
+          "costPrice": 1665.3,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320719",
+          "name": "Roller Tensioner Set Crownlifan (CD70)",
+          "brand": "Roller Tensioner Set Crownlifan",
+          "variant": "CD70",
+          "category": "Other",
+          "costPrice": 65.52,
+          "sellingPrice": 0,
+          "stock": 30
+        },
+        {
+          "id": "p1798652320720",
+          "name": "Kick Crownlifan (CD70)",
+          "brand": "Kick Crownlifan",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 375.83,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320721",
+          "name": "Kick Crownlifan (CD70 NM)",
+          "brand": "Kick Crownlifan",
+          "variant": "CD70 NM",
+          "category": "Engine & Piston",
+          "costPrice": 420.42,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320722",
+          "name": "Tappet Cover Chrome Crownlifan (CD70)",
+          "brand": "Tappet Cover Chrome Crownlifan",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 52.78,
+          "sellingPrice": 0,
+          "stock": 24
+        },
+        {
+          "id": "p1798652320723",
+          "name": "Oil Pump Complete Star Crownlifan (CD70)",
+          "brand": "Oil Pump Complete Star Crownlifan",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 212.03,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320724",
+          "name": "Clutch Cable Crownlifan (CD70 CDI)",
+          "brand": "Clutch Cable Crownlifan",
+          "variant": "CD70 CDI",
+          "category": "Cables & Levers",
+          "costPrice": 141.96,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320725",
+          "name": "Race Cable Crownlifan (CD70)",
+          "brand": "Race Cable Crownlifan",
+          "variant": "CD70",
+          "category": "Cables & Levers",
+          "costPrice": 119.21,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320726",
+          "name": "Brake Cable Crownlifan (CD70)",
+          "brand": "Brake Cable Crownlifan",
+          "variant": "CD70",
+          "category": "Cables & Levers",
+          "costPrice": 174.72,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320727",
+          "name": "Finger Crownlifan (CD70F)",
+          "brand": "Finger Crownlifan",
+          "variant": "CD70F",
+          "category": "Engine & Piston",
+          "costPrice": 236.6,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320728",
+          "name": "Clutch Katora Crownlifan (CD70)",
+          "brand": "Clutch Katora Crownlifan",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 377.65,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320729",
+          "name": "Kick Shaft Only Crownlifan (CD70)",
+          "brand": "Kick Shaft Only Crownlifan",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 388.57,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320730",
+          "name": "Counter Shaft Crownlifan (CD70)",
+          "brand": "Counter Shaft Crownlifan",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 318.5,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320731",
+          "name": "Gear Shaft Complete Crownlifan (CD70)",
+          "brand": "Gear Shaft Complete Crownlifan",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 386.75,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320732",
+          "name": "Clutch Lifter Crownlifan (CD70)",
+          "brand": "Clutch Lifter Crownlifan",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 182,
+          "sellingPrice": 0,
+          "stock": 22
+        },
+        {
+          "id": "p1798652320733",
+          "name": "Brake Rod Crownlifan (CD70)",
+          "brand": "Brake Rod Crownlifan",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 113.75,
+          "sellingPrice": 0,
+          "stock": 11
+        },
+        {
+          "id": "p1798652320734",
+          "name": "Air Filter Crownlifan (CD70)",
+          "brand": "Air Filter Crownlifan",
+          "variant": "CD70",
+          "category": "Filters & Oils",
+          "costPrice": 59.15,
+          "sellingPrice": 0,
+          "stock": 90
+        },
+        {
+          "id": "p1798652320735",
+          "name": "Air Filter Crownlifan (CD70 NM)",
+          "brand": "Air Filter Crownlifan",
+          "variant": "CD70 NM",
+          "category": "Filters & Oils",
+          "costPrice": 77.35,
+          "sellingPrice": 0,
+          "stock": 90
+        },
+        {
+          "id": "p1798652320736",
+          "name": "Rocker Set Crownlifan (CD70F)",
+          "brand": "Rocker Set Crownlifan",
+          "variant": "CD70F",
+          "category": "Engine & Piston",
+          "costPrice": 347.62,
+          "sellingPrice": 0,
+          "stock": 12
+        },
+        {
+          "id": "p1798652320737",
+          "name": "Rocker Pin Set Crownlifan (CD70F)",
+          "brand": "Rocker Pin Set Crownlifan",
+          "variant": "CD70F",
+          "category": "Engine & Piston",
+          "costPrice": 48.23,
+          "sellingPrice": 0,
+          "stock": 24
+        },
+        {
+          "id": "p1798652320738",
+          "name": "Cam Shaft Crownlifan (JH70)",
+          "brand": "Cam Shaft Crownlifan",
+          "variant": "JH70",
+          "category": "Engine & Piston",
+          "costPrice": 527.8,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320739",
+          "name": "Cam Shaft Crownlifan (CD70)",
+          "brand": "Cam Shaft Crownlifan",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 532.35,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320740",
+          "name": "Front Shock Set Crownlifan (CD70F)",
+          "brand": "Front Shock Set Crownlifan",
+          "variant": "CD70F",
+          "category": "Brakes & Clutch",
+          "costPrice": 4823,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320741",
+          "name": "Rear Shock Set Crownlifan (JH70)",
+          "brand": "Rear Shock Set Crownlifan",
+          "variant": "JH70",
+          "category": "Brakes & Clutch",
+          "costPrice": 3289.65,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320742",
+          "name": "Front Shock Spring Set Crownlifan (CD70)",
+          "brand": "Front Shock Spring Set Crownlifan",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 304.85,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320743",
+          "name": "Front Shock Spring Set Crownlifan (JH70)",
+          "brand": "Front Shock Spring Set Crownlifan",
+          "variant": "JH70",
+          "category": "Brakes & Clutch",
+          "costPrice": 454.09,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320744",
+          "name": "Handle Crownlifan (CD70)",
+          "brand": "Handle Crownlifan",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 937.3,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320745",
+          "name": "Bearing 6304 Crownlifan (Standard)",
+          "brand": "Bearing 6304 Crownlifan",
+          "variant": "Standard",
+          "category": "Bearings & Seals",
+          "costPrice": 254.16,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320746",
+          "name": "Nut No 30 Chrome Crownlifan (CD70)",
+          "brand": "Nut No 30 Chrome Crownlifan",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 72.8,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320747",
+          "name": "Handle Goli Ring Set IBRA (CD70)",
+          "brand": "Handle Goli Ring Set IBRA",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 27,
+          "sellingPrice": 0,
+          "stock": 25
+        },
+        {
+          "id": "p1798652320748",
+          "name": "Shock Bolt Chrome Nut Bolt (CD70)",
+          "brand": "Shock Bolt Chrome Nut Bolt",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 25,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320749",
+          "name": "Shock Bolt Chrome Nut Bolt (CG125)",
+          "brand": "Shock Bolt Chrome Nut Bolt",
+          "variant": "CG125",
+          "category": "Brakes & Clutch",
+          "costPrice": 35,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320750",
+          "name": "Clutch Katora ISH (CD100)",
+          "brand": "Clutch Katora ISH",
+          "variant": "CD100",
+          "category": "Brakes & Clutch",
+          "costPrice": 484,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320751",
+          "name": "Clutch Box Spring Set Sigma (CD100)",
+          "brand": "Clutch Box Spring Set Sigma",
+          "variant": "CD100",
+          "category": "Brakes & Clutch",
+          "costPrice": 85,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320752",
+          "name": "Clutch Grarey Small ISH (CD100)",
+          "brand": "Clutch Grarey Small ISH",
+          "variant": "CD100",
+          "category": "Brakes & Clutch",
+          "costPrice": 431.2,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320753",
+          "name": "Piston Kit ISH (CD100 STD)",
+          "brand": "Piston Kit ISH",
+          "variant": "CD100 STD",
+          "category": "Engine & Piston",
+          "costPrice": 800.8,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320754",
+          "name": "Piston Kit ISH (CD100 0.50)",
+          "brand": "Piston Kit ISH",
+          "variant": "CD100 0.50",
+          "category": "Engine & Piston",
+          "costPrice": 792,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320755",
+          "name": "Piston Kit ISH (CD100 1.00)",
+          "brand": "Piston Kit ISH",
+          "variant": "CD100 1.00",
+          "category": "Engine & Piston",
+          "costPrice": 800.8,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320756",
+          "name": "Clutch Housing Set ISH (CD100)",
+          "brand": "Clutch Housing Set ISH",
+          "variant": "CD100",
+          "category": "Brakes & Clutch",
+          "costPrice": 836,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320757",
+          "name": "Switch Future (CD100)",
+          "brand": "Switch Future",
+          "variant": "CD100",
+          "category": "Electrical & Lights",
+          "costPrice": 991.8,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320758",
+          "name": "Fuel Tank Rubber Front Raber Parts (CD100)",
+          "brand": "Fuel Tank Rubber Front Raber Parts",
+          "variant": "CD100",
+          "category": "Body & Mirrors",
+          "costPrice": 33,
+          "sellingPrice": 0,
+          "stock": 12
+        },
+        {
+          "id": "p1798652320759",
+          "name": "Filter Foam ISH (CD100)",
+          "brand": "Filter Foam ISH",
+          "variant": "CD100",
+          "category": "Filters & Oils",
+          "costPrice": 330,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320760",
+          "name": "Rim LD (2.75-18)",
+          "brand": "Rim LD",
+          "variant": "2.75-18",
+          "category": "Tyres & Tubes",
+          "costPrice": 1380,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320761",
+          "name": "Clutch Cable ISH (CD100)",
+          "brand": "Clutch Cable ISH",
+          "variant": "CD100",
+          "category": "Cables & Levers",
+          "costPrice": 171.6,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320762",
+          "name": "Ring Set ISH (CD100 0.50)",
+          "brand": "Ring Set ISH",
+          "variant": "CD100 0.50",
+          "category": "Engine & Piston",
+          "costPrice": 228.8,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320763",
+          "name": "Ring Set ISH (CD100 1.00)",
+          "brand": "Ring Set ISH",
+          "variant": "CD100 1.00",
+          "category": "Engine & Piston",
+          "costPrice": 228.8,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320764",
+          "name": "Ring Set ISH (CD100 STD)",
+          "brand": "Ring Set ISH",
+          "variant": "CD100 STD",
+          "category": "Engine & Piston",
+          "costPrice": 228.8,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320765",
+          "name": "Valve Seal ISH (CG125)",
+          "brand": "Valve Seal ISH",
+          "variant": "CG125",
+          "category": "Bearings & Seals",
+          "costPrice": 19.36,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320766",
+          "name": "Fuel Tank Rubber Front Raber Parts (CG125)",
+          "brand": "Fuel Tank Rubber Front Raber Parts",
+          "variant": "CG125",
+          "category": "Body & Mirrors",
+          "costPrice": 6.67,
+          "sellingPrice": 0,
+          "stock": 24
+        },
+        {
+          "id": "p1798652320767",
+          "name": "Clutch Lever New 4B Parts (CG125)",
+          "brand": "Clutch Lever New 4B Parts",
+          "variant": "CG125",
+          "category": "Cables & Levers",
+          "costPrice": 108,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320768",
+          "name": "Brake Lever New 4B Parts (CG125)",
+          "brand": "Brake Lever New 4B Parts",
+          "variant": "CG125",
+          "category": "Cables & Levers",
+          "costPrice": 108,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320769",
+          "name": "Take BMW (CD70 NM)",
+          "brand": "Take BMW",
+          "variant": "CD70 NM",
+          "category": "Body & Mirrors",
+          "costPrice": 415,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320770",
+          "name": "Main Stand Pin Nut Bolt (CG125)",
+          "brand": "Main Stand Pin Nut Bolt",
+          "variant": "CG125",
+          "category": "Body & Mirrors",
+          "costPrice": 128,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320771",
+          "name": "Side Stand AST Power (CG125)",
+          "brand": "Side Stand AST Power",
+          "variant": "CG125",
+          "category": "Body & Mirrors",
+          "costPrice": 178,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320772",
+          "name": "Meter Case KCL (CG125 NM)",
+          "brand": "Meter Case KCL",
+          "variant": "CG125 NM",
+          "category": "Electrical & Lights",
+          "costPrice": 235,
+          "sellingPrice": 0,
+          "stock": 4
+        },
+        {
+          "id": "p1798652320773",
+          "name": "Meter Complete Crystal (CG125)",
+          "brand": "Meter Complete Crystal",
+          "variant": "CG125",
+          "category": "Electrical & Lights",
+          "costPrice": 960,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320774",
+          "name": "Clutch Lifter ISH (CG125)",
+          "brand": "Clutch Lifter ISH",
+          "variant": "CG125",
+          "category": "Brakes & Clutch",
+          "costPrice": 171.6,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320775",
+          "name": "Engine Flow Pipe Raber Parts (CD70)",
+          "brand": "Engine Flow Pipe Raber Parts",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 38.5,
+          "sellingPrice": 0,
+          "stock": 12
+        },
+        {
+          "id": "p1798652320776",
+          "name": "Magnet Kara ISH (CG125)",
+          "brand": "Magnet Kara ISH",
+          "variant": "CG125",
+          "category": "Electrical & Lights",
+          "costPrice": 1452,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320777",
+          "name": "Euro Pipe Big Mat Power (CG125)",
+          "brand": "Euro Pipe Big Mat Power",
+          "variant": "CG125",
+          "category": "Body & Mirrors",
+          "costPrice": 70,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320778",
+          "name": "Cam Gear Set ISH No Claim (CG125)",
+          "brand": "Cam Gear Set ISH No Claim",
+          "variant": "CG125",
+          "category": "Engine & Piston",
+          "costPrice": 1540,
+          "sellingPrice": 0,
+          "stock": 1
+        },
+        {
+          "id": "p1798652320779",
+          "name": "Cam Gear Set Euro ISH No Claim (CG125)",
+          "brand": "Cam Gear Set Euro ISH No Claim",
+          "variant": "CG125",
+          "category": "Engine & Piston",
+          "costPrice": 1672,
+          "sellingPrice": 0,
+          "stock": 1
+        },
+        {
+          "id": "p1798652320780",
+          "name": "Magnet Seal ARS (22.35.7)",
+          "brand": "Magnet Seal ARS",
+          "variant": "22.35.7",
+          "category": "Bearings & Seals",
+          "costPrice": 42,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320781",
+          "name": "Gear Lever AST Power (CG125)",
+          "brand": "Gear Lever AST Power",
+          "variant": "CG125",
+          "category": "Cables & Levers",
+          "costPrice": 188,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320782",
+          "name": "Tank Tapa Set Red Fancy PZ (CD70)",
+          "brand": "Tank Tapa Set Red Fancy PZ",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 2750,
+          "sellingPrice": 0,
+          "stock": 1
+        },
+        {
+          "id": "p1798652320783",
+          "name": "Magnet Cover Plastic (CD70)",
+          "brand": "Magnet Cover Plastic",
+          "variant": "CD70",
+          "category": "Electrical & Lights",
+          "costPrice": 108,
+          "sellingPrice": 0,
+          "stock": 4
+        },
+        {
+          "id": "p1798652320784",
+          "name": "Magnet Cover Silver Star (CDI)",
+          "brand": "Magnet Cover Silver Star",
+          "variant": "CDI",
+          "category": "Electrical & Lights",
+          "costPrice": 410,
+          "sellingPrice": 0,
+          "stock": 4
+        },
+        {
+          "id": "p1798652320785",
+          "name": "Rim LD (2.25-17)",
+          "brand": "Rim LD",
+          "variant": "2.25-17",
+          "category": "Tyres & Tubes",
+          "costPrice": 975,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320786",
+          "name": "Rim LD (2.50-17)",
+          "brand": "Rim LD",
+          "variant": "2.50-17",
+          "category": "Tyres & Tubes",
+          "costPrice": 1075,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320787",
+          "name": "Rim Power (2.25-17)",
+          "brand": "Rim Power",
+          "variant": "2.25-17",
+          "category": "Tyres & Tubes",
+          "costPrice": 850,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320788",
+          "name": "Rim Power (2.50-17)",
+          "brand": "Rim Power",
+          "variant": "2.50-17",
+          "category": "Tyres & Tubes",
+          "costPrice": 850,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320789",
+          "name": "Chain Sprocket Kit ISH (CD70)",
+          "brand": "Chain Sprocket Kit ISH",
+          "variant": "CD70",
+          "category": "Chain & Sprockets",
+          "costPrice": 1320,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320790",
+          "name": "Chain Sprocket Kit ISH (CD100)",
+          "brand": "Chain Sprocket Kit ISH",
+          "variant": "CD100",
+          "category": "Chain & Sprockets",
+          "costPrice": 1760,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320791",
+          "name": "Chain Sprocket Kit ISH (CG125)",
+          "brand": "Chain Sprocket Kit ISH",
+          "variant": "CG125",
+          "category": "Chain & Sprockets",
+          "costPrice": 1672,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320792",
+          "name": "Clutch Lever New Honda Genuine (CD70)",
+          "brand": "Clutch Lever New Honda Genuine",
+          "variant": "CD70",
+          "category": "Cables & Levers",
+          "costPrice": 175,
+          "sellingPrice": 0,
+          "stock": 4
+        },
+        {
+          "id": "p1798652320793",
+          "name": "Brake Lever New Honda Genuine (CD70)",
+          "brand": "Brake Lever New Honda Genuine",
+          "variant": "CD70",
+          "category": "Cables & Levers",
+          "costPrice": 175,
+          "sellingPrice": 0,
+          "stock": 4
+        },
+        {
+          "id": "p1798652320794",
+          "name": "Clutch Lever New Honda Genuine (CG125)",
+          "brand": "Clutch Lever New Honda Genuine",
+          "variant": "CG125",
+          "category": "Cables & Levers",
+          "costPrice": 173,
+          "sellingPrice": 0,
+          "stock": 4
+        },
+        {
+          "id": "p1798652320795",
+          "name": "Brake Lever New Honda Genuine (CG125)",
+          "brand": "Brake Lever New Honda Genuine",
+          "variant": "CG125",
+          "category": "Cables & Levers",
+          "costPrice": 173,
+          "sellingPrice": 0,
+          "stock": 4
+        },
+        {
+          "id": "p1798652320796",
+          "name": "Clutch Lever New SP (CD70)",
+          "brand": "Clutch Lever New SP",
+          "variant": "CD70",
+          "category": "Cables & Levers",
+          "costPrice": 83.5,
+          "sellingPrice": 0,
+          "stock": 24
+        },
+        {
+          "id": "p1798652320797",
+          "name": "Brake Lever New SP (CD70)",
+          "brand": "Brake Lever New SP",
+          "variant": "CD70",
+          "category": "Cables & Levers",
+          "costPrice": 83.5,
+          "sellingPrice": 0,
+          "stock": 24
+        },
+        {
+          "id": "p1798652320798",
+          "name": "Clutch Wire Crownlifan (CD70 SP)",
+          "brand": "Clutch Wire Crownlifan",
+          "variant": "CD70 SP",
+          "category": "Cables & Levers",
+          "costPrice": 42.77,
+          "sellingPrice": 0,
+          "stock": 50
+        },
+        {
+          "id": "p1798652320799",
+          "name": "Indicator New L Honda Genuine (CD70)",
+          "brand": "Indicator New L Honda Genuine",
+          "variant": "CD70",
+          "category": "Electrical & Lights",
+          "costPrice": 345,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320800",
+          "name": "Indicator New R Honda Genuine (CD70)",
+          "brand": "Indicator New R Honda Genuine",
+          "variant": "CD70",
+          "category": "Electrical & Lights",
+          "costPrice": 345,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320801",
+          "name": "Air Filter Honda Genuine (CD70)",
+          "brand": "Air Filter Honda Genuine",
+          "variant": "CD70",
+          "category": "Filters & Oils",
+          "costPrice": 96,
+          "sellingPrice": 0,
+          "stock": 50
+        },
+        {
+          "id": "p1798652320802",
+          "name": "Air Filter Euro Honda Genuine (CD70)",
+          "brand": "Air Filter Euro Honda Genuine",
+          "variant": "CD70",
+          "category": "Filters & Oils",
+          "costPrice": 113,
+          "sellingPrice": 0,
+          "stock": 50
+        },
+        {
+          "id": "p1798652320803",
+          "name": "Front Shock Set Honda Genuine (CD70)",
+          "brand": "Front Shock Set Honda Genuine",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 6250,
+          "sellingPrice": 0,
+          "stock": 1
+        },
+        {
+          "id": "p1798652320804",
+          "name": "Indicator New JB (CD70)",
+          "brand": "Indicator New JB",
+          "variant": "CD70",
+          "category": "Electrical & Lights",
+          "costPrice": 82.5,
+          "sellingPrice": 0,
+          "stock": 40
+        },
+        {
+          "id": "p1798652320805",
+          "name": "Indicator Old JB (CD70)",
+          "brand": "Indicator Old JB",
+          "variant": "CD70",
+          "category": "Electrical & Lights",
+          "costPrice": 98,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320806",
+          "name": "Indicator Old JB (CG125)",
+          "brand": "Indicator Old JB",
+          "variant": "CG125",
+          "category": "Electrical & Lights",
+          "costPrice": 105,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320807",
+          "name": "Rear Shock Set Honda Genuine (CD70)",
+          "brand": "Rear Shock Set Honda Genuine",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 4180,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320808",
+          "name": "Handle Honda Genuine (CD70)",
+          "brand": "Handle Honda Genuine",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 1080,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320809",
+          "name": "Chain Sprocket Kit Oditer (CD100)",
+          "brand": "Chain Sprocket Kit Oditer",
+          "variant": "CD100",
+          "category": "Chain & Sprockets",
+          "costPrice": 1585,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320810",
+          "name": "Chain Cover Rubber Raber Parts (CD70)",
+          "brand": "Chain Cover Rubber Raber Parts",
+          "variant": "CD70",
+          "category": "Chain & Sprockets",
+          "costPrice": 3.33,
+          "sellingPrice": 0,
+          "stock": 72
+        },
+        {
+          "id": "p1798652320811",
+          "name": "Timing Chain Future (JH70 84L)",
+          "brand": "Timing Chain Future",
+          "variant": "JH70 84L",
+          "category": "Engine & Piston",
+          "costPrice": 153.12,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320812",
+          "name": "Timing Chain Future (CD70 82L)",
+          "brand": "Timing Chain Future",
+          "variant": "CD70 82L",
+          "category": "Engine & Piston",
+          "costPrice": 153.12,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320813",
+          "name": "Muffler Tikki Raber Parts (CD70)",
+          "brand": "Muffler Tikki Raber Parts",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 2.95,
+          "sellingPrice": 0,
+          "stock": 100
+        },
+        {
+          "id": "p1798652320814",
+          "name": "Muffler Tikki Raber Parts (CG125)",
+          "brand": "Muffler Tikki Raber Parts",
+          "variant": "CG125",
+          "category": "Body & Mirrors",
+          "costPrice": 4.15,
+          "sellingPrice": 0,
+          "stock": 100
+        },
+        {
+          "id": "p1798652320815",
+          "name": "Tappet Cover Silver Vendor (CD70)",
+          "brand": "Tappet Cover Silver Vendor",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 19.8,
+          "sellingPrice": 0,
+          "stock": 36
+        },
+        {
+          "id": "p1798652320816",
+          "name": "Meter Case ATC (CD70)",
+          "brand": "Meter Case ATC",
+          "variant": "CD70",
+          "category": "Electrical & Lights",
+          "costPrice": 113,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320817",
+          "name": "U.K Spring Nut Bolt (CD70)",
+          "brand": "U.K Spring Nut Bolt",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 12,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320818",
+          "name": "F.K Spring Nut Bolt (1030)",
+          "brand": "F.K Spring Nut Bolt",
+          "variant": "1030",
+          "category": "Engine & Piston",
+          "costPrice": 12,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320819",
+          "name": "Engine Flow Pipe SP Mat Power (CG125)",
+          "brand": "Engine Flow Pipe SP Mat Power",
+          "variant": "CG125",
+          "category": "Body & Mirrors",
+          "costPrice": 88,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320820",
+          "name": "C.Mat Honda Fancy (Standard)",
+          "brand": "C.Mat Honda Fancy",
+          "variant": "Standard",
+          "category": "Body & Mirrors",
+          "costPrice": 32.5,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320821",
+          "name": "C.Mat Pati SP 16G Nut Bolt (CD70)",
+          "brand": "C.Mat Pati SP 16G Nut Bolt",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 27,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320822",
+          "name": "Romali Yellow Lockl (20x30)",
+          "brand": "Romali Yellow Lockl",
+          "variant": "20x30",
+          "category": "Electrical & Lights",
+          "costPrice": 28.34,
+          "sellingPrice": 0,
+          "stock": 60
+        },
+        {
+          "id": "p1798652320823",
+          "name": "Seat Shaper Honda RB Vendor (Standard)",
+          "brand": "Seat Shaper Honda RB Vendor",
+          "variant": "Standard",
+          "category": "Body & Mirrors",
+          "costPrice": 40,
+          "sellingPrice": 0,
+          "stock": 30
+        },
+        {
+          "id": "p1798652320824",
+          "name": "Tube Panther (2.50-17)",
+          "brand": "Tube Panther",
+          "variant": "2.50-17",
+          "category": "Tyres & Tubes",
+          "costPrice": 298,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320825",
+          "name": "Tube Diamond (2.50-17)",
+          "brand": "Tube Diamond",
+          "variant": "2.50-17",
+          "category": "Tyres & Tubes",
+          "costPrice": 295,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320826",
+          "name": "Front Tyre 4P Servis (2.50-18)",
+          "brand": "Front Tyre 4P Servis",
+          "variant": "2.50-18",
+          "category": "Tyres & Tubes",
+          "costPrice": 2480,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320827",
+          "name": "Rear Tyre Long Life Servis (3.00-17)",
+          "brand": "Rear Tyre Long Life Servis",
+          "variant": "3.00-17",
+          "category": "Tyres & Tubes",
+          "costPrice": 3030,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320828",
+          "name": "Rear Tyre 6P Cheetah Servis (2.50-17)",
+          "brand": "Rear Tyre 6P Cheetah Servis",
+          "variant": "2.50-17",
+          "category": "Tyres & Tubes",
+          "costPrice": 2180,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320829",
+          "name": "Front Tyre 4P Servis (2.25-17)",
+          "brand": "Front Tyre 4P Servis",
+          "variant": "2.25-17",
+          "category": "Tyres & Tubes",
+          "costPrice": 2020,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320830",
+          "name": "Spokes DLX AST Power (3.00-18)",
+          "brand": "Spokes DLX AST Power",
+          "variant": "3.00-18",
+          "category": "Tyres & Tubes",
+          "costPrice": 372,
+          "sellingPrice": 0,
+          "stock": 4
+        },
+        {
+          "id": "p1798652320831",
+          "name": "Chain Cover Plastic Vendor (CD70)",
+          "brand": "Chain Cover Plastic Vendor",
+          "variant": "CD70",
+          "category": "Chain & Sprockets",
+          "costPrice": 135,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320832",
+          "name": "Chain Cover Plastic SP Ideal (CD70)",
+          "brand": "Chain Cover Plastic SP Ideal",
+          "variant": "CD70",
+          "category": "Chain & Sprockets",
+          "costPrice": 270,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320833",
+          "name": "Seat Assy Zee (CD70)",
+          "brand": "Seat Assy Zee",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 2080,
+          "sellingPrice": 0,
+          "stock": 1
+        },
+        {
+          "id": "p1798652320834",
+          "name": "Seat Assy SP Vendor (CD70)",
+          "brand": "Seat Assy SP Vendor",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 1750,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320835",
+          "name": "Seat Assy Amm Soft Vendor (CD70)",
+          "brand": "Seat Assy Amm Soft Vendor",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 1285,
+          "sellingPrice": 0,
+          "stock": 1
+        },
+        {
+          "id": "p1798652320836",
+          "name": "Seat Assy NM Zee (CG125)",
+          "brand": "Seat Assy NM Zee",
+          "variant": "CG125",
+          "category": "Body & Mirrors",
+          "costPrice": 2340,
+          "sellingPrice": 0,
+          "stock": 1
+        },
+        {
+          "id": "p1798652320837",
+          "name": "Seat Assy NM Zee (CD70)",
+          "brand": "Seat Assy NM Zee",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 1850,
+          "sellingPrice": 0,
+          "stock": 1
+        },
+        {
+          "id": "p1798652320838",
+          "name": "Handle Race Rubber Raber Parts (CD70 NM)",
+          "brand": "Handle Race Rubber Raber Parts",
+          "variant": "CD70 NM",
+          "category": "Body & Mirrors",
+          "costPrice": 42,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320839",
+          "name": "Head Light Complete RT (CD70)",
+          "brand": "Head Light Complete RT",
+          "variant": "CD70",
+          "category": "Electrical & Lights",
+          "costPrice": 415,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320840",
+          "name": "Rear Mud Flap Honda Genuine (CD70)",
+          "brand": "Rear Mud Flap Honda Genuine",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 83,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320841",
+          "name": "Front Mud Flap Honda Genuine (CG125)",
+          "brand": "Front Mud Flap Honda Genuine",
+          "variant": "CG125",
+          "category": "Body & Mirrors",
+          "costPrice": 75,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320842",
+          "name": "Rear Mud Flap Honda Genuine (CG125)",
+          "brand": "Rear Mud Flap Honda Genuine",
+          "variant": "CG125",
+          "category": "Body & Mirrors",
+          "costPrice": 80,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320843",
+          "name": "Brake Shoe Future (CD70)",
+          "brand": "Brake Shoe Future",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 291.45,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320844",
+          "name": "Brake Shoe AAM Power (CD70)",
+          "brand": "Brake Shoe AAM Power",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 276,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320845",
+          "name": "Engine Oil Honda Genuine (0.7L)",
+          "brand": "Engine Oil Honda Genuine",
+          "variant": "0.7L",
+          "category": "Filters & Oils",
+          "costPrice": 696.67,
+          "sellingPrice": 0,
+          "stock": 12
+        },
+        {
+          "id": "p1798652320846",
+          "name": "Engine Oil Havoline (0.7L)",
+          "brand": "Engine Oil Havoline",
+          "variant": "0.7L",
+          "category": "Filters & Oils",
+          "costPrice": 750,
+          "sellingPrice": 0,
+          "stock": 12
+        },
+        {
+          "id": "p1798652320847",
+          "name": "Engine Oil Havoline (1L)",
+          "brand": "Engine Oil Havoline",
+          "variant": "1L",
+          "category": "Filters & Oils",
+          "costPrice": 1068.34,
+          "sellingPrice": 0,
+          "stock": 12
+        },
+        {
+          "id": "p1798652320848",
+          "name": "Engine Oil Honda Genuine (1L)",
+          "brand": "Engine Oil Honda Genuine",
+          "variant": "1L",
+          "category": "Filters & Oils",
+          "costPrice": 1042.66,
+          "sellingPrice": 0,
+          "stock": 12
+        },
+        {
+          "id": "p1798652320849",
+          "name": "Meter Complete Gree (CD70)",
+          "brand": "Meter Complete Gree",
+          "variant": "CD70",
+          "category": "Electrical & Lights",
+          "costPrice": 385,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320850",
+          "name": "Meter Complete AST Power (CD70)",
+          "brand": "Meter Complete AST Power",
+          "variant": "CD70",
+          "category": "Electrical & Lights",
+          "costPrice": 535,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320851",
+          "name": "Chain Sprocket Kit United (CD70)",
+          "brand": "Chain Sprocket Kit United",
+          "variant": "CD70",
+          "category": "Chain & Sprockets",
+          "costPrice": 1050,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320852",
+          "name": "Chain Sprocket Kit Green Servis (CD70)",
+          "brand": "Chain Sprocket Kit Green Servis",
+          "variant": "CD70",
+          "category": "Chain & Sprockets",
+          "costPrice": 1040,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320853",
+          "name": "Wheel Chain Oditer (420-104L)",
+          "brand": "Wheel Chain Oditer",
+          "variant": "420-104L",
+          "category": "Chain & Sprockets",
+          "costPrice": 575,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320854",
+          "name": "Chain Sprocket Kit DID (CD70)",
+          "brand": "Chain Sprocket Kit DID",
+          "variant": "CD70",
+          "category": "Chain & Sprockets",
+          "costPrice": 1900,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320855",
+          "name": "Wheel Chain Clive (428-108L)",
+          "brand": "Wheel Chain Clive",
+          "variant": "428-108L",
+          "category": "Chain & Sprockets",
+          "costPrice": 660,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320856",
+          "name": "Switch CH (CD70)",
+          "brand": "Switch CH",
+          "variant": "CD70",
+          "category": "Electrical & Lights",
+          "costPrice": 180,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320857",
+          "name": "Switch CRLF (CD70F)",
+          "brand": "Switch CRLF",
+          "variant": "CD70F",
+          "category": "Electrical & Lights",
+          "costPrice": 235,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320858",
+          "name": "Tank Cap CH (CD70)",
+          "brand": "Tank Cap CH",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 240,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320859",
+          "name": "Handle Lock CRLF (CD70F)",
+          "brand": "Handle Lock CRLF",
+          "variant": "CD70F",
+          "category": "Electrical & Lights",
+          "costPrice": 221,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320860",
+          "name": "Clutch Plate CRLF (CD70F)",
+          "brand": "Clutch Plate CRLF",
+          "variant": "CD70F",
+          "category": "Brakes & Clutch",
+          "costPrice": 150,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320861",
+          "name": "Pressure Plate CRLF (CD70F)",
+          "brand": "Pressure Plate CRLF",
+          "variant": "CD70F",
+          "category": "Brakes & Clutch",
+          "costPrice": 125,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320862",
+          "name": "6000 2RS Bearing CRLF (6000)",
+          "brand": "6000 2RS Bearing CRLF",
+          "variant": "6000",
+          "category": "Bearings & Seals",
+          "costPrice": 63,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320863",
+          "name": "Kick OM V (CD70)",
+          "brand": "Kick OM V",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 260,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320864",
+          "name": "Kick NM V (CD70)",
+          "brand": "Kick NM V",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 260,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320865",
+          "name": "Counter Shaft CRLF (CD70-CDI)",
+          "brand": "Counter Shaft CRLF",
+          "variant": "CD70-CDI",
+          "category": "Engine & Piston",
+          "costPrice": 322,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320866",
+          "name": "Gear Lever Chrome (CD70)",
+          "brand": "Gear Lever Chrome",
+          "variant": "CD70",
+          "category": "Cables & Levers",
+          "costPrice": 150,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320867",
+          "name": "Gasket Full (Green) CRLF (CG125)",
+          "brand": "Gasket Full (Green) CRLF",
+          "variant": "CG125",
+          "category": "Engine & Piston",
+          "costPrice": 276,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320868",
+          "name": "Half Kit Gasket Star (CD70)",
+          "brand": "Half Kit Gasket Star",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 110,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320869",
+          "name": "Gasket Half (Green) CRLF (CD70-CDI)",
+          "brand": "Gasket Half (Green) CRLF",
+          "variant": "CD70-CDI",
+          "category": "Engine & Piston",
+          "costPrice": 138,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320870",
+          "name": "Hockey Patri Chrome (CD70)",
+          "brand": "Hockey Patri Chrome",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 80,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320871",
+          "name": "Silencer Patri Kali M (CD70)",
+          "brand": "Silencer Patri Kali M",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 130,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320872",
+          "name": "Silencer Patri Kali SP (CD70)",
+          "brand": "Silencer Patri Kali SP",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 220,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320873",
+          "name": "Plug C7HSA CRLF (CD70F)",
+          "brand": "Plug C7HSA CRLF",
+          "variant": "CD70F",
+          "category": "Electrical & Lights",
+          "costPrice": 90.2,
+          "sellingPrice": 0,
+          "stock": 40
+        },
+        {
+          "id": "p1798652320874",
+          "name": "Gasket Full V (CD70)",
+          "brand": "Gasket Full V",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 160,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320875",
+          "name": "Piston Kit ISH (CD70 (STD))",
+          "brand": "Piston Kit ISH",
+          "variant": "CD70 (STD)",
+          "category": "Engine & Piston",
+          "costPrice": 718,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320876",
+          "name": "Piston Kit ISH (CD70 (50))",
+          "brand": "Piston Kit ISH",
+          "variant": "CD70 (50)",
+          "category": "Engine & Piston",
+          "costPrice": 718,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320877",
+          "name": "Piston Kit ISH (CD70 (100))",
+          "brand": "Piston Kit ISH",
+          "variant": "CD70 (100)",
+          "category": "Engine & Piston",
+          "costPrice": 718,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320878",
+          "name": "Piston Kit ISH (CD70 (150))",
+          "brand": "Piston Kit ISH",
+          "variant": "CD70 (150)",
+          "category": "Engine & Piston",
+          "costPrice": 718,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320879",
+          "name": "Valve Set Over Size CRLF (Sohrab)",
+          "brand": "Valve Set Over Size CRLF",
+          "variant": "Sohrab",
+          "category": "Engine & Piston",
+          "costPrice": 347,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320880",
+          "name": "Valve Set CRLF (Sohrab)",
+          "brand": "Valve Set CRLF",
+          "variant": "Sohrab",
+          "category": "Engine & Piston",
+          "costPrice": 387,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320881",
+          "name": "Valve Set CRLF (CD70F)",
+          "brand": "Valve Set CRLF",
+          "variant": "CD70F",
+          "category": "Engine & Piston",
+          "costPrice": 391,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320882",
+          "name": "Valve Set Over Size CRLF (CD70F)",
+          "brand": "Valve Set Over Size CRLF",
+          "variant": "CD70F",
+          "category": "Engine & Piston",
+          "costPrice": 350,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320883",
+          "name": "Drive Plate ISH (CD70)",
+          "brand": "Drive Plate ISH",
+          "variant": "CD70",
+          "category": "Chain & Sprockets",
+          "costPrice": 635,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320884",
+          "name": "R Axle Chrome V (CD70)",
+          "brand": "R Axle Chrome V",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 95,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320885",
+          "name": "C Axle Chrome V (CD70)",
+          "brand": "C Axle Chrome V",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 85,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320886",
+          "name": "F Axle Chrome V (CD70)",
+          "brand": "F Axle Chrome V",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 75,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320887",
+          "name": "Axle Rear With Nut CRLF (CD70-CDI)",
+          "brand": "Axle Rear With Nut CRLF",
+          "variant": "CD70-CDI",
+          "category": "Body & Mirrors",
+          "costPrice": 148,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320888",
+          "name": "Axle Center With Nut CRLF (CD70-CDI)",
+          "brand": "Axle Center With Nut CRLF",
+          "variant": "CD70-CDI",
+          "category": "Body & Mirrors",
+          "costPrice": 114,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320889",
+          "name": "Axle Front With Nut CRLF (CD70-CDI)",
+          "brand": "Axle Front With Nut CRLF",
+          "variant": "CD70-CDI",
+          "category": "Body & Mirrors",
+          "costPrice": 105,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320890",
+          "name": "Timing Chain Kit 84L CRLF (Sohrab)",
+          "brand": "Timing Chain Kit 84L CRLF",
+          "variant": "Sohrab",
+          "category": "Engine & Piston",
+          "costPrice": 234,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320891",
+          "name": "Timing Chain Kit 82L CRLF (CD70F)",
+          "brand": "Timing Chain Kit 82L CRLF",
+          "variant": "CD70F",
+          "category": "Engine & Piston",
+          "costPrice": 234,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320892",
+          "name": "Timing Chain Kit (82L) ISH (CD70)",
+          "brand": "Timing Chain Kit (82L) ISH",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 285,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320893",
+          "name": "Timing Chain Kit (84L) ISH (JH70)",
+          "brand": "Timing Chain Kit (84L) ISH",
+          "variant": "JH70",
+          "category": "Engine & Piston",
+          "costPrice": 290,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320894",
+          "name": "Timing Rod W/Push Rubber & Spring CRLF (CD70F)",
+          "brand": "Timing Rod W/Push Rubber & Spring CRLF",
+          "variant": "CD70F",
+          "category": "Engine & Piston",
+          "costPrice": 84,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320895",
+          "name": "Drum Rubber Tyre (Standard)",
+          "brand": "Drum Rubber Tyre",
+          "variant": "Standard",
+          "category": "Tyres & Tubes",
+          "costPrice": 35,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320896",
+          "name": "Piston Ring Set CRLF (CD70F STD)",
+          "brand": "Piston Ring Set CRLF",
+          "variant": "CD70F STD",
+          "category": "Engine & Piston",
+          "costPrice": 191,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320897",
+          "name": "Piston Ring Set CRLF (CD70F 0.50)",
+          "brand": "Piston Ring Set CRLF",
+          "variant": "CD70F 0.50",
+          "category": "Engine & Piston",
+          "costPrice": 191,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320898",
+          "name": "Piston Ring Set CRLF (CD70F 1.00)",
+          "brand": "Piston Ring Set CRLF",
+          "variant": "CD70F 1.00",
+          "category": "Engine & Piston",
+          "costPrice": 191,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320899",
+          "name": "Piston Ring Set CRLF (CD70F 1.50)",
+          "brand": "Piston Ring Set CRLF",
+          "variant": "CD70F 1.50",
+          "category": "Engine & Piston",
+          "costPrice": 191,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320900",
+          "name": "Petrol Pipe (Small)",
+          "brand": "Petrol Pipe",
+          "variant": "Small",
+          "category": "Filters & Oils",
+          "costPrice": 12,
+          "sellingPrice": 0,
+          "stock": 50
+        },
+        {
+          "id": "p1798652320901",
+          "name": "Petrol Pipe (Big)",
+          "brand": "Petrol Pipe",
+          "variant": "Big",
+          "category": "Filters & Oils",
+          "costPrice": 28,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320902",
+          "name": "Meter Body SP (CD70)",
+          "brand": "Meter Body SP",
+          "variant": "CD70",
+          "category": "Electrical & Lights",
+          "costPrice": 160,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320903",
+          "name": "HL Bulb (Japan)",
+          "brand": "HL Bulb",
+          "variant": "Japan",
+          "category": "Electrical & Lights",
+          "costPrice": 160,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320904",
+          "name": "HL Bulb (CH)",
+          "brand": "HL Bulb",
+          "variant": "CH",
+          "category": "Electrical & Lights",
+          "costPrice": 24,
+          "sellingPrice": 0,
+          "stock": 30
+        },
+        {
+          "id": "p1798652320905",
+          "name": "BL Bulb (Standard)",
+          "brand": "BL Bulb",
+          "variant": "Standard",
+          "category": "Electrical & Lights",
+          "costPrice": 20,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320906",
+          "name": "Indicator Bulb (Standard)",
+          "brand": "Indicator Bulb",
+          "variant": "Standard",
+          "category": "Electrical & Lights",
+          "costPrice": 13,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320907",
+          "name": "HL Glass Tiptop (CD70)",
+          "brand": "HL Glass Tiptop",
+          "variant": "CD70",
+          "category": "Electrical & Lights",
+          "costPrice": 40,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320908",
+          "name": "HL Glass SP (CD70)",
+          "brand": "HL Glass SP",
+          "variant": "CD70",
+          "category": "Electrical & Lights",
+          "costPrice": 60,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320909",
+          "name": "F Monogram NM M (CD70)",
+          "brand": "F Monogram NM M",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 50,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320910",
+          "name": "Cam Shaft CRLF (Sohrab)",
+          "brand": "Cam Shaft CRLF",
+          "variant": "Sohrab",
+          "category": "Engine & Piston",
+          "costPrice": 580,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320911",
+          "name": "R Shock (CD70)",
+          "brand": "R Shock",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 1650,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320912",
+          "name": "R Shock V (JH70)",
+          "brand": "R Shock V",
+          "variant": "JH70",
+          "category": "Brakes & Clutch",
+          "costPrice": 1950,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320913",
+          "name": "Foot Bar Rubber (CD70)",
+          "brand": "Foot Bar Rubber",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 60,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320914",
+          "name": "Kick Rubber (CD70)",
+          "brand": "Kick Rubber",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 15,
+          "sellingPrice": 0,
+          "stock": 24
+        },
+        {
+          "id": "p1798652320915",
+          "name": "Brake Pedal Rubber (CD70)",
+          "brand": "Brake Pedal Rubber",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 15,
+          "sellingPrice": 0,
+          "stock": 24
+        },
+        {
+          "id": "p1798652320916",
+          "name": "Chain Cover Rubber (Standard)",
+          "brand": "Chain Cover Rubber",
+          "variant": "Standard",
+          "category": "Chain & Sprockets",
+          "costPrice": 3.82,
+          "sellingPrice": 0,
+          "stock": 144
+        },
+        {
+          "id": "p1798652320917",
+          "name": "Tanki Rubber (CD70)",
+          "brand": "Tanki Rubber",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 3.82,
+          "sellingPrice": 0,
+          "stock": 144
+        },
+        {
+          "id": "p1798652320918",
+          "name": "Plug Cap (Black) CRLF (CD70F)",
+          "brand": "Plug Cap (Black) CRLF",
+          "variant": "CD70F",
+          "category": "Electrical & Lights",
+          "costPrice": 37,
+          "sellingPrice": 0,
+          "stock": 50
+        },
+        {
+          "id": "p1798652320919",
+          "name": "Sprocket Panel M (CD70)",
+          "brand": "Sprocket Panel M",
+          "variant": "CD70",
+          "category": "Chain & Sprockets",
+          "costPrice": 350,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320920",
+          "name": "Sprocket Panel PE (CD70)",
+          "brand": "Sprocket Panel PE",
+          "variant": "CD70",
+          "category": "Chain & Sprockets",
+          "costPrice": 400,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320921",
+          "name": "F Gear CH (CD70)",
+          "brand": "F Gear CH",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 120,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320922",
+          "name": "Tensioner Patti CRLF (CD70F)",
+          "brand": "Tensioner Patti CRLF",
+          "variant": "CD70F",
+          "category": "Other",
+          "costPrice": 65,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320923",
+          "name": "Handle Cone Set CRLF (CD70F)",
+          "brand": "Handle Cone Set CRLF",
+          "variant": "CD70F",
+          "category": "Body & Mirrors",
+          "costPrice": 240,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320924",
+          "name": "Mudguard Set V (CD70)",
+          "brand": "Mudguard Set V",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 1500,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320925",
+          "name": "R Hub/Drum D (CD70)",
+          "brand": "R Hub/Drum D",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 1380,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320926",
+          "name": "F Hub Complete HE (CD70)",
+          "brand": "F Hub Complete HE",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 1380,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320927",
+          "name": "Filter Lota NM (CD70)",
+          "brand": "Filter Lota NM",
+          "variant": "CD70",
+          "category": "Filters & Oils",
+          "costPrice": 115,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320928",
+          "name": "Filter Bottle V (CD70)",
+          "brand": "Filter Bottle V",
+          "variant": "CD70",
+          "category": "Filters & Oils",
+          "costPrice": 80,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320929",
+          "name": "Race Pipe (CD70)",
+          "brand": "Race Pipe",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 12.5,
+          "sellingPrice": 0,
+          "stock": 12
+        },
+        {
+          "id": "p1798652320930",
+          "name": "Hero Magnet Coil W/O Plate ISH (CD70)",
+          "brand": "Hero Magnet Coil W/O Plate ISH",
+          "variant": "CD70",
+          "category": "Electrical & Lights",
+          "costPrice": 1420,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320931",
+          "name": "Magnet Coil W/O Plate ISH (CD70CDI)",
+          "brand": "Magnet Coil W/O Plate ISH",
+          "variant": "CD70CDI",
+          "category": "Electrical & Lights",
+          "costPrice": 1420,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320932",
+          "name": "Magnet Coil Ring CRLF (CD70-CDI)",
+          "brand": "Magnet Coil Ring CRLF",
+          "variant": "CD70-CDI",
+          "category": "Electrical & Lights",
+          "costPrice": 1564,
+          "sellingPrice": 0,
+          "stock": 3
+        },
+        {
+          "id": "p1798652320933",
+          "name": "Engine Seal NOK (CD70)",
+          "brand": "Engine Seal NOK",
+          "variant": "CD70",
+          "category": "Bearings & Seals",
+          "costPrice": 25,
+          "sellingPrice": 0,
+          "stock": 50
+        },
+        {
+          "id": "p1798652320934",
+          "name": "Shock Seal NOK (CG125+70+JH)",
+          "brand": "Shock Seal NOK",
+          "variant": "CG125+70+JH",
+          "category": "Bearings & Seals",
+          "costPrice": 45,
+          "sellingPrice": 0,
+          "stock": 60
+        },
+        {
+          "id": "p1798652320935",
+          "name": "Wheel Spoke Boss (3.00-17)",
+          "brand": "Wheel Spoke Boss",
+          "variant": "3.00-17",
+          "category": "Tyres & Tubes",
+          "costPrice": 350,
+          "sellingPrice": 0,
+          "stock": 6
+        },
+        {
+          "id": "p1798652320936",
+          "name": "Wheel Spoke Boss (2.50-17)",
+          "brand": "Wheel Spoke Boss",
+          "variant": "2.50-17",
+          "category": "Tyres & Tubes",
+          "costPrice": 280,
+          "sellingPrice": 0,
+          "stock": 6
+        },
+        {
+          "id": "p1798652320937",
+          "name": "Wheel Spoke Boss (2.25-17)",
+          "brand": "Wheel Spoke Boss",
+          "variant": "2.25-17",
+          "category": "Tyres & Tubes",
+          "costPrice": 260,
+          "sellingPrice": 0,
+          "stock": 6
+        },
+        {
+          "id": "p1798652320938",
+          "name": "Universal Chain Lock CRLF (420)",
+          "brand": "Universal Chain Lock CRLF",
+          "variant": "420",
+          "category": "Chain & Sprockets",
+          "costPrice": 21,
+          "sellingPrice": 0,
+          "stock": 100
+        },
+        {
+          "id": "p1798652320939",
+          "name": "Universal Chain Lock CRLF (428)",
+          "brand": "Universal Chain Lock CRLF",
+          "variant": "428",
+          "category": "Chain & Sprockets",
+          "costPrice": 22,
+          "sellingPrice": 0,
+          "stock": 100
+        },
+        {
+          "id": "p1798652320940",
+          "name": "Sprocket Lock 14T CRLF (CD70F)",
+          "brand": "Sprocket Lock 14T CRLF",
+          "variant": "CD70F",
+          "category": "Chain & Sprockets",
+          "costPrice": 10,
+          "sellingPrice": 0,
+          "stock": 30
+        },
+        {
+          "id": "p1798652320941",
+          "name": "Neutral Switch CRLF (CD70F)",
+          "brand": "Neutral Switch CRLF",
+          "variant": "CD70F",
+          "category": "Electrical & Lights",
+          "costPrice": 45,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320942",
+          "name": "Brake Switch Front CRLF (CD70F)",
+          "brand": "Brake Switch Front CRLF",
+          "variant": "CD70F",
+          "category": "Brakes & Clutch",
+          "costPrice": 52,
+          "sellingPrice": 0,
+          "stock": 15
+        },
+        {
+          "id": "p1798652320943",
+          "name": "Fuel Cock CRLF (CD70-CDI)",
+          "brand": "Fuel Cock CRLF",
+          "variant": "CD70-CDI",
+          "category": "Other",
+          "costPrice": 236,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320944",
+          "name": "Petrol Filter V (Universal)",
+          "brand": "Petrol Filter V",
+          "variant": "Universal",
+          "category": "Filters & Oils",
+          "costPrice": 15,
+          "sellingPrice": 0,
+          "stock": 100
+        },
+        {
+          "id": "p1798652320945",
+          "name": "Wheel Sleeve SP (CD70)",
+          "brand": "Wheel Sleeve SP",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 60,
+          "sellingPrice": 0,
+          "stock": 40
+        },
+        {
+          "id": "p1798652320946",
+          "name": "Brake Spring Black (CD70)",
+          "brand": "Brake Spring Black",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 7.64,
+          "sellingPrice": 0,
+          "stock": 144
+        },
+        {
+          "id": "p1798652320947",
+          "name": "6001 2RS Bearing CRLF (6001)",
+          "brand": "6001 2RS Bearing CRLF",
+          "variant": "6001",
+          "category": "Bearings & Seals",
+          "costPrice": 66,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320948",
+          "name": "Clutch Lifter Spring CRLF (CD70F)",
+          "brand": "Clutch Lifter Spring CRLF",
+          "variant": "CD70F",
+          "category": "Brakes & Clutch",
+          "costPrice": 10,
+          "sellingPrice": 0,
+          "stock": 40
+        },
+        {
+          "id": "p1798652320949",
+          "name": "Main Jet #72 CRLF (CD70F)",
+          "brand": "Main Jet #72 CRLF",
+          "variant": "CD70F",
+          "category": "Engine & Piston",
+          "costPrice": 22,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320950",
+          "name": "Main Jet #78 CRLF (CD70F)",
+          "brand": "Main Jet #78 CRLF",
+          "variant": "CD70F",
+          "category": "Engine & Piston",
+          "costPrice": 22,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320951",
+          "name": "Slow Jet CRLF (CD70F)",
+          "brand": "Slow Jet CRLF",
+          "variant": "CD70F",
+          "category": "Engine & Piston",
+          "costPrice": 32,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320952",
+          "name": "Seat Cover M (CD70)",
+          "brand": "Seat Cover M",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 250,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320953",
+          "name": "Seat Cover SP (CD70)",
+          "brand": "Seat Cover SP",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 350,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320954",
+          "name": "Horn Diamond (12V)",
+          "brand": "Horn Diamond",
+          "variant": "12V",
+          "category": "Electrical & Lights",
+          "costPrice": 160,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320955",
+          "name": "Tape (Roll)",
+          "brand": "Tape",
+          "variant": "Roll",
+          "category": "Body & Mirrors",
+          "costPrice": 45,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320956",
+          "name": "Silicon Grey (Tube)",
+          "brand": "Silicon Grey",
+          "variant": "Tube",
+          "category": "Tyres & Tubes",
+          "costPrice": 65,
+          "sellingPrice": 0,
+          "stock": 48
+        },
+        {
+          "id": "p1798652320957",
+          "name": "R Shock Pump (CD70)",
+          "brand": "R Shock Pump",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 700,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320958",
+          "name": "Shock Kaan M (CD70)",
+          "brand": "Shock Kaan M",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 180,
+          "sellingPrice": 0,
+          "stock": 4
+        },
+        {
+          "id": "p1798652320959",
+          "name": "Shock Kaan SP (CD70)",
+          "brand": "Shock Kaan SP",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 400,
+          "sellingPrice": 0,
+          "stock": 4
+        },
+        {
+          "id": "p1798652320960",
+          "name": "F Shock Glass Big SP Eeco (CD70)",
+          "brand": "F Shock Glass Big SP Eeco",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 400,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320961",
+          "name": "F Shock Glass Small Eeco SP (CD70)",
+          "brand": "F Shock Glass Small Eeco SP",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 260,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320962",
+          "name": "F Shock Glass Small SP Eeco (JH70)",
+          "brand": "F Shock Glass Small SP Eeco",
+          "variant": "JH70",
+          "category": "Brakes & Clutch",
+          "costPrice": 260,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320963",
+          "name": "Oil Pump Jali CRLF (CD70F)",
+          "brand": "Oil Pump Jali CRLF",
+          "variant": "CD70F",
+          "category": "Engine & Piston",
+          "costPrice": 21,
+          "sellingPrice": 0,
+          "stock": 25
+        },
+        {
+          "id": "p1798652320964",
+          "name": "Side Stand Spring Kala (CD70)",
+          "brand": "Side Stand Spring Kala",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 25,
+          "sellingPrice": 0,
+          "stock": 48
+        },
+        {
+          "id": "p1798652320965",
+          "name": "Main Stand Spring Kala (CD70)",
+          "brand": "Main Stand Spring Kala",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 25,
+          "sellingPrice": 0,
+          "stock": 48
+        },
+        {
+          "id": "p1798652320966",
+          "name": "Choke OM V (CD70)",
+          "brand": "Choke OM V",
+          "variant": "CD70",
+          "category": "Engine & Piston",
+          "costPrice": 120,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320967",
+          "name": "Sound Flasher 12V CRLF (CD70F)",
+          "brand": "Sound Flasher 12V CRLF",
+          "variant": "CD70F",
+          "category": "Electrical & Lights",
+          "costPrice": 124,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320968",
+          "name": "Front Monogram Patri NM (CD70/125)",
+          "brand": "Front Monogram Patri NM",
+          "variant": "CD70/125",
+          "category": "Body & Mirrors",
+          "costPrice": 65,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320969",
+          "name": "Front Monogram Patri OM (CD70)",
+          "brand": "Front Monogram Patri OM",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 55,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320970",
+          "name": "Elfy GMSA (Standard)",
+          "brand": "Elfy GMSA",
+          "variant": "Standard",
+          "category": "Body & Mirrors",
+          "costPrice": 20,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320971",
+          "name": "Seat Frame Universal (Universal)",
+          "brand": "Seat Frame Universal",
+          "variant": "Universal",
+          "category": "Body & Mirrors",
+          "costPrice": 480,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320972",
+          "name": "Brake Shoe (Long Spring) ISH (CD100)",
+          "brand": "Brake Shoe (Long Spring) ISH",
+          "variant": "CD100",
+          "category": "Brakes & Clutch",
+          "costPrice": 305,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320973",
+          "name": "Brake Shoe DGP Brown (Standard)",
+          "brand": "Brake Shoe DGP Brown",
+          "variant": "Standard",
+          "category": "Brakes & Clutch",
+          "costPrice": 180,
+          "sellingPrice": 0,
+          "stock": 35
+        },
+        {
+          "id": "p1798652320974",
+          "name": "Meter Bulb (Standard)",
+          "brand": "Meter Bulb",
+          "variant": "Standard",
+          "category": "Electrical & Lights",
+          "costPrice": 6,
+          "sellingPrice": 0,
+          "stock": 100
+        },
+        {
+          "id": "p1798652320975",
+          "name": "Timing Gear CRLF (Sohrab)",
+          "brand": "Timing Gear CRLF",
+          "variant": "Sohrab",
+          "category": "Engine & Piston",
+          "costPrice": 90,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320976",
+          "name": "Timing Gear CRLF (CD70-CDI)",
+          "brand": "Timing Gear CRLF",
+          "variant": "CD70-CDI",
+          "category": "Engine & Piston",
+          "costPrice": 90,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320977",
+          "name": "Drum Patri SP (CD70)",
+          "brand": "Drum Patri SP",
+          "variant": "CD70",
+          "category": "Body & Mirrors",
+          "costPrice": 130,
+          "sellingPrice": 0,
+          "stock": 40
+        },
+        {
+          "id": "p1798652320978",
+          "name": "R Shock Bush (Big)",
+          "brand": "R Shock Bush",
+          "variant": "Big",
+          "category": "Brakes & Clutch",
+          "costPrice": 25,
+          "sellingPrice": 0,
+          "stock": 12
+        },
+        {
+          "id": "p1798652320979",
+          "name": "R Shock Bush (Small)",
+          "brand": "R Shock Bush",
+          "variant": "Small",
+          "category": "Brakes & Clutch",
+          "costPrice": 25,
+          "sellingPrice": 0,
+          "stock": 12
+        },
+        {
+          "id": "p1798652320980",
+          "name": "Chain Chiri Big SP (CD70)",
+          "brand": "Chain Chiri Big SP",
+          "variant": "CD70",
+          "category": "Chain & Sprockets",
+          "costPrice": 26,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320981",
+          "name": "Chain Chiri Small SP (CD70)",
+          "brand": "Chain Chiri Small SP",
+          "variant": "CD70",
+          "category": "Chain & Sprockets",
+          "costPrice": 26,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320982",
+          "name": "Handle Goli Set (Nylon) CRLF (CD70F)",
+          "brand": "Handle Goli Set (Nylon) CRLF",
+          "variant": "CD70F",
+          "category": "Body & Mirrors",
+          "costPrice": 36,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320983",
+          "name": "Tappet Nut & Bolt CRLF (CD70F)",
+          "brand": "Tappet Nut & Bolt CRLF",
+          "variant": "CD70F",
+          "category": "Engine & Piston",
+          "costPrice": 22,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320984",
+          "name": "Oil Pump Gear Easy Fit CRLF (CD70F)",
+          "brand": "Oil Pump Gear Easy Fit CRLF",
+          "variant": "CD70F",
+          "category": "Engine & Piston",
+          "costPrice": 110,
+          "sellingPrice": 0,
+          "stock": 25
+        },
+        {
+          "id": "p1798652320985",
+          "name": "Tappet Cover (Chrome) CRLF (CD70F)",
+          "brand": "Tappet Cover (Chrome) CRLF",
+          "variant": "CD70F",
+          "category": "Engine & Piston",
+          "costPrice": 54,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652320986",
+          "name": "Piston Kit CRLF (Qingqi-4ST STD)",
+          "brand": "Piston Kit CRLF",
+          "variant": "Qingqi-4ST STD",
+          "category": "Engine & Piston",
+          "costPrice": 658,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320987",
+          "name": "Piston Kit CRLF (Qingqi-4ST 0.50)",
+          "brand": "Piston Kit CRLF",
+          "variant": "Qingqi-4ST 0.50",
+          "category": "Engine & Piston",
+          "costPrice": 658,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320988",
+          "name": "Piston Kit CRLF (Qingqi-4ST 1.00)",
+          "brand": "Piston Kit CRLF",
+          "variant": "Qingqi-4ST 1.00",
+          "category": "Engine & Piston",
+          "costPrice": 658,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320989",
+          "name": "Piston Kit CRLF (Qingqi-4ST 1.50)",
+          "brand": "Piston Kit CRLF",
+          "variant": "Qingqi-4ST 1.50",
+          "category": "Engine & Piston",
+          "costPrice": 658,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652320990",
+          "name": "Clutch Plate CRLF (United-100)",
+          "brand": "Clutch Plate CRLF",
+          "variant": "United-100",
+          "category": "Brakes & Clutch",
+          "costPrice": 251,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320991",
+          "name": "Pressure Plate CRLF (United-100)",
+          "brand": "Pressure Plate CRLF",
+          "variant": "United-100",
+          "category": "Brakes & Clutch",
+          "costPrice": 200,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320992",
+          "name": "Half Gasket Star (U100)",
+          "brand": "Half Gasket Star",
+          "variant": "U100",
+          "category": "Engine & Piston",
+          "costPrice": 120,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320993",
+          "name": "Full Gasket Star (U100)",
+          "brand": "Full Gasket Star",
+          "variant": "U100",
+          "category": "Engine & Piston",
+          "costPrice": 230,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320994",
+          "name": "Gasket Full (Green) CRLF (Qingqi-4ST)",
+          "brand": "Gasket Full (Green) CRLF",
+          "variant": "Qingqi-4ST",
+          "category": "Engine & Piston",
+          "costPrice": 296,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320995",
+          "name": "Gasket Half (Green) CRLF (Qingqi-4ST)",
+          "brand": "Gasket Half (Green) CRLF",
+          "variant": "Qingqi-4ST",
+          "category": "Engine & Piston",
+          "costPrice": 180,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320996",
+          "name": "Carburetor (PZ-16) 78CC CRLF (CD70F)",
+          "brand": "Carburetor (PZ-16) 78CC CRLF",
+          "variant": "CD70F",
+          "category": "Engine & Piston",
+          "costPrice": 2115,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652320997",
+          "name": "Clutch Plate CRLF (CG125)",
+          "brand": "Clutch Plate CRLF",
+          "variant": "CG125",
+          "category": "Brakes & Clutch",
+          "costPrice": 340,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320998",
+          "name": "Pressure Plate CRLF (CG125)",
+          "brand": "Pressure Plate CRLF",
+          "variant": "CG125",
+          "category": "Brakes & Clutch",
+          "costPrice": 230,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652320999",
+          "name": "Race Cable V (Pridor)",
+          "brand": "Race Cable V",
+          "variant": "Pridor",
+          "category": "Cables & Levers",
+          "costPrice": 220,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321000",
+          "name": "Clutch Cable V (Pridor)",
+          "brand": "Clutch Cable V",
+          "variant": "Pridor",
+          "category": "Cables & Levers",
+          "costPrice": 220,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321001",
+          "name": "Meter Cable V (Pridor)",
+          "brand": "Meter Cable V",
+          "variant": "Pridor",
+          "category": "Cables & Levers",
+          "costPrice": 220,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321002",
+          "name": "Brake Cable V (Pridor)",
+          "brand": "Brake Cable V",
+          "variant": "Pridor",
+          "category": "Cables & Levers",
+          "costPrice": 220,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321003",
+          "name": "R Shock Spring Eeco (CD70)",
+          "brand": "R Shock Spring Eeco",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 580,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652321004",
+          "name": "Clutch Packing Star (CD70)",
+          "brand": "Clutch Packing Star",
+          "variant": "CD70",
+          "category": "Brakes & Clutch",
+          "costPrice": 36,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652321005",
+          "name": "Clutch Packing (Green) CRLF (CD70F)",
+          "brand": "Clutch Packing (Green) CRLF",
+          "variant": "CD70F",
+          "category": "Brakes & Clutch",
+          "costPrice": 48,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652321006",
+          "name": "Chain Cover IB (CD70)",
+          "brand": "Chain Cover IB",
+          "variant": "CD70",
+          "category": "Chain & Sprockets",
+          "costPrice": 680,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321007",
+          "name": "Ring ISH (CD100 (STD))",
+          "brand": "Ring ISH",
+          "variant": "CD100 (STD)",
+          "category": "Engine & Piston",
+          "costPrice": 239,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321008",
+          "name": "Ring ISH (CD100 (50))",
+          "brand": "Ring ISH",
+          "variant": "CD100 (50)",
+          "category": "Engine & Piston",
+          "costPrice": 239,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321009",
+          "name": "Ring ISH (CD100 (100))",
+          "brand": "Ring ISH",
+          "variant": "CD100 (100)",
+          "category": "Engine & Piston",
+          "costPrice": 239,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321010",
+          "name": "Side Cover Lock ISH (CD100)",
+          "brand": "Side Cover Lock ISH",
+          "variant": "CD100",
+          "category": "Electrical & Lights",
+          "costPrice": 150,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321011",
+          "name": "Brake Shoe ISH (CG125 DLX)",
+          "brand": "Brake Shoe ISH",
+          "variant": "CG125 DLX",
+          "category": "Brakes & Clutch",
+          "costPrice": 437,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321012",
+          "name": "Brake Shoe GN (DLX)",
+          "brand": "Brake Shoe GN",
+          "variant": "DLX",
+          "category": "Brakes & Clutch",
+          "costPrice": 750,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321013",
+          "name": "Push Rod (O/M) ISH (CG125)",
+          "brand": "Push Rod (O/M) ISH",
+          "variant": "CG125",
+          "category": "Engine & Piston",
+          "costPrice": 230,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321014",
+          "name": "Push Rod (N/M) ISH (CG125CDI)",
+          "brand": "Push Rod (N/M) ISH",
+          "variant": "CG125CDI",
+          "category": "Engine & Piston",
+          "costPrice": 212,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321015",
+          "name": "Push Rod CRLF (CG125)",
+          "brand": "Push Rod CRLF",
+          "variant": "CG125",
+          "category": "Engine & Piston",
+          "costPrice": 201,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321016",
+          "name": "Push Rod (Black) CRLF (CG125-CDI)",
+          "brand": "Push Rod (Black) CRLF",
+          "variant": "CG125-CDI",
+          "category": "Engine & Piston",
+          "costPrice": 184,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321017",
+          "name": "Engine Seal NOK (CG125)",
+          "brand": "Engine Seal NOK",
+          "variant": "CG125",
+          "category": "Bearings & Seals",
+          "costPrice": 45,
+          "sellingPrice": 0,
+          "stock": 120
+        },
+        {
+          "id": "p1798652321018",
+          "name": "Gear Lever M (CG125)",
+          "brand": "Gear Lever M",
+          "variant": "CG125",
+          "category": "Cables & Levers",
+          "costPrice": 180,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321019",
+          "name": "Indicator (CG125)",
+          "brand": "Indicator",
+          "variant": "CG125",
+          "category": "Electrical & Lights",
+          "costPrice": 115,
+          "sellingPrice": 0,
+          "stock": 30
+        },
+        {
+          "id": "p1798652321020",
+          "name": "RPM Cable NM H (CG125)",
+          "brand": "RPM Cable NM H",
+          "variant": "CG125",
+          "category": "Cables & Levers",
+          "costPrice": 200,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652321021",
+          "name": "Race Cable NM H (CG125)",
+          "brand": "Race Cable NM H",
+          "variant": "CG125",
+          "category": "Cables & Levers",
+          "costPrice": 200,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652321022",
+          "name": "Brake Cable NM H (CG125)",
+          "brand": "Brake Cable NM H",
+          "variant": "CG125",
+          "category": "Cables & Levers",
+          "costPrice": 200,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652321023",
+          "name": "Meter Cable NM H (CG125)",
+          "brand": "Meter Cable NM H",
+          "variant": "CG125",
+          "category": "Cables & Levers",
+          "costPrice": 200,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652321024",
+          "name": "Clutch Cable NM H (CG125)",
+          "brand": "Clutch Cable NM H",
+          "variant": "CG125",
+          "category": "Cables & Levers",
+          "costPrice": 200,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652321025",
+          "name": "Foot Bar Rubber (CG125)",
+          "brand": "Foot Bar Rubber",
+          "variant": "CG125",
+          "category": "Body & Mirrors",
+          "costPrice": 80,
+          "sellingPrice": 0,
+          "stock": 12
+        },
+        {
+          "id": "p1798652321026",
+          "name": "Drum Bush MTB (CG125)",
+          "brand": "Drum Bush MTB",
+          "variant": "CG125",
+          "category": "Body & Mirrors",
+          "costPrice": 240,
+          "sellingPrice": 0,
+          "stock": 25
+        },
+        {
+          "id": "p1798652321027",
+          "name": "Drum Bush Set CRLF (CG125)",
+          "brand": "Drum Bush Set CRLF",
+          "variant": "CG125",
+          "category": "Body & Mirrors",
+          "costPrice": 157,
+          "sellingPrice": 0,
+          "stock": 25
+        },
+        {
+          "id": "p1798652321028",
+          "name": "Sprocket Bolt Kit Galvanize CRLF (CD70F)",
+          "brand": "Sprocket Bolt Kit Galvanize CRLF",
+          "variant": "CD70F",
+          "category": "Chain & Sprockets",
+          "costPrice": 91,
+          "sellingPrice": 0,
+          "stock": 50
+        },
+        {
+          "id": "p1798652321029",
+          "name": "Meter Gear NM GN (CG125)",
+          "brand": "Meter Gear NM GN",
+          "variant": "CG125",
+          "category": "Electrical & Lights",
+          "costPrice": 220,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321030",
+          "name": "Meter Gear Set (Plastic) ISH (CG125 Euro2)",
+          "brand": "Meter Gear Set (Plastic) ISH",
+          "variant": "CG125 Euro2",
+          "category": "Electrical & Lights",
+          "costPrice": 104,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321031",
+          "name": "R Shock Pump V (CG125)",
+          "brand": "R Shock Pump V",
+          "variant": "CG125",
+          "category": "Brakes & Clutch",
+          "costPrice": 900,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652321032",
+          "name": "Ring ISH (CG125 (STD))",
+          "brand": "Ring ISH",
+          "variant": "CG125 (STD)",
+          "category": "Engine & Piston",
+          "costPrice": 253,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321033",
+          "name": "Ring ISH (CG125 (50))",
+          "brand": "Ring ISH",
+          "variant": "CG125 (50)",
+          "category": "Engine & Piston",
+          "costPrice": 253,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321034",
+          "name": "Ring ISH (CG125 (100))",
+          "brand": "Ring ISH",
+          "variant": "CG125 (100)",
+          "category": "Engine & Piston",
+          "costPrice": 253,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321035",
+          "name": "Ring ISH (CG125 Euro2 (STD))",
+          "brand": "Ring ISH",
+          "variant": "CG125 Euro2 (STD)",
+          "category": "Engine & Piston",
+          "costPrice": 304,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321036",
+          "name": "Ring ISH (CG125 Euro2 (50))",
+          "brand": "Ring ISH",
+          "variant": "CG125 Euro2 (50)",
+          "category": "Engine & Piston",
+          "costPrice": 304,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321037",
+          "name": "Ring ISH (CG125 Euro2 (100))",
+          "brand": "Ring ISH",
+          "variant": "CG125 Euro2 (100)",
+          "category": "Engine & Piston",
+          "costPrice": 304,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321038",
+          "name": "Valve Set CRLF (CG125-CDI)",
+          "brand": "Valve Set CRLF",
+          "variant": "CG125-CDI",
+          "category": "Engine & Piston",
+          "costPrice": 584,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652321039",
+          "name": "Valve Set Over Size CRLF (CG125-CDI)",
+          "brand": "Valve Set Over Size CRLF",
+          "variant": "CG125-CDI",
+          "category": "Engine & Piston",
+          "costPrice": 575,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652321040",
+          "name": "Switch CRLF (CG125-CDI)",
+          "brand": "Switch CRLF",
+          "variant": "CG125-CDI",
+          "category": "Electrical & Lights",
+          "costPrice": 235,
+          "sellingPrice": 0,
+          "stock": 10
+        },
+        {
+          "id": "p1798652321041",
+          "name": "Magnet Coil W/O Plate ISH (CG125CDI)",
+          "brand": "Magnet Coil W/O Plate ISH",
+          "variant": "CG125CDI",
+          "category": "Electrical & Lights",
+          "costPrice": 1460,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652321042",
+          "name": "Wheel Sleeve ISH (CD100)",
+          "brand": "Wheel Sleeve ISH",
+          "variant": "CD100",
+          "category": "Body & Mirrors",
+          "costPrice": 110,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652321043",
+          "name": "Plug DP8EA-9 CRLF (CG125)",
+          "brand": "Plug DP8EA-9 CRLF",
+          "variant": "CG125",
+          "category": "Electrical & Lights",
+          "costPrice": 101.2,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652321044",
+          "name": "Brake Spring White (CG125)",
+          "brand": "Brake Spring White",
+          "variant": "CG125",
+          "category": "Brakes & Clutch",
+          "costPrice": 16,
+          "sellingPrice": 0,
+          "stock": 100
+        },
+        {
+          "id": "p1798652321045",
+          "name": "Main Stand Spring SP (CG125)",
+          "brand": "Main Stand Spring SP",
+          "variant": "CG125",
+          "category": "Engine & Piston",
+          "costPrice": 40,
+          "sellingPrice": 0,
+          "stock": 50
+        },
+        {
+          "id": "p1798652321046",
+          "name": "Fork Bush (Chimta Bush) CRLF (CD70F)",
+          "brand": "Fork Bush (Chimta Bush) CRLF",
+          "variant": "CD70F",
+          "category": "Body & Mirrors",
+          "costPrice": 137,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652321047",
+          "name": "Mudguard Set V (CG125)",
+          "brand": "Mudguard Set V",
+          "variant": "CG125",
+          "category": "Body & Mirrors",
+          "costPrice": 2300,
+          "sellingPrice": 0,
+          "stock": 2
+        },
+        {
+          "id": "p1798652321048",
+          "name": "BL Cover TipTop (CD70)",
+          "brand": "BL Cover TipTop",
+          "variant": "CD70",
+          "category": "Electrical & Lights",
+          "costPrice": 75,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652321049",
+          "name": "BL Cover D (CG125)",
+          "brand": "BL Cover D",
+          "variant": "CG125",
+          "category": "Electrical & Lights",
+          "costPrice": 100,
+          "sellingPrice": 0,
+          "stock": 20
+        },
+        {
+          "id": "p1798652321050",
+          "name": "Valve Seal Sun (CG125)",
+          "brand": "Valve Seal Sun",
+          "variant": "CG125",
+          "category": "Bearings & Seals",
+          "costPrice": 12,
+          "sellingPrice": 0,
+          "stock": 50
+        },
+        {
+          "id": "p1798652321051",
+          "name": "Valve Seal Sun (Sohrab)",
+          "brand": "Valve Seal Sun",
+          "variant": "Sohrab",
+          "category": "Bearings & Seals",
+          "costPrice": 12,
+          "sellingPrice": 0,
+          "stock": 40
+        },
+        {
+          "id": "p1798652321052",
+          "name": "Connecting Rod Star MTB (Standard)",
+          "brand": "Connecting Rod Star MTB",
+          "variant": "Standard",
+          "category": "Engine & Piston",
+          "costPrice": 1160,
+          "sellingPrice": 0,
+          "stock": 5
+        },
+        {
+          "id": "p1798652321053",
+          "name": "Magnet Seal O-Ring ARS (CG125)",
+          "brand": "Magnet Seal O-Ring ARS",
+          "variant": "CG125",
+          "category": "Bearings & Seals",
+          "costPrice": 86,
+          "sellingPrice": 0,
+          "stock": 1
+        },
+        {
+          "id": "p1",
+          "name": "Piston Kit (CD-70 Std)",
+          "brand": "Piston Kit",
+          "variant": "CD-70 Std",
+          "category": "Engine & Piston",
+          "costPrice": 850,
+          "sellingPrice": 1100,
+          "stock": 25
+        },
+        {
+          "id": "p2",
+          "name": "Piston Kit (CG-125 Std)",
+          "brand": "Piston Kit",
+          "variant": "CG-125 Std",
+          "category": "Engine & Piston",
+          "costPrice": 1250,
+          "sellingPrice": 1600,
+          "stock": 20
+        },
+        {
+          "id": "p3",
+          "name": "Piston Rings Set (CD-70)",
+          "brand": "Piston Rings Set",
+          "variant": "CD-70",
+          "category": "Engine & Piston",
+          "costPrice": 320,
+          "sellingPrice": 450,
+          "stock": 40
+        },
+        {
+          "id": "p4",
+          "name": "Piston Rings Set (CG-125)",
+          "brand": "Piston Rings Set",
+          "variant": "CG-125",
+          "category": "Engine & Piston",
+          "costPrice": 450,
+          "sellingPrice": 620,
+          "stock": 35
+        },
+        {
+          "id": "p5",
+          "name": "Timing Chain (CD-70)",
+          "brand": "Timing Chain",
+          "variant": "CD-70",
+          "category": "Engine & Piston",
+          "costPrice": 280,
+          "sellingPrice": 380,
+          "stock": 30
+        },
+        {
+          "id": "p6",
+          "name": "Head Gasket Kit (CD-70)",
+          "brand": "Head Gasket Kit",
+          "variant": "CD-70",
+          "category": "Engine & Piston",
+          "costPrice": 180,
+          "sellingPrice": 260,
+          "stock": 45
+        },
+        {
+          "id": "p7",
+          "name": "Full Engine Gasket (CG-125)",
+          "brand": "Full Engine Gasket",
+          "variant": "CG-125",
+          "category": "Engine & Piston",
+          "costPrice": 290,
+          "sellingPrice": 400,
+          "stock": 30
+        },
+        {
+          "id": "p8",
+          "name": "Valve Set (In/Ex) (CD-70)",
+          "brand": "Valve Set (In/Ex)",
+          "variant": "CD-70",
+          "category": "Engine & Piston",
+          "costPrice": 420,
+          "sellingPrice": 580,
+          "stock": 25
+        },
+        {
+          "id": "p9",
+          "name": "Brake Shoe Set (CD-70 Front/Rear)",
+          "brand": "Brake Shoe Set",
+          "variant": "CD-70 Front/Rear",
+          "category": "Brakes & Clutch",
+          "costPrice": 220,
+          "sellingPrice": 320,
+          "stock": 60
+        },
+        {
+          "id": "p10",
+          "name": "Brake Shoe Set (CG-125 Rear)",
+          "brand": "Brake Shoe Set",
+          "variant": "CG-125 Rear",
+          "category": "Brakes & Clutch",
+          "costPrice": 280,
+          "sellingPrice": 400,
+          "stock": 45
+        },
+        {
+          "id": "p11",
+          "name": "Disc Brake Pad (YBR-125 / GS-150)",
+          "brand": "Disc Brake Pad",
+          "variant": "YBR-125 / GS-150",
+          "category": "Brakes & Clutch",
+          "costPrice": 450,
+          "sellingPrice": 650,
+          "stock": 25
+        },
+        {
+          "id": "p12",
+          "name": "Clutch Plate Set (CD-70 (2 Pcs))",
+          "brand": "Clutch Plate Set",
+          "variant": "CD-70 (2 Pcs)",
+          "category": "Brakes & Clutch",
+          "costPrice": 380,
+          "sellingPrice": 520,
+          "stock": 40
+        },
+        {
+          "id": "p13",
+          "name": "Clutch Plate Set (CG-125 (5 Pcs))",
+          "brand": "Clutch Plate Set",
+          "variant": "CG-125 (5 Pcs)",
+          "category": "Brakes & Clutch",
+          "costPrice": 750,
+          "sellingPrice": 980,
+          "stock": 30
+        },
+        {
+          "id": "p14",
+          "name": "Pressure Plate (CD-70)",
+          "brand": "Pressure Plate",
+          "variant": "CD-70",
+          "category": "Brakes & Clutch",
+          "costPrice": 260,
+          "sellingPrice": 360,
+          "stock": 25
+        },
+        {
+          "id": "p15",
+          "name": "Chain Sprocket Kit (CD-70 (420))",
+          "brand": "Chain Sprocket Kit",
+          "variant": "CD-70 (420)",
+          "category": "Chain & Sprockets",
+          "costPrice": 1150,
+          "sellingPrice": 1450,
+          "stock": 20
+        },
+        {
+          "id": "p16",
+          "name": "Chain Sprocket Kit (CG-125 (428))",
+          "brand": "Chain Sprocket Kit",
+          "variant": "CG-125 (428)",
+          "category": "Chain & Sprockets",
+          "costPrice": 1450,
+          "sellingPrice": 1850,
+          "stock": 18
+        },
+        {
+          "id": "p17",
+          "name": "Drive Chain (420H x 98L)",
+          "brand": "Drive Chain",
+          "variant": "420H x 98L",
+          "category": "Chain & Sprockets",
+          "costPrice": 550,
+          "sellingPrice": 720,
+          "stock": 30
+        },
+        {
+          "id": "p18",
+          "name": "Drive Chain (428H x 106L)",
+          "brand": "Drive Chain",
+          "variant": "428H x 106L",
+          "category": "Chain & Sprockets",
+          "costPrice": 680,
+          "sellingPrice": 880,
+          "stock": 25
+        },
+        {
+          "id": "p19",
+          "name": "Chain Cover (CD-70 Black)",
+          "brand": "Chain Cover",
+          "variant": "CD-70 Black",
+          "category": "Chain & Sprockets",
+          "costPrice": 520,
+          "sellingPrice": 700,
+          "stock": 15
+        },
+        {
+          "id": "p20",
+          "name": "Engine Oil 20W-50 (700ml)",
+          "brand": "Engine Oil 20W-50",
+          "variant": "700ml",
+          "category": "Filters & Oils",
+          "costPrice": 680,
+          "sellingPrice": 820,
+          "stock": 50
+        },
+        {
+          "id": "p21",
+          "name": "Engine Oil 20W-50 (1 Litre)",
+          "brand": "Engine Oil 20W-50",
+          "variant": "1 Litre",
+          "category": "Filters & Oils",
+          "costPrice": 920,
+          "sellingPrice": 1100,
+          "stock": 40
+        },
+        {
+          "id": "p22",
+          "name": "Air Filter (CD-70)",
+          "brand": "Air Filter",
+          "variant": "CD-70",
+          "category": "Filters & Oils",
+          "costPrice": 110,
+          "sellingPrice": 160,
+          "stock": 52
+        },
+        {
+          "id": "p23",
+          "name": "Air Filter (CG-125)",
+          "brand": "Air Filter",
+          "variant": "CG-125",
+          "category": "Filters & Oils",
+          "costPrice": 160,
+          "sellingPrice": 240,
+          "stock": 45
+        },
+        {
+          "id": "p24",
+          "name": "Fuel Filter (Universal Inline)",
+          "brand": "Fuel Filter",
+          "variant": "Universal Inline",
+          "category": "Filters & Oils",
+          "costPrice": 45,
+          "sellingPrice": 80,
+          "stock": 80
+        },
+        {
+          "id": "p25",
+          "name": "Spark Plug NGK (CD-70 (C7HSA))",
+          "brand": "Spark Plug NGK",
+          "variant": "CD-70 (C7HSA)",
+          "category": "Electrical & Lights",
+          "costPrice": 260,
+          "sellingPrice": 350,
+          "stock": 70
+        },
+        {
+          "id": "p26",
+          "name": "Spark Plug NGK (CG-125 (D8EA))",
+          "brand": "Spark Plug NGK",
+          "variant": "CG-125 (D8EA)",
+          "category": "Electrical & Lights",
+          "costPrice": 290,
+          "sellingPrice": 400,
+          "stock": 60
+        },
+        {
+          "id": "p27",
+          "name": "CDI Unit (CD-70)",
+          "brand": "CDI Unit",
+          "variant": "CD-70",
+          "category": "Electrical & Lights",
+          "costPrice": 420,
+          "sellingPrice": 580,
+          "stock": 25
+        },
+        {
+          "id": "p28",
+          "name": "CDI Unit (CG-125)",
+          "brand": "CDI Unit",
+          "variant": "CG-125",
+          "category": "Electrical & Lights",
+          "costPrice": 520,
+          "sellingPrice": 720,
+          "stock": 20
+        },
+        {
+          "id": "p29",
+          "name": "Headlight Bulb (12V 35/35W)",
+          "brand": "Headlight Bulb",
+          "variant": "12V 35/35W",
+          "category": "Electrical & Lights",
+          "costPrice": 120,
+          "sellingPrice": 180,
+          "stock": 50
+        },
+        {
+          "id": "p30",
+          "name": "LED Headlight Bulb (H4 / Universal)",
+          "brand": "LED Headlight Bulb",
+          "variant": "H4 / Universal",
+          "category": "Electrical & Lights",
+          "costPrice": 480,
+          "sellingPrice": 680,
+          "stock": 25
+        },
+        {
+          "id": "p31",
+          "name": "Indicator Pair (CD-70)",
+          "brand": "Indicator Pair",
+          "variant": "CD-70",
+          "category": "Electrical & Lights",
+          "costPrice": 260,
+          "sellingPrice": 380,
+          "stock": 30
+        },
+        {
+          "id": "p32",
+          "name": "Dry Battery 12V (3Ah (CD-70))",
+          "brand": "Dry Battery 12V",
+          "variant": "3Ah (CD-70)",
+          "category": "Electrical & Lights",
+          "costPrice": 1650,
+          "sellingPrice": 2100,
+          "stock": 12
+        },
+        {
+          "id": "p33",
+          "name": "Dry Battery 12V (5Ah (CG-125))",
+          "brand": "Dry Battery 12V",
+          "variant": "5Ah (CG-125)",
+          "category": "Electrical & Lights",
+          "costPrice": 2150,
+          "sellingPrice": 2700,
+          "stock": 10
+        },
+        {
+          "id": "p34",
+          "name": "Rear Tyre (2.50-17 (CD-70))",
+          "brand": "Rear Tyre",
+          "variant": "2.50-17 (CD-70)",
+          "category": "Tyres & Tubes",
+          "costPrice": 2950,
+          "sellingPrice": 3500,
+          "stock": 12
+        },
+        {
+          "id": "p35",
+          "name": "Front Tyre (2.25-17 (CD-70))",
+          "brand": "Front Tyre",
+          "variant": "2.25-17 (CD-70)",
+          "category": "Tyres & Tubes",
+          "costPrice": 2550,
+          "sellingPrice": 3050,
+          "stock": 12
+        },
+        {
+          "id": "p36",
+          "name": "Rear Tyre (3.00-18 (CG-125))",
+          "brand": "Rear Tyre",
+          "variant": "3.00-18 (CG-125)",
+          "category": "Tyres & Tubes",
+          "costPrice": 3650,
+          "sellingPrice": 4300,
+          "stock": 10
+        },
+        {
+          "id": "p37",
+          "name": "Inner Tube (2.50-17)",
+          "brand": "Inner Tube",
+          "variant": "2.50-17",
+          "category": "Tyres & Tubes",
+          "costPrice": 420,
+          "sellingPrice": 580,
+          "stock": 35
+        },
+        {
+          "id": "p38",
+          "name": "Inner Tube (3.00-18)",
+          "brand": "Inner Tube",
+          "variant": "3.00-18",
+          "category": "Tyres & Tubes",
+          "costPrice": 520,
+          "sellingPrice": 700,
+          "stock": 30
+        },
+        {
+          "id": "p39",
+          "name": "Clutch Cable (CD-70)",
+          "brand": "Clutch Cable",
+          "variant": "CD-70",
+          "category": "Cables & Levers",
+          "costPrice": 95,
+          "sellingPrice": 150,
+          "stock": 50
+        },
+        {
+          "id": "p40",
+          "name": "Throttle / Race Cable (CD-70)",
+          "brand": "Throttle / Race Cable",
+          "variant": "CD-70",
+          "category": "Cables & Levers",
+          "costPrice": 90,
+          "sellingPrice": 140,
+          "stock": 50
+        },
+        {
+          "id": "p41",
+          "name": "Front Brake Cable (CD-70)",
+          "brand": "Front Brake Cable",
+          "variant": "CD-70",
+          "category": "Cables & Levers",
+          "costPrice": 110,
+          "sellingPrice": 170,
+          "stock": 45
+        },
+        {
+          "id": "p42",
+          "name": "Speedometer Cable (CD-70 / CG-125)",
+          "brand": "Speedometer Cable",
+          "variant": "CD-70 / CG-125",
+          "category": "Cables & Levers",
+          "costPrice": 130,
+          "sellingPrice": 200,
+          "stock": 40
+        },
+        {
+          "id": "p43",
+          "name": "Clutch / Brake Lever (Alloy Pair)",
+          "brand": "Clutch / Brake Lever",
+          "variant": "Alloy Pair",
+          "category": "Cables & Levers",
+          "costPrice": 220,
+          "sellingPrice": 320,
+          "stock": 30
+        },
+        {
+          "id": "p44",
+          "name": "Side Mirror Set (CD-70 / CG-125)",
+          "brand": "Side Mirror Set",
+          "variant": "CD-70 / CG-125",
+          "category": "Body & Mirrors",
+          "costPrice": 280,
+          "sellingPrice": 400,
+          "stock": 30
+        },
+        {
+          "id": "p45",
+          "name": "Fuel Tank Cap (With Lock)",
+          "brand": "Fuel Tank Cap",
+          "variant": "With Lock",
+          "category": "Body & Mirrors",
+          "costPrice": 320,
+          "sellingPrice": 450,
+          "stock": 25
+        },
+        {
+          "id": "p46",
+          "name": "Footrest Rubber (Pair)",
+          "brand": "Footrest Rubber",
+          "variant": "Pair",
+          "category": "Body & Mirrors",
+          "costPrice": 110,
+          "sellingPrice": 170,
+          "stock": 50
+        },
+        {
+          "id": "p47",
+          "name": "Handle Grip Set (Soft Rubber)",
+          "brand": "Handle Grip Set",
+          "variant": "Soft Rubber",
+          "category": "Body & Mirrors",
+          "costPrice": 130,
+          "sellingPrice": 200,
+          "stock": 45
+        },
+        {
+          "id": "p48",
+          "name": "Mudguard Front (CD-70 Chrome)",
+          "brand": "Mudguard Front",
+          "variant": "CD-70 Chrome",
+          "category": "Body & Mirrors",
+          "costPrice": 650,
+          "sellingPrice": 850,
+          "stock": 12
+        },
+        {
+          "id": "p49",
+          "name": "Wheel Bearing (6301-2RS)",
+          "brand": "Wheel Bearing",
+          "variant": "6301-2RS",
+          "category": "Bearings & Seals",
+          "costPrice": 140,
+          "sellingPrice": 220,
+          "stock": 60
+        },
+        {
+          "id": "p50",
+          "name": "Wheel Bearing (6201-2RS)",
+          "brand": "Wheel Bearing",
+          "variant": "6201-2RS",
+          "category": "Bearings & Seals",
+          "costPrice": 130,
+          "sellingPrice": 200,
+          "stock": 60
+        },
+        {
+          "id": "p51",
+          "name": "Front Fork Oil Seal (Pair (CD-70))",
+          "brand": "Front Fork Oil Seal",
+          "variant": "Pair (CD-70)",
+          "category": "Bearings & Seals",
+          "costPrice": 160,
+          "sellingPrice": 250,
+          "stock": 40
+        },
+        {
+          "id": "p52",
+          "name": "Kick Seal & Gear Seal (Set)",
+          "brand": "Kick Seal & Gear Seal",
+          "variant": "Set",
+          "category": "Bearings & Seals",
+          "costPrice": 90,
+          "sellingPrice": 150,
+          "stock": 50
+        },
+        {
+          "id": "p53",
+          "name": "Horn 12V (Disc Type)",
+          "brand": "Horn 12V",
+          "variant": "Disc Type",
+          "category": "Other",
+          "costPrice": 260,
+          "sellingPrice": 380,
+          "stock": 25
+        },
+        {
+          "id": "p54",
+          "name": "Puncture Repair Kit (Tube Patches + Glue)",
+          "brand": "Puncture Repair Kit",
+          "variant": "Tube Patches + Glue",
+          "category": "Other",
+          "costPrice": 120,
+          "sellingPrice": 180,
+          "stock": 40
+        },
+        {
+          "id": "p55",
+          "name": "Chain Lube Spray (150ml)",
+          "brand": "Chain Lube Spray",
+          "variant": "150ml",
+          "category": "Other",
+          "costPrice": 320,
+          "sellingPrice": 450,
+          "stock": 20
+        }
+      ],
+      "categories": [
+        "Engine & Piston",
+        "Brakes & Clutch",
+        "Chain & Sprockets",
+        "Filters & Oils",
+        "Electrical & Lights",
+        "Tyres & Tubes",
+        "Cables & Levers",
+        "Body & Mirrors",
+        "Bearings & Seals",
+        "Other"
+      ],
+      "orders": [],
+      "deletions": [],
+      "shortcuts": [],
+      "sortOrder": [],
+      "theme": "dark"
+    },
+    "version": 1
+  }
+}

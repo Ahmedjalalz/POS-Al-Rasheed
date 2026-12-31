@@ -1,6 +1,7 @@
 const { app, BrowserWindow, ipcMain, dialog, shell, safeStorage } = require("electron");
 const fs = require("fs");
 const path = require("path");
+const { autoUpdater } = require("electron-updater");
 const { SecurePosStorage } = require("./storage.cjs");
 
 const gotLock = app.requestSingleInstanceLock();
@@ -19,6 +20,7 @@ function createWindow() {
     minWidth: 960,
     minHeight: 640,
     title: "Al Rashid Auto Spare Parts",
+    icon: path.join(__dirname, "icon.png"),
     autoHideMenuBar: true,
     backgroundColor: "#121212",
     webPreferences: {
@@ -56,6 +58,18 @@ app.whenReady().then(() => {
     documentsDir: app.getPath("documents"),
     safeStorage,
   });
+
+  // On first launch on a fresh PC, seed the store with initial inventory if present
+  if (!storage.readStore()) {
+    const seedPath = path.join(__dirname, "initial-seed.alrashid");
+    if (fs.existsSync(seedPath)) {
+      try {
+        storage.importPortableBackup(seedPath);
+      } catch (err) {
+        console.error("Failed to import initial seed:", err);
+      }
+    }
+  }
 
   // Create startup snapshot of existing data
   storage.createRollingBackup("startup");
@@ -141,9 +155,131 @@ app.whenReady().then(() => {
 
   createWindow();
 
+  // ---- Auto-Updater (packaged builds only; completely silent when offline) ----
+  const sendUpdateStatus = (payload) => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send("pos:updateStatus", payload);
+    }
+  };
+
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+
+  autoUpdater.on("checking-for-update", () => {
+    sendUpdateStatus({ status: "checking" });
+  });
+  autoUpdater.on("update-available", (info) => {
+    sendUpdateStatus({ status: "available", version: info?.version });
+  });
+  autoUpdater.on("update-not-available", () => {
+    sendUpdateStatus({ status: "up-to-date" });
+  });
+  autoUpdater.on("download-progress", (progress) => {
+    sendUpdateStatus({
+      status: "downloading",
+      percent: Math.round(progress?.percent || 0),
+    });
+  });
+  autoUpdater.on("update-downloaded", (info) => {
+    if (storage) {
+      storage.createRollingBackup("pre-update");
+      storage.ensureDailyBackup();
+    }
+    sendUpdateStatus({ status: "downloaded", version: info?.version });
+  });
+  autoUpdater.on("error", (err) => {
+    sendUpdateStatus({
+      status: "error",
+      message: err?.message || "Unable to check for updates (offline?)",
+    });
+  });
+
+  ipcMain.handle("pos:getAppVersion", () => app.getVersion());
+
+  ipcMain.handle("pos:checkForUpdates", async () => {
+    if (!app.isPackaged) {
+      return { ok: false, error: "Updates are only available in the installed desktop app." };
+    }
+    try {
+      await autoUpdater.checkForUpdates();
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err?.message || "Failed to check for updates" };
+    }
+  });
+
+  ipcMain.handle("pos:installUpdate", () => {
+    if (storage) {
+      storage.createRollingBackup("pre-update");
+      storage.ensureDailyBackup();
+    }
+    autoUpdater.quitAndInstall();
+  });
+
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) {
       createWindow();
+
+  // ---- Auto-Updater (packaged builds only; completely silent when offline) ----
+  const sendUpdateStatus = (payload) => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send("pos:updateStatus", payload);
+    }
+  };
+
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+
+  autoUpdater.on("checking-for-update", () => {
+    sendUpdateStatus({ status: "checking" });
+  });
+  autoUpdater.on("update-available", (info) => {
+    sendUpdateStatus({ status: "available", version: info?.version });
+  });
+  autoUpdater.on("update-not-available", () => {
+    sendUpdateStatus({ status: "up-to-date" });
+  });
+  autoUpdater.on("download-progress", (progress) => {
+    sendUpdateStatus({
+      status: "downloading",
+      percent: Math.round(progress?.percent || 0),
+    });
+  });
+  autoUpdater.on("update-downloaded", (info) => {
+    if (storage) {
+      storage.createRollingBackup("pre-update");
+      storage.ensureDailyBackup();
+    }
+    sendUpdateStatus({ status: "downloaded", version: info?.version });
+  });
+  autoUpdater.on("error", (err) => {
+    sendUpdateStatus({
+      status: "error",
+      message: err?.message || "Unable to check for updates (offline?)",
+    });
+  });
+
+  ipcMain.handle("pos:getAppVersion", () => app.getVersion());
+
+  ipcMain.handle("pos:checkForUpdates", async () => {
+    if (!app.isPackaged) {
+      return { ok: false, error: "Updates are only available in the installed desktop app." };
+    }
+    try {
+      await autoUpdater.checkForUpdates();
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err?.message || "Failed to check for updates" };
+    }
+  });
+
+  ipcMain.handle("pos:installUpdate", () => {
+    if (storage) {
+      storage.createRollingBackup("pre-update");
+      storage.ensureDailyBackup();
+    }
+    autoUpdater.quitAndInstall();
+  });
     }
   });
 });
