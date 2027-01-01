@@ -73,6 +73,7 @@ const NewOrder = () => {
   const [openBrand, setOpenBrand] = useState<{ brand: string; category: Category } | null>(null);
 
   const [payment, setPayment] = useState<PaymentMethod>("Cash");
+  const [customerName, setCustomerName] = useState("");
   const [printReceipt, setPrintReceipt] = useState(true);
 
   // Quick Action: Returns
@@ -91,6 +92,7 @@ const NewOrder = () => {
     total: number;
     payment: PaymentMethod;
     cashier: string;
+    customerName?: string;
   } | null>(null);
 
   const searchRef = useRef<HTMLInputElement>(null);
@@ -191,7 +193,10 @@ const NewOrder = () => {
       qty: i.qty,
     }));
     const cashier = role === "owner" ? "Owner" : "Employee";
-    useInventoryStore.getState().completeOrder(items, cashier, payment);
+    const trimmedCustomer = customerName.trim();
+    useInventoryStore
+      .getState()
+      .completeOrder(items, cashier, payment, trimmedCustomer || undefined);
     const receipt = {
       id: `ORD-${String(ORDERS.length + 1).padStart(3, "0")}`,
       date: new Date().toLocaleString("en-US", {
@@ -205,9 +210,11 @@ const NewOrder = () => {
       total,
       payment,
       cashier,
+      ...(trimmedCustomer ? { customerName: trimmedCustomer } : {}),
     };
     toast.success("Order completed", { description: `Total ${formatPkr(total)} · ${payment}` });
     setCart([]);
+    setCustomerName("");
     if (printReceipt) {
       setLastReceipt(receipt);
       // Wait for the receipt DOM to render before invoking print.
@@ -357,6 +364,24 @@ const NewOrder = () => {
           </div>
 
           <div className="border-t border-border p-5 space-y-3">
+            {/* Customer Name */}
+            <div className="space-y-1.5">
+              <label
+                htmlFor="customer-name-desktop"
+                className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground"
+              >
+                Customer Name
+              </label>
+              <input
+                id="customer-name-desktop"
+                type="text"
+                value={customerName}
+                onChange={(e) => setCustomerName(e.target.value)}
+                placeholder="Enter customer name (optional)"
+                className="w-full rounded-lg border border-border bg-background/60 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+              />
+            </div>
+
             {/* Payment selector */}
             <div className="space-y-1.5">
               <label className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Payment</label>
@@ -525,6 +550,8 @@ const NewOrder = () => {
       <MobileCart
         cart={cart}
         total={total}
+        customerName={customerName}
+        setCustomerName={setCustomerName}
         payment={payment}
         setPayment={setPayment}
         printReceipt={printReceipt}
@@ -763,6 +790,8 @@ const ShortcutsDialog = ({
 interface MobileCartProps {
   cart: CartItem[];
   total: number;
+  customerName: string;
+  setCustomerName: (v: string) => void;
   payment: PaymentMethod;
   setPayment: (p: PaymentMethod) => void;
   printReceipt: boolean;
@@ -773,7 +802,7 @@ interface MobileCartProps {
   onComplete: () => void;
 }
 
-const MobileCart = ({ cart, total, payment, setPayment, printReceipt, setPrintReceipt, onAdd, onDec, onRemove, onComplete }: MobileCartProps) => {
+const MobileCart = ({ cart, total, customerName, setCustomerName, payment, setPayment, printReceipt, setPrintReceipt, onAdd, onDec, onRemove, onComplete }: MobileCartProps) => {
   const [open, setOpen] = useState(false);
   const itemCount = cart.reduce((s, i) => s + i.qty, 0);
 
@@ -862,6 +891,23 @@ const MobileCart = ({ cart, total, payment, setPayment, printReceipt, setPrintRe
         </div>
 
         <div className="border-t border-border p-4 sm:p-5 space-y-3">
+          <div className="space-y-1.5">
+            <label
+              htmlFor="customer-name-mobile"
+              className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground"
+            >
+              Customer Name
+            </label>
+            <input
+              id="customer-name-mobile"
+              type="text"
+              value={customerName}
+              onChange={(e) => setCustomerName(e.target.value)}
+              placeholder="Enter customer name (optional)"
+              className="w-full rounded-lg border border-border bg-background/60 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+            />
+          </div>
+
           <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-background/40 p-1 ring-1 ring-border">
             {PAYMENTS.map(({ value, icon: Icon }) => (
               <button
@@ -923,6 +969,7 @@ const ReceiptPrint = ({
     total: number;
     payment: PaymentMethod;
     cashier: string;
+    customerName?: string;
   };
 }) => (
   <div className="receipt-print" style={{ display: "none" }}>
@@ -934,6 +981,7 @@ const ReceiptPrint = ({
     <div style={{ borderTop: "1px dashed #000", margin: "6px 0" }} />
     <div>Order: {receipt.id}</div>
     <div>Date:  {receipt.date}</div>
+    {receipt.customerName && <div>Customer: {receipt.customerName}</div>}
     <div style={{ borderTop: "1px dashed #000", margin: "6px 0" }} />
     {receipt.items.map((i) => (
       <div key={i.id} style={{ marginBottom: 4 }}>

@@ -149,6 +149,7 @@ export interface Order {
   id: string;
   date: string;
   employee: string;
+  customerName?: string;
   items: OrderLine[];
   status: "completed";
   payment: PaymentMethod;

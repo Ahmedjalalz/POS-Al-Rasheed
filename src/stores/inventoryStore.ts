@@ -54,6 +54,7 @@ interface InventoryState {
     items: OrderLine[],
     employee?: string,
     payment?: PaymentMethod,
+    customerName?: string,
   ) => void;
   /** Return one unit of a line; restocks and marks the line as returned when fully refunded. */
   returnOrderItem: (orderId: string, productId: string) => void;
@@ -146,7 +147,7 @@ export const useInventoryStore = create<InventoryState>()(
     set((s) =>
       s.categories.includes(name) ? s : { categories: [...s.categories, name] },
     ),
-  completeOrder: (items, employee = "Employee", payment = "Cash") =>
+  completeOrder: (items, employee = "Employee", payment = "Cash", customerName) =>
     set((s) => {
       const now = new Date();
       const dateStr = now.toLocaleString("en-US", {
@@ -156,10 +157,12 @@ export const useInventoryStore = create<InventoryState>()(
         hour: "2-digit",
         minute: "2-digit",
       });
+      const trimmedCustomer = customerName?.trim();
       const newOrder: Order = {
         id: `ORD-${String(s.orders.length + 1).padStart(3, "0")}`,
         date: dateStr,
         employee,
+        ...(trimmedCustomer ? { customerName: trimmedCustomer } : {}),
         status: "completed",
         items,
         payment,
